@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>세무법인 온세 체납권익 지원팀</title>
+<meta name="description" content="오래된 국세 체납, 법이 정한 소멸시효에 해당하는지 서류로 확인해 드립니다. 세무법인 온세 체납권익 지원팀.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="세무법인 온세 체납권익 지원팀">
+<meta property="og:description" content="오래된 국세 체납, 법이 정한 소멸시효에 해당하는지 서류로 확인해 드립니다.">
+<meta property="og:image" content="og.jpg">
+<meta property="og:locale" content="ko_KR">
+<meta name="theme-color" content="#0f1e2b">
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700;800&family=Hahmlet:wght@700;800;900&family=Nanum+Myeongjo:wght@700;800&family=Noto+Serif+KR:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#121416);--ink:light-dark(#1d1f22,#eef0f2);--sub:light-dark(#55595f,#b4b9bf);
+--red:#c8262c;--redt:light-dark(#c8262c,#ff6b6b);--soft:light-dark(#fbf1ee,#241a19);--line:light-dark(#e6e2df,#2c3034);
+--deep:light-dark(#1f2a30,#0b0f12);--light:#fee500;--card:light-dark(#ffffff,#1a1d20)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.7 "Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip;word-break:keep-all}
+img{max-width:100%}
+a{color:inherit}
+.band{padding-block:clamp(40px,6vw,88px);padding-inline:max(5vw,16px)}
+.in{max-width:1180px;margin:0 auto}
+h1,h2{font-family:"Hahmlet","Noto Serif KR",serif;font-weight:900;line-height:1.15;margin:0 0 .5em;letter-spacing:-.03em}
+h2{font-size:clamp(30px,4.2vw,48px)}
+.kick{font-family:"Hahmlet",serif;font-weight:700;font-size:17px;color:var(--redt);margin:0 0 10px;letter-spacing:-.01em}
+h3{font-size:19px;margin:0 0 .35em}
+p{margin:0 0 1em}
+.lead{font-size:18px;color:var(--sub);max-width:46em}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font-weight:700;text-decoration:none;font-size:16px}
+.kakao{background:#fee500;color:#191600}
+.ghost{border:1.5px solid currentColor}
+.btn:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+
+/* 상단 */
+header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .in{display:flex;align-items:center;gap:16px;padding:10px max(5vw,16px);max-width:none}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-size:17px}
+.brand img{width:38px;height:38px}
+.brand small{display:block;font-weight:500;font-size:13px;color:var(--sub);line-height:1.2}
+nav{display:flex;gap:4px;margin-left:auto;overflow-x:auto}
+nav a{flex:none;text-decoration:none;padding:10px 12px;border-radius:8px;font-size:15px;color:var(--sub)}
+nav a:hover{color:var(--ink);background:var(--soft)}
+header .kakao{min-height:42px;padding:0 16px;font-size:15px}
+header .tel{margin-left:8px}
+@media(max-width:860px){nav{display:none}header .tel{margin-left:auto}}
+
+/* 첫 화면 */
+.hero{position:relative;overflow:hidden;background:#cdd9e0;color:#14303f;min-height:min(92vh,860px);display:flex;align-items:center}
+.hero .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:68% 50%}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(236,241,244,.72) 0%,rgba(236,241,244,.38) 38%,rgba(236,241,244,0) 60%);pointer-events:none}
+.hero .in{position:relative;width:100%;max-width:1200px;margin:0 auto;padding:clamp(64px,10vw,140px) max(5vw,20px)}
+.hero .txt{max-width:640px}
+.hero .kicker{font-family:"Noto Serif KR",serif;font-weight:500;color:#a3262c;letter-spacing:.18em;font-size:clamp(13px,1.2vw,15px);margin:0 0 26px}
+.hero h1{font-family:"Nanum Myeongjo","Noto Serif KR",serif;font-weight:800;font-size:clamp(34px,4.6vw,58px);line-height:1.28;letter-spacing:-.025em;color:#10293b;margin:0 0 28px}
+.hero h1 span{display:block}
+@media(min-width:900px){.hero h1 span{white-space:nowrap}}
+.hero .rule{width:44px;height:1px;background:#a3262c;margin:0 0 26px}
+.hero p.lead{color:#26404e;font-size:17px;line-height:1.85;max-width:29em}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.hero .ghost{color:#10293b;border-color:rgba(16,41,59,.55);background:rgba(255,255,255,.35)}
+.hero .hours{font-size:13.5px;color:#3d5664;margin:16px 0 0}
+.hero.night{background:#0b1622;color:#eef1f4}
+.hero.night::before{background:linear-gradient(90deg,rgba(6,14,24,.70) 0%,rgba(6,14,24,.40) 40%,rgba(6,14,24,0) 62%)}
+.hero.night .kicker{color:#e3b672}
+.hero.night .rule{background:#e3b672}
+.hero.night h1{color:#f6f3ec}
+.hero.night p.lead{color:#d5dce2}
+.hero.night .ghost{color:#f6f3ec;border-color:rgba(246,243,236,.6);background:rgba(255,255,255,.06)}
+.hero.night .hours{color:#c3ccd4}
+.hero.night .txt{text-shadow:0 1px 18px rgba(4,10,18,.55)}
+.hero.night::after{content:"";position:absolute;left:0;bottom:0;width:62%;height:55%;background:radial-gradient(ellipse at 20% 100%,rgba(6,14,24,.55),rgba(6,14,24,0) 70%);pointer-events:none}
+@media print{.review-sw{display:none}.hero{min-height:820px!important}.hero .in{padding:120px 64px!important}.hero h1 span{white-space:nowrap}}
+@media screen and (max-width:820px){.hero{flex-direction:column-reverse;min-height:0}.hero::before{display:none}.hero .bg{position:relative;inset:auto;height:min(80vw,440px);object-position:70% 50%}.hero .in{padding:48px 20px 36px}.hero{background:#e9eef1}.hero.night{background:#0b1622}}
+
+/* 밤에서 아침으로 */
+.dark{background:#1c2a33;color:#e9edf0;--ink:#e9edf0;--sub:#aab6bd;--line:#34444d;--soft:#24343d;--card:#22323b;--redt:#ff8a80}
+.dark h2,.dark h3{color:#fff}.dark .kick{color:#fee500}
+.dawn{background:#ece7f1;--soft:#f6f2f9;--card:#fff;--line:#d9d1e3}
+.early{background:#f8eee6;--soft:#fff7f1;--card:#fff;--line:#ead9cb}
+.rise{background:#fde3bf;--soft:#fff1dc;--card:#fffaf2;--line:#f0cf9f}
+.morning{background:#fff9ef;--soft:#fdeedd;--line:#f0e0c8}
+.horizon{display:block;width:100%;height:auto;margin:-1px 0;background:#1c2a33}
+.end svg{width:min(420px,90%);height:auto;display:block;margin:0 auto 10px}
+.case{background:var(--card);border-radius:18px;padding:clamp(20px,3vw,32px)}
+.cases{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:24px}
+@media(max-width:820px){.cases{grid-template-columns:minmax(0,1fr)}}
+.case .tag2{display:inline-block;font-size:14px;font-weight:700;color:#c8262c;margin-bottom:8px}
+.case h3{font-family:"Hahmlet",serif;font-size:23px;font-weight:800;line-height:1.35}
+.case dl{margin:14px 0 0}.case dt{font-weight:700;margin-top:12px}.case dd{margin:4px 0 0;color:var(--sub)}
+.disc{font-size:14px;color:var(--sub);margin-top:18px}
+/* 업무 */
+.work{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px;margin-top:20px}
+.work div{border-top:1px solid var(--line);padding:20px 0 6px}
+.work p{color:var(--sub);margin:0 0 .6em}
+@media(max-width:720px){.work{grid-template-columns:minmax(0,1fr)}}
+/* 소멸시효란 */
+.time{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+@media(max-width:820px){.time{grid-template-columns:minmax(0,1fr)}}
+.line{position:relative;margin:28px 0 8px;padding-top:34px}
+.bar{height:14px;border-radius:7px;background:var(--red)}
+.ticks{display:flex;justify-content:space-between;font-size:14px;color:var(--sub);margin-top:8px}
+.ticks b{display:block;color:var(--ink);font-size:15px}
+.flag{position:absolute;top:0;font-size:14px;font-weight:700}
+.flag.l{left:0}.flag.r{right:0;color:var(--redt)}
+.term{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+.term div{flex:1 1 180px;border-top:3px solid var(--ink);padding-top:10px}
+.term strong{font-size:34px;font-family:"Hahmlet","Noto Serif KR",serif;display:block;line-height:1.1}
+.stop{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0 16px}
+.stop div{background:var(--soft);border-radius:12px;padding:14px 16px;font-weight:700;font-size:17px}
+.stop span{display:block;font-weight:400;font-size:14px;color:var(--sub)}
+.law{font-size:14px;color:var(--sub);border-left:3px solid var(--line);padding-left:12px}
+
+/* 대상 */
+.who{background:var(--soft)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:24px}
+@media(max-width:720px){.two{grid-template-columns:minmax(0,1fr)}}
+.box{background:var(--card);border-radius:16px;padding:24px}
+.box ul{margin:0;padding-left:1.1em}
+.box li{margin-bottom:.5em}
+.box.no h3{color:var(--sub)}
+.notice{margin-top:18px;background:var(--card);border:1.5px solid var(--red);border-radius:16px;padding:22px 24px}
+.notice h3{color:var(--redt)}
+
+/* 순서 */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:28px;counter-reset:s}
+@media(max-width:820px){.steps{grid-template-columns:minmax(0,1fr)}}
+.step{padding:0 22px 8px 0;border-top:4px solid var(--line);padding-top:18px;margin-right:18px}
+.step:first-child{border-color:var(--red)}
+.step .n{font-family:"Hahmlet","Noto Serif KR",serif;font-size:15px;color:var(--redt);font-weight:700}
+.step h3{font-size:21px}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:2px 10px;border-radius:999px;background:var(--soft);margin-bottom:8px}
+.step:first-child .tag{background:#fee500;color:#191600}
+
+/* 약속 */
+.plist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 40px;margin-top:26px}
+@media(max-width:720px){.plist{grid-template-columns:minmax(0,1fr)}}
+.plist h3{color:var(--redt)}
+.plist p{color:var(--sub)}
+
+/* 질문 */
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;padding:18px 36px 18px 0;font-weight:700;font-size:17px;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:6px;top:14px;font-size:24px;color:var(--redt);font-weight:400}
+details[open] summary::after{content:"−"}
+details p{color:var(--sub);padding-bottom:6px}
+details .src{font-size:14px}
+
+/* 팀 */
+.people{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:24px}
+@media(max-width:760px){.people{grid-template-columns:minmax(0,1fr)}}
+.person{display:grid;grid-template-columns:140px minmax(0,1fr);gap:22px;align-items:start;background:var(--card);border-radius:18px;padding:24px}
+.person img,.ph{width:140px;height:156px;border-radius:12px;object-fit:cover;background:#e9ecee;display:block}
+.ph{display:grid;place-items:center;font-family:"Hahmlet","Noto Serif KR",serif;font-size:24px;color:#6b7378}
+.person .role{color:var(--redt);font-weight:700;margin:0 0 2px;font-size:15px}
+.person h3{font-size:26px;font-family:"Hahmlet","Noto Serif KR",serif;margin-bottom:.3em}
+.person ul{margin:0;padding-left:1.1em}
+.person li{margin-bottom:.35em}
+@media(max-width:420px){.person{grid-template-columns:minmax(0,1fr)}}
+/* 자료실·신청 */
+.topics{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 22px;padding:0;list-style:none}
+.topics li{background:var(--soft);border-radius:999px;padding:8px 16px;font-size:15px}
+.apply{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+@media(max-width:760px){.apply{grid-template-columns:minmax(0,1fr)}}
+.ways a{display:flex;justify-content:space-between;align-items:center;gap:12px;border-top:1px solid var(--line);padding:18px 0;text-decoration:none}
+.ways a b{font-size:19px}
+.ways a span{color:var(--sub);font-size:15px}
+.check li{margin-bottom:.5em}
+/* 영상 */
+.yt{display:flex;gap:28px;align-items:center;flex-wrap:wrap;background:var(--soft);border-radius:20px;padding:clamp(22px,4vw,40px)}
+.yt img{width:96px;height:96px}
+.yt div{flex:1 1 300px}
+
+/* 끝 */
+.end{background:var(--red);color:#fff;text-align:center}
+.end h2{font-size:clamp(26px,3.6vw,42px);color:#fff;max-width:20em;margin:0 auto .6em}
+.end .kakao{margin-top:8px}
+footer{background:var(--deep);color:#b9c0c5;font-size:14px}
+footer .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+@media(max-width:720px){footer .in{grid-template-columns:minmax(0,1fr)}}
+footer b{color:#fff}
+.tel{font-weight:700;text-decoration:none;white-space:nowrap}
+.tel:hover{text-decoration:underline}
+header .tel{font-size:15px;color:var(--ink)}
+@media(max-width:520px){header .tel span{display:none}}
+.hero::before,.hero.night::after{z-index:1}
+.hero .in{z-index:2}
+.hero.dusk::before{background:linear-gradient(90deg,rgba(250,242,234,.6) 0%,rgba(250,242,234,.3) 38%,rgba(250,242,234,0) 58%)}
+.hero.dusk .hours{color:#2c4152}
+.hero.dusk .txt{text-shadow:0 0 22px rgba(255,248,240,.6)}
+
+/* 등대 불빛이 내려와 주저앉은 사람을 비추는 움직임 (빛줄기·조명 판을 사진과 다른 층으로 분리) */
+.hero .bg.lit{opacity:0;animation:litfade 14s ease-in-out infinite}
+.hero .beam{position:absolute;left:0;top:0;width:0;height:0;pointer-events:none;z-index:1;mix-blend-mode:screen;filter:blur(7px)}
+.hero .beam .ray{position:absolute;left:0;top:0;width:var(--len,700px);height:var(--wid,180px);transform-origin:0 50%;translate:0 -50%;
+ background:linear-gradient(90deg,rgba(225,235,255,.55),rgba(215,228,255,.28) 55%,rgba(210,225,255,.22) 95%,rgba(210,225,255,0));
+ clip-path:polygon(0 46%,100% 0,100% 100%,0 54%);animation:down 14s ease-in-out infinite}
+.hero .beam .glow{position:absolute;left:-55px;top:-55px;width:110px;height:110px;border-radius:50%;
+ background:radial-gradient(circle,rgba(240,246,255,.95),rgba(215,228,255,.35) 35%,rgba(200,220,255,0) 70%);animation:glow 14s ease-in-out infinite}
+@keyframes down{0%{transform:rotate(194deg) scaleX(1.7);opacity:0}8%{transform:rotate(194deg) scaleX(1.7);opacity:.85}
+ 18%{transform:rotate(178deg) scaleX(1.55);opacity:.9}40%{transform:rotate(var(--ang,53deg)) scaleX(1);opacity:.95}
+ 74%{transform:rotate(var(--ang,53deg)) scaleX(1);opacity:.95}86%{transform:rotate(var(--ang,53deg)) scaleX(1);opacity:0}100%{transform:rotate(194deg) scaleX(1.7);opacity:0}}
+@keyframes litfade{0%,36%{opacity:0}46%,72%{opacity:1}84%,100%{opacity:0}}
+@keyframes glow{0%,100%{transform:scale(.7);opacity:.5}40%,74%{transform:scale(1.15);opacity:.95}}
+@media (prefers-reduced-motion:reduce){.hero .beam .ray,.hero .beam .glow{animation:none;transform:rotate(var(--ang,53deg))}.hero .bg.lit{animation:none;opacity:1}}
+@media screen and (max-width:820px){.hero .beam,.hero .bg.lit{display:none}}
+@media print{.hero .beam{display:none}.hero .bg.lit{animation:none;opacity:1}}
+
+/* ===== 디자인 체계 (색·글꼴) : 밤바다 남색 · 상아 · 등대빛 금색, 제목 나눔명조 · 본문 Pretendard ===== */
+:root{--navy:#0f1e2b;--navy2:#16293a;--ivory:#f6f3ec;--paper:#faf8f4;--stone:#e4ded3;--mute:#5a6670;--gold:#8a652b;--goldl:#e3b672;
+ --bg:#ffffff;--ink:#14212c;--sub:#55616b;--line:#e4ded3;--soft:#f3efe8;--card:#ffffff;--red:#b3262c;--redt:#9c2a2f;--deep:#0b1620}
+body{font-family:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-size:17px;line-height:1.8;letter-spacing:-.005em;color:var(--ink)}
+h1,h2,.case h3,.person h3,.term strong,.ph{font-family:"Nanum Myeongjo","Noto Serif KR",serif}
+h2{font-weight:800;font-size:clamp(28px,3.4vw,42px);line-height:1.3;letter-spacing:-.025em;margin-bottom:.6em}
+h3{font-weight:700;font-size:18.5px;letter-spacing:-.01em}
+.kick{font-family:"Pretendard Variable",Pretendard,sans-serif;font-weight:600;font-size:13px;letter-spacing:.16em;color:var(--gold);margin-bottom:14px}
+.lead{font-size:17.5px;color:var(--sub);max-width:40em;line-height:1.85}
+.band{padding-block:clamp(56px,8vw,120px)}
+.in{max-width:1120px}
+.btn{border-radius:4px;font-weight:600;letter-spacing:-.01em}
+.btn:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+header{background:rgba(255,255,255,.94);border-bottom:1px solid var(--line)}
+nav a{font-size:14.5px;border-radius:4px}
+nav a:hover{background:var(--soft)}
+/* 구역 색: 밤 → 새벽 → 아침 (색조만 옅게) */
+.dark{background:var(--navy);color:#e8ecef;--ink:#eef1f3;--sub:#a9b5bf;--line:#2a3d4d;--soft:#16293a;--card:#16293a;--redt:#e3b672}
+.dark h2,.dark h3{color:#f6f3ec}.dark .kick{color:var(--goldl)}
+#who.dark{background:var(--navy2)}
+.dawn{background:var(--ivory);--soft:#efe9df;--card:#fffdf9;--line:var(--stone)}
+.early{background:var(--paper);--soft:#f1ece4;--card:#fff;--line:var(--stone)}
+.rise{background:#f4eee4;--soft:#ece5d9;--card:#fffdf9;--line:#ddd4c6}
+.morning{background:#fff;--soft:var(--paper);--line:var(--stone)}
+.horizon{display:none}
+/* 장식 걷어내기: 둥근 카드 → 가는 선, 알약 → 목록 */
+.case,.box,.person,.notice,.yt{border-radius:2px}
+.case{background:transparent;border-top:1px solid var(--line);padding:28px 0 0}
+.cases{gap:48px}
+.case .tag2{color:var(--gold);font-weight:600;letter-spacing:.08em;font-size:13px}
+.case h3{font-size:24px;line-height:1.4}
+.box{background:transparent;border:1px solid var(--line);padding:26px 28px}
+.notice{background:transparent;border:0;border-left:2px solid var(--goldl);padding:6px 0 6px 22px}
+.notice h3{color:inherit}
+.dark .notice h3{color:var(--goldl)}
+.stop div{background:transparent;border-top:1px solid var(--line);border-radius:0;padding:14px 0;font-weight:600}
+.bar{height:2px;border-radius:0;background:var(--goldl)}
+.term div{border-top:1px solid currentColor}
+.term strong{font-weight:800}
+.step{border-top:1px solid var(--line)}
+.step:first-child{border-color:var(--gold)}
+.step .n{font-family:"Pretendard Variable",Pretendard,sans-serif;font-weight:600;letter-spacing:.12em;color:var(--gold);font-size:13px}
+.tag{border-radius:2px;background:transparent;border:1px solid var(--line);font-weight:600}
+.step:first-child .tag{background:#fee500;border-color:#fee500}
+.plist h3{color:var(--ink)}
+.plist div{border-top:1px solid var(--line);padding-top:18px}
+summary{font-weight:600}
+summary::after{color:var(--gold)}
+.person{background:transparent;border-top:1px solid var(--line);padding:28px 0 0}
+.person img,.ph{border-radius:2px}
+.person .role{color:var(--gold);font-weight:600;letter-spacing:.04em}
+.topics li{background:transparent;border-bottom:1px solid var(--line);border-radius:0;padding:8px 2px}
+.yt{background:transparent;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:32px 0}
+.end{background:var(--navy);color:#e8ecef}
+.end h2{color:#f6f3ec}
+.end svg{display:none}
+.end .kick{color:var(--goldl)}
+footer{background:var(--deep);color:#9fabb5}
+.disc,.law{color:var(--sub)}
+
+/* ===== 시안11: 등대 불빛 — 위에서 한 바퀴(약 5초) 돈 뒤 내려와 사람을 비춤, 13초 반복 ===== */
+.hero .bg.lit{animation:litfade2 13s ease-in-out infinite}
+.hero .beam .ray{animation:sweep 13s linear infinite}
+.hero .beam .glow{animation:glow2 13s ease-in-out infinite}
+@keyframes sweep{
+ 0%{transform:rotate(190deg) scaleX(1.7);opacity:0;animation-timing-function:ease-out}
+ 3%{transform:rotate(190deg) scaleX(1.7);opacity:.8;animation-timing-function:ease-in}
+ 12%{transform:rotate(180deg) scaleX(.04);opacity:.9;animation-timing-function:ease-out}
+ 21%{transform:rotate(170deg) scaleX(-.75);opacity:.7;animation-timing-function:ease-in}
+ 30%{transform:rotate(180deg) scaleX(.04);opacity:.9;animation-timing-function:ease-out}
+ 39%{transform:rotate(190deg) scaleX(1.7);opacity:.85;animation-timing-function:cubic-bezier(.45,0,.2,1)}
+ 51%{transform:rotate(var(--ang,150deg)) scaleX(1);opacity:.95}
+ 80%{transform:rotate(var(--ang,150deg)) scaleX(1);opacity:.95;animation-timing-function:ease-in}
+ 90%{transform:rotate(var(--ang,150deg)) scaleX(1);opacity:0}
+ 100%{transform:rotate(190deg) scaleX(1.7);opacity:0}}
+@keyframes glow2{0%,21%,39%{transform:scale(.6);opacity:.5}12%,30%{transform:scale(1.7);opacity:1}
+ 51%,80%{transform:scale(1.15);opacity:.95}92%,100%{transform:scale(.6);opacity:.45}}
+@keyframes litfade2{0%,44%{opacity:0}55%,80%{opacity:1}90%,100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.hero .beam .ray,.hero .beam .glow{animation:none;transform:rotate(var(--ang,150deg))}.hero .bg.lit{animation:none;opacity:1}}
+
+/* ===== 시안11: 시효 막대 — 시작(왼쪽)에서 완성(오른쪽)으로 채워짐 ===== */
+.track{position:relative;height:14px;border-radius:7px;background:rgba(255,255,255,.12)}
+.band:not(.dark) .track{background:var(--stone)}
+.track .bar{height:100%;clip-path:inset(0 100% 0 0 round 7px);transition:clip-path 2.6s cubic-bezier(.65,0,.35,1)}
+.track .dot{position:absolute;top:50%;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;background:var(--goldl,#e3b672);box-shadow:0 0 0 5px rgba(227,182,114,.22)}
+.track .dot.s{left:0}
+.track .dot.e{left:100%;transform:scale(0);transition:transform .5s cubic-bezier(.34,1.56,.64,1) 2.5s}
+.line .flag.r{opacity:0;transform:translateY(6px);transition:opacity .6s ease 2.4s,transform .6s ease 2.4s}
+.line .ticks span:last-child{opacity:0;transition:opacity .8s ease 1.2s}
+.line.on .track .bar{clip-path:inset(0 0 0 0 round 7px)}
+.line.on .track .dot.e{transform:scale(1)}
+.line.on .flag.r,.line.on .ticks span:last-child{opacity:1;transform:none}
+.term div{opacity:0;transform:translateY(14px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.term.on div{opacity:1;transform:none}.term.on div+div{transition-delay:.15s}
+@media (prefers-reduced-motion:reduce){.track .bar,.track .dot.e,.line .flag.r,.line .ticks span:last-child,.term div{transition:none}}
+
+/* ===== 시안11: 시효 진단서 샘플 ===== */
+.sample{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center;margin:56px 0 0}
+.sample .sheet{background:#fff;border:1px solid var(--stone,#e4ded3);box-shadow:0 28px 60px -24px rgba(15,30,43,.4),0 2px 6px rgba(15,30,43,.08);transform:rotate(-1.4deg) translateY(22px);opacity:0;transition:opacity .9s ease,transform 1.1s cubic-bezier(.2,.7,.2,1)}
+.sample.on .sheet{opacity:1;transform:rotate(-1.4deg)}
+.sample img{display:block;width:100%;height:auto}
+.sample figcaption{color:var(--sub);max-width:28em}
+.sample figcaption b{display:block;font-family:"Nanum Myeongjo","Noto Serif KR",serif;font-weight:800;font-size:clamp(24px,2.6vw,30px);color:var(--ink);margin-bottom:12px;letter-spacing:-.02em}
+@media(max-width:820px){.sample{grid-template-columns:minmax(0,1fr)}.sample .sheet{max-width:420px}}
+@media (prefers-reduced-motion:reduce){.sample .sheet{transition:none;opacity:1;transform:rotate(-1.4deg)}}
+
+/* ===== 시안11: 글씨 전체 한 단계 크게 ===== */
+body{font-size:18.5px}
+.lead{font-size:19.5px}
+h2{font-size:clamp(31px,3.8vw,47px)}
+h3{font-size:20.5px}
+.kick{font-size:14.5px}
+.hero .kicker{font-size:clamp(14px,1.3vw,16.5px)}
+.hero h1{font-size:clamp(36px,5vw,63px)}
+.hero p.lead{font-size:19px}
+.hero .hours{font-size:15px}
+.btn{font-size:17.5px}
+nav a{font-size:16px}
+header .tel{font-size:16.5px}
+.brand{font-size:18.5px}.brand small{font-size:14px}
+.ticks{font-size:15.5px}.ticks b{font-size:16.5px}.flag{font-size:15.5px}
+.term strong{font-size:40px}
+.stop div{font-size:18.5px}.stop span{font-size:15.5px}
+.law,.disc,details .src{font-size:15.5px}
+summary{font-size:19px}
+.case h3{font-size:26px}
+.tag,.case .tag2,.step .n{font-size:14px}
+.step h3{font-size:23px}
+.person h3{font-size:29px}.person .role{font-size:16px}
+.topics li{font-size:16.5px}
+.ways a b{font-size:21px}.ways a span{font-size:16.5px}
+.end h2{font-size:clamp(28px,3.9vw,46px)}
+footer{font-size:15.5px}
+.term+.law{margin-top:24px}
+
+
+/* ===== 시안11-2: 제목 글꼴을 굵은 고딕(포스터형)으로, 불빛 끝 조명 ===== */
+.hero h1{font-family:"Pretendard Variable",Pretendard,sans-serif;font-weight:900;letter-spacing:-.035em;line-height:1.22}
+h2,.end h2{font-family:"Pretendard Variable",Pretendard,sans-serif;font-weight:900;letter-spacing:-.04em;line-height:1.28}
+h3,.case h3,.person h3,.step h3,.sample figcaption b{font-family:"Pretendard Variable",Pretendard,sans-serif;font-weight:800;letter-spacing:-.03em}
+.hero .kicker{font-family:"Pretendard Variable",Pretendard,sans-serif;font-weight:800;letter-spacing:.06em}
+.kick{font-weight:800;letter-spacing:.08em}
+.term strong{font-family:"Pretendard Variable",Pretendard,sans-serif;font-weight:900;letter-spacing:-.03em}
+.hero .pool{position:absolute;left:0;top:0;width:var(--pw,120px);height:var(--ph,60px);margin:calc(var(--ph,60px)/-2) 0 0 calc(var(--pw,120px)/-2);border-radius:50%;pointer-events:none;z-index:1;mix-blend-mode:screen;
+ background:radial-gradient(ellipse at 50% 50%,rgba(235,242,255,.55),rgba(220,232,255,.22) 45%,rgba(210,225,255,0) 72%);opacity:0;animation:litfade2 13s ease-in-out infinite}
+@media screen and (max-width:820px){.hero .pool{display:none}}
+@media print{.hero .pool{display:none}}
+@media (prefers-reduced-motion:reduce){.hero .pool{animation:none;opacity:1}}
+@media screen and (max-width:820px){.hero .beam,.hero .pool{display:none}.hero .bg.lit{display:block;animation:none;opacity:1}}
+
+/* ===== 시안11-3: 시효 막대 — 볼 때마다 왼→오, 앞머리 점이 달리고 완성 지점에서 빛 고리 ===== */
+.track .bar{transition:none;clip-path:inset(0 100% 0 0 round 7px)}
+.track .dot.e{transition:none;transform:scale(0)}
+.track .dot.m{left:0;opacity:0;background:#fff4dc;box-shadow:0 0 14px 4px rgba(227,182,114,.75)}
+.track .ring{position:absolute;left:100%;top:50%;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;border:2px solid var(--goldl,#e3b672);opacity:0}
+.line .flag.r,.line .ticks span:last-child{transition:none;opacity:0}
+.line.on .track .bar{animation:fillbar 3.2s cubic-bezier(.6,0,.3,1) .3s both}
+.line.on .track .dot.m{animation:runner 3.2s cubic-bezier(.6,0,.3,1) .3s both}
+.line.on .track .dot.e{animation:popend .5s cubic-bezier(.34,1.56,.64,1) 3.45s both}
+.line.on .track .ring{animation:ringout 1.1s ease-out 3.5s both}
+.line.on .flag.r{animation:fadeup .6s ease 3.5s both}
+.line.on .ticks span:last-child{animation:fadeup .7s ease 1.8s both}
+@keyframes fillbar{from{clip-path:inset(0 100% 0 0 round 7px)}to{clip-path:inset(0 0 0 0 round 7px)}}
+@keyframes runner{0%{left:0;opacity:0}6%{opacity:1}96%{opacity:1}100%{left:100%;opacity:0}}
+@keyframes popend{from{transform:scale(0)}to{transform:scale(1)}}
+@keyframes ringout{0%{transform:scale(1);opacity:.9}100%{transform:scale(3.2);opacity:0}}
+@keyframes fadeup{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.line .track .bar{animation:none!important;clip-path:none}.line .track .dot.e{animation:none!important;transform:none}.line .track .dot.m,.line .track .ring{display:none}.line .flag.r,.line .ticks span:last-child{animation:none!important;opacity:1}}
+.kick{color:#7a5822}.dark .kick,.hero .kicker{color:var(--goldl,#e3b672)}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--goldl,#e3b672);outline-offset:3px}
+
+/* ===== 시안12: 글꼴(포스터형 굵은 제목) ===== */
+.hero h1,h2,.end h2,.term strong{font-family:"Black Han Sans","Pretendard Variable",sans-serif;font-weight:400;letter-spacing:-.01em}
+.hero h1{line-height:1.25}
+h2{line-height:1.3}
+
+/* ===== 시안12: 간격 정리 — 한 가지 리듬(8px 배수), 한 가지 폭 ===== */
+.band{padding-block:clamp(72px,8vw,112px)}
+.in{max-width:1120px}
+.kick{margin:0 0 12px}
+h2{margin:0 0 16px}
+.head{margin-bottom:48px}
+.head .lead,.in>.lead{margin:0;max-width:38em}
+.in>h2+.lead{margin-bottom:40px}
+h3{margin:0 0 12px}
+.time,.apply{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:start}
+@media(max-width:820px){.time,.apply{grid-template-columns:minmax(0,1fr);gap:40px}}
+.line{margin:0 0 8px}
+.term{margin-top:32px;gap:24px}
+.term+.law{margin-top:24px}
+.law{margin:24px 0 0}
+.stop{gap:16px;margin:24px 0}
+.cases,.people,.work,.plist,.two{gap:48px 64px;margin-top:0}
+.steps{margin-top:0;gap:0 32px}.step{margin-right:0;padding-right:0}
+.person{padding:32px 0 0;gap:24px}
+.person ul{margin:8px 0 0;padding-left:1.1em}.person li{margin-bottom:6px}
+.ways{border-bottom:1px solid var(--line)}
+.ways a{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:24px;align-items:baseline;padding:24px 0}
+.ways a b{white-space:nowrap}
+.ways a span{text-align:left}
+.check{margin:0;padding-left:1.1em}.check li{margin-bottom:12px}
+.apply h3{margin-top:0}
+.sample{margin-top:64px}
+details{padding:0}summary{padding:20px 40px 20px 0}
+.ticks span:last-child{text-align:right}
+.kisan{margin-top:64px;padding-top:40px;border-top:1px solid rgba(255,255,255,.14)}
+.kisan ol{list-style:none;counter-reset:k;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin:24px 0 0;padding:0}
+.kisan li{counter-increment:k;color:#b9c4cc}
+.kisan li::before{content:counter(k);display:block;font-family:"Black Han Sans",sans-serif;font-size:32px;line-height:1;color:var(--goldl,#e3b672);margin-bottom:12px}
+.kisan li b{display:block;color:#f6f3ec;font-size:19px;margin-bottom:6px}
+@media(max-width:820px){.kisan ol{grid-template-columns:minmax(0,1fr);gap:24px}}
+
+/* ===== 시안12: 마지막 장 — 사진 배경 ===== */
+.end.photo{position:relative;overflow:hidden;background:#1b1410;text-align:left;padding-block:clamp(120px,14vw,200px)}
+.end.photo .endbg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 30%}
+.end.photo::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(18,12,8,.62) 0%,rgba(18,12,8,.32) 42%,rgba(18,12,8,0) 68%);z-index:1}
+.end.photo .in{position:relative;z-index:2}
+.end.photo h2{margin:0 0 16px;max-width:13em;color:#fff;font-size:clamp(32px,4.2vw,54px);text-shadow:0 2px 24px rgba(0,0,0,.35)}
+.end.photo .endsub{font-size:clamp(19px,1.8vw,23px);color:#fff3e2;margin:0 0 40px;font-weight:600;text-shadow:0 1px 14px rgba(0,0,0,.4)}
+@media(max-width:820px){.end.photo::before{background:linear-gradient(180deg,rgba(18,12,8,.55),rgba(18,12,8,.25))}}
+
+/* ===== 시안12: 불빛 — 사람 둘레 둥근 빛 ===== */
+.hero .pool{background:radial-gradient(circle at 50% 50%,rgba(240,246,255,.62),rgba(225,236,255,.3) 38%,rgba(210,225,255,0) 70%)}
+
+/* ===== 시안13: 줄바꿈·정렬 다듬기 ===== */
+body{word-break:keep-all;overflow-wrap:break-word}
+h1,h2,h3,.lead,.endsub,summary{text-wrap:balance}
+p,li,dd{text-wrap:pretty}
+.bname{display:block;line-height:1.28;font-size:16.5px;font-weight:800;letter-spacing:-.01em}
+.brand{align-items:center}
+#about .head .lead{max-width:none;line-height:1.9}
+.term div{text-align:right}
+.laws{margin-top:48px;padding-top:20px;border-top:1px solid rgba(255,255,255,.1)}
+.laws p{margin:0 0 6px;font-size:15px;color:#93a1ab;max-width:none}
+.kisan{margin-top:40px;border-top:0;padding-top:0}
+.ways a span{text-wrap:pretty}
+
+/* ===== 시안14: 불빛 각도는 바깥 층(JS가 매번 계산)이 잡고, 움직임은 그 안에서 상대 각도로 — 화면이 바뀌어도 항상 사람에게 닿음 ===== */
+.hero .beam{transform-origin:0 0}
+.hero .beam .ray{animation:sweep3 13s linear infinite}
+@keyframes sweep3{
+ 0%{transform:rotate(44deg) scaleX(1.7);opacity:0;animation-timing-function:ease-out}
+ 3%{transform:rotate(44deg) scaleX(1.7);opacity:.8;animation-timing-function:ease-in}
+ 12%{transform:rotate(34deg) scaleX(.04);opacity:.9;animation-timing-function:ease-out}
+ 21%{transform:rotate(24deg) scaleX(-.75);opacity:.7;animation-timing-function:ease-in}
+ 30%{transform:rotate(34deg) scaleX(.04);opacity:.9;animation-timing-function:ease-out}
+ 39%{transform:rotate(44deg) scaleX(1.7);opacity:.85;animation-timing-function:cubic-bezier(.45,0,.2,1)}
+ 51%{transform:rotate(0deg) scaleX(1);opacity:.95}
+ 80%{transform:rotate(0deg) scaleX(1);opacity:.95;animation-timing-function:ease-in}
+ 90%{transform:rotate(0deg) scaleX(1);opacity:0}
+ 100%{transform:rotate(44deg) scaleX(1.7);opacity:0}}
+@media (prefers-reduced-motion:reduce){.hero .beam .ray{animation:none;transform:none}}
+
+/* ===== 시안14: 머리 띠 — 이름 두 줄 고정, 버튼 글자 한 줄 ===== */
+.brand{flex:none}
+.bname{font-size:14.5px;line-height:1.3;white-space:nowrap}
+header .kakao,header .tel,header .btn{white-space:nowrap;flex:none}
+@media(max-width:1180px){nav a{padding:10px 8px;font-size:15px}}
+
+/* ===== 상담 신청: 오른쪽 칸 높이를 왼쪽 첫 줄에 맞춤 ===== */
+.apply>div:last-child{border-top:1px solid var(--line);padding-top:24px}
+.apply>div:last-child h3{margin:0 0 16px;line-height:1.5}
+.ways a b{line-height:1.5}
+.ways a span{text-wrap:balance}
+.person{grid-template-columns:200px minmax(0,1fr);align-items:stretch}.person img,.person .ph{width:200px;height:100%;min-height:0;object-fit:cover;object-position:50% 20%}.people{align-items:start}.person ul li:last-child{margin-bottom:0}@media(max-width:420px){.person img,.person .ph{width:160px;height:190px;min-height:0}}.person{grid-template-columns:clamp(130px,15vw,200px) minmax(0,1fr)}.person img,.person .ph{width:100%}.person li.l3 span{white-space:nowrap}.person li.l3 span:nth-child(2)::after{content:'';}.person li.l3{text-wrap:wrap}@media(min-width:761px){.person li.l3 span{display:block}.person li{font-size:clamp(15px,1.35vw,18px)}}@media(max-width:1000px){.people{grid-template-columns:minmax(0,1fr)}.person li{font-size:17px}}@media(max-width:600px){.person li.l3 span{white-space:normal}.person{grid-template-columns:110px minmax(0,1fr);gap:16px}.person li{font-size:16px}.person li.l3{font-size:15px;letter-spacing:-.03em;text-wrap:balance}}</style>
+</head>
+<body>
+
+<header>
+ <div class="in">
+  <a class="brand" href="#top"><img src="logo.png" alt="체납소멸 SOS 로고"><span class="bname">세무법인 온세<br>체납권익 지원팀</span></a>
+  <nav aria-label="바로가기">
+   <a href="#about">소멸시효 알기</a><a href="#work">도와드리는 일</a><a href="#cases">함께한 일</a><a href="#team">지원팀 소개</a><a href="#faq">자주 묻는 질문</a><a href="#apply">상담 신청</a>
+  </nav>
+  <a class="tel" href="tel:01020507029" aria-label="전화 010-2050-7029">전화<span> 010-2050-7029</span></a>
+  <a class="btn kakao" href="https://pf.kakao.com/_tmYxmX">카톡 상담</a>
+ </div>
+</header>
+
+<section class="hero night" id="top">
+ <img class="bg" src="hero-star-plate.jpg" alt="별이 가득한 짙푸른 밤하늘 아래, 바위에 주저앉은 사람을 등대 불빛이 비추는 장면">
+ <img class="bg lit" src="hero-star-lit.jpg" alt="" aria-hidden="true">
+ <div class="pool" aria-hidden="true"></div><div class="beam" aria-hidden="true"><i class="ray"></i><i class="glow"></i></div>
+ <div class="in">
+  <div class="txt">
+   <p class="kicker">법의 사각지대, 소멸시효는 정당한 권리</p>
+   <div class="rule"></div>
+   <h1><span>너무 자책하지 마세요.</span><span>법이 허용하는 권리입니다.</span></h1>
+   <p class="lead">오래된 국세 체납, 서류로 확인해 드립니다. 국가가 세금을 걷을 수 있는 권리에도 법이 정한 기간이 있습니다. 그 기간이 지났는지, 근거 조문과 함께 차분히 살펴 드립니다.</p>
+   <div class="cta">
+    <a class="btn kakao" href="https://pf.kakao.com/_tmYxmX">카카오톡으로 무료 1차 확인</a>
+    <a class="btn ghost" href="tel:01020507029">전화 010-2050-7029</a>
+   </div>
+   <p class="hours">평일 09:00~18:00 · 카카오톡은 언제든 남겨 주시면 영업일 1일 안에 답을 드립니다.</p>
+  </div>
+ </div>
+</section>
+
+<section class="band dark" id="about">
+ <div class="in">
+  <div class="head">
+   <p class="kick">어둠 속에서도 시간은 흐르고 있었습니다</p>
+  <h2>세금에도 법이 정한 기간이 있습니다</h2>
+   <p class="lead">세금을 걷을 수 있는 국가의 권리도<br>법이 정한 기간 안에 행사하지 않으면 사라집니다.<br>이 기간이 지나면 세금을 낼 의무도 함께 없어집니다.<br>세금은 내는 것이 원칙이고, 이 기간은 법이 정한 약속입니다.</p>
+  </div>
+  <div class="time">
+  <div>
+   <div class="line" aria-hidden="true">
+    <span class="flag l">독촉장 납부기한 다음 날</span><span class="flag r">소멸시효 완성</span>
+    <div class="track"><div class="bar"></div><i class="dot s"></i><i class="dot e"></i><i class="dot m"></i><i class="ring"></i></div>
+    <div class="ticks"><span><b>시작</b>기산일</span><span><b>5년 또는 10년</b>그동안 중단 사유가 없으면</span></div>
+   </div>
+   <div class="term">
+    <div><strong>5년</strong>체납액 5억 원 미만</div>
+    <div><strong>10년</strong>체납액 5억 원 이상</div>
+   </div>
+  </div>
+  <div>
+   <h3>다시 처음부터 세는 경우는 네 가지뿐입니다</h3>
+   <p>법은 시효가 끊겨 처음부터 다시 세는 경우(중단)를 네 가지로 정해 두었습니다. 그 사유가 생긴 뒤 정해진 때부터 다시 5년(또는 10년)을 셉니다.</p>
+   <div class="stop">
+    <div>납부고지<span>세금을 내라는 고지</span></div>
+    <div>독촉<span>기한이 지나 보내는 독촉장</span></div>
+    <div>교부청구<span>다른 절차에 배당 요구</span></div>
+    <div>압류<span>재산을 묶어 두는 처분</span></div>
+   </div>
+   <h3>압류가 있다고 영원히 멈추는 것은 아닙니다</h3>
+   <p>압류가 걸려 있는 동안은 시효가 새로 시작하지 못하지만, 압류가 풀리면 그때부터 다시 셉니다. 또 법은 팔아도 남을 것이 없는 압류처럼 일정한 경우에는 압류를 풀도록 정하고 있습니다.</p>
+  </div>
+  </div>
+  <div class="laws"><p>근거: 국세기본법 제26조 제3호, 제27조. 시작일은 실무상 첫 독촉장에 적힌 납부기한의 다음 날로 봅니다(국세기본법 제28조 제2항 제2호, 국세징수법 제10조).</p><p>근거: 국세기본법 제28조 제1항·제2항 제4호, 국세징수법 제57조 제1항</p></div>
+  <div class="kisan">
+   <h3>기산일은 재산 상태에 따라 세 갈래로 나뉩니다</h3>
+   <ol>
+    <li><b>재산이 없는 경우</b>독촉장 납부기한 다음 날부터 진행합니다.</li>
+    <li><b>저당 잡힌 부동산이 경매에 들어간 경우</b>세무서의 교부청구가 경매 종료로 끝난 다음 날부터 진행합니다.</li>
+    <li><b>예금을 압류해 일부 충당한 경우</b>압류한 예금이 추심·충당으로 끝났다면, 남은 체납액은 충당한 다음 날부터 다시 진행한다고 볼 수 있습니다. 다만 세무서가 압류를 풀지 않고 두는 경우가 많아, 압류 해제 요청을 함께 합니다.</li>
+   </ol>
+  </div>
+ </div>
+</section>
+
+<section class="band dark" id="who">
+ <div class="in">
+  <p class="kick">혼자 짊어지지 않으셔도 됩니다</p>
+  <h2>이런 분의 이야기를 듣습니다</h2>
+  <p class="lead">체납 기간이나 금액이 적어도 괜찮습니다. 다만 아래 경우는 너그러이 양해 부탁드립니다.</p>
+  <div class="two">
+   <div class="box">
+    <h3>상담해 드립니다</h3>
+    <ul>
+     <li>세무서에서 고지서나 독촉장을 받은 국세(부가가치세, 종합소득세, 양도소득세, 법인세 등) 체납이 있는 분</li>
+     <li>사업을 이미 정리(폐업)하신 분</li>
+     <li>오래전 압류가 걸려 있는데 그 뒤로 아무 소식이 없는 분</li>
+     <li>내 체납이 시효에 해당하는지 잘 모르겠는 분</li>
+    </ul>
+   </div>
+   <div class="box no">
+    <h3>지금은 상담하지 않습니다</h3>
+    <ul>
+     <li>지방세나 건강보험료 등 4대보험료만 있는 분(담당 기관과 법이 다릅니다)</li>
+     <li>지금 사업을 계속하고 계신 분(새 세금이 계속 생기고 징수 절차도 함께 진행되어 시효를 따지기 어려운 경우가 많습니다)</li>
+    </ul>
+   </div>
+  </div>
+  <div class="notice">
+   <h3>국가 제도가 더 나으면 그것부터 말씀드립니다</h3>
+   <p>'생계형 체납자 납부의무 소멸 특례'가 있습니다. 실태조사일 이전에 폐업한 개인사업자의 종합소득세·부가가치세 체납으로서 2025년 1월 1일 이전에 생긴 체납액이 5천만 원 이하이면, 요건을 갖출 때 2026년부터 2028년까지 신청할 수 있습니다. 해당하실 것 같으면 이 제도를 먼저 알아보시길 권합니다.</p>
+   <p class="law" style="margin:0">근거: 조세특례제한법 제99조의15</p>
+  </div>
+ </div>
+</section>
+
+<svg class="horizon" viewBox="0 0 1440 160" preserveAspectRatio="none" aria-hidden="true"><path d="M0 160 L0 96 C240 60 480 120 720 92 C960 64 1200 104 1440 80 L1440 160Z" fill="#ece7f1"/><circle cx="1080" cy="104" r="44" fill="#fde3bf"/><path d="M0 160 L0 112 C260 84 520 132 760 110 C1000 88 1220 124 1440 104 L1440 160Z" fill="#ece7f1"/></svg>
+<section class="band dawn" id="work">
+ <div class="in">
+  <p class="kick">불을 켜면 보이는 것들</p>
+  <h2>이런 상황을 함께 살펴 드립니다</h2>
+  <p class="lead">국세 체납이 오래 남아 있는 사정은 사람마다 다릅니다. 아래 경우에 해당하시면 서류로 하나씩 확인해 드립니다.</p>
+  <div class="work">
+   <div><h3>오래된 체납, 시효가 지났는지</h3><p>독촉장을 받은 지 오래됐는데 아직 체납으로 남아 있는 경우, 고지·독촉·압류 기록을 맞춰 시효가 지났는지 확인합니다.</p></div>
+   <div><h3>팔아도 남을 것이 없는 압류</h3><p>오래전에 걸린 압류가 실제로는 세금에 충당될 것이 없는 경우, 법이 정한 압류 해제를 요청할 수 있는지 살핍니다.</p></div>
+   <div><h3>보험 압류</h3><p>보험은 압류만 걸어 두고 해지나 추심이 되지 않은 채 오래 방치되는 경우가 많습니다. 정리 방법과 그 뒤 시효가 어떻게 진행되는지 함께 따져 봅니다. 치료비 등 보장성 보험금 일부는 법이 압류를 금지합니다.</p></div>
+   <div><h3>예금 압류</h3><p>통장이 압류된 채 오래 지난 경우, 실제로 충당된 금액이 있었는지와 압류 이후의 시효를 확인합니다. 일정 금액 미만의 소액 예금은 법이 압류를 금지합니다.</p></div>
+   <div><h3>제2차 납세의무</h3><p>폐업한 법인의 체납이 과점주주인 대표나 주주에게 넘어온 경우, 제2차 납세의무 지정이 법이 정한 요건에 맞는지 서류로 확인하고, 맞지 않으면 소명을 돕습니다. 지정된 뒤의 시효도 따로 살핍니다.</p></div>
+  </div>
+  <p class="law">근거: 국세기본법 제27조·제28조·제39조, 국세징수법 제41조·제42조·제57조, 같은 법 시행령 제31조·제32조</p>
+ </div>
+</section>
+
+<section class="band early" id="steps">
+ <div class="in">
+  <p class="kick">서두르지 않아도 됩니다</p>
+  <h2>서두르지 않고, 순서대로 확인합니다</h2>
+  <div class="steps">
+   <div class="step">
+    <p class="n">첫째</p>
+    <span class="tag">무료</span>
+    <h3>1차 확인</h3>
+    <p>카카오톡에서 질문 5개에 고르기만 하시면 1분이면 끝납니다. 이름, 주민등록번호, 계좌번호는 묻지 않습니다. 답은 영업일 1일 안에 카카오톡 채팅으로 드리고, 서류로 확인해 볼 필요가 있는지를 알려 드립니다.</p>
+   </div>
+   <div class="step">
+    <p class="n">둘째</p>
+    <span class="tag">비용은 미리 안내</span>
+    <h3>정밀진단</h3>
+    <p>체납 내역과 고지, 독촉, 압류 기록을 하나하나 맞춰 보고 시효 진단서로 정리해 드립니다. 시작하기 전에 비용을 먼저 말씀드리고, 동의하실 때만 진행합니다.</p>
+   </div>
+   <div class="step">
+    <p class="n">셋째</p>
+    <span class="tag">필요할 때만</span>
+    <h3>해결 진행</h3>
+    <p>시효가 지났거나 풀어야 할 압류가 확인되면 세무서에 서면으로 요청합니다. 소송이 필요한 경우는 제휴 변호사와 함께합니다.</p>
+   </div>
+  </div>
+  <figure class="sample">
+   <div class="sheet"><img src="sample-diag.jpg" alt="국세 체납 소멸시효 진단서 작성 예시 첫 장. 진단서 번호, 의뢰인, 결론, 체납 현황 표가 보입니다." width="1000" height="1246" loading="lazy"></div>
+   <figcaption><b>시효 진단서 샘플</b>정밀진단을 마치면 이런 진단서로 정리해 드립니다. 체납 건마다 기산일, 중단 사유, 압류의 실익을 표로 보여 드립니다. 그림의 사건, 사람, 금액은 모두 지어낸 것입니다.</figcaption>
+  </figure>
+ </div>
+</section>
+
+<section class="band rise" id="cases">
+ <div class="in">
+  <p class="kick">먼저 길을 찾은 분들</p>
+  <h2>저희가 함께한 일</h2>
+  <p class="lead">실제로 처리한 일 가운데 두 가지를 알아볼 수 없도록 줄여 소개합니다. 같은 결과를 약속하는 것이 아니라, 어떤 방법으로 살피는지 보여 드리려는 것입니다.</p>
+  <div class="cases">
+   <article class="case">
+    <span class="tag2">소멸시효 · 진행 중</span>
+    <h3>잔액 없는 통장 압류 때문에 멈춰 있던 시효</h3>
+    <dl>
+     <dt>사정</dt><dd>폐업한 법인의 체납이 오래 남아 있었고, 여러 건의 예금 압류 때문에 소멸시효가 중단된 상태였습니다. 그런데 압류 대부분은 세금에 충당된 이력이 없었습니다.</dd>
+     <dt>저희가 한 일</dt><dd>세무서에서 압류별 추심·충당 이력을 확인해, 효력이 있는 압류와 없는 압류를 나누었습니다. 효력 없는 압류는 해제·삭제를, 시효 기산일은 마지막 충당일 다음 날로 봐 달라고 요청했습니다. 효력이 있는 보험 압류는 의뢰인이 손해를 보지 않도록 그대로 두었습니다.</dd>
+     <dt>지금</dt><dd>멈춰 있던 시효가 다시 진행되도록 절차를 밟고 있습니다.</dd>
+    </dl>
+   </article>
+   <article class="case">
+    <span class="tag2">제2차 납세의무 · 지정 철회</span>
+    <h3>경영에 관여하지 않은 주주에게 온 법인 체납</h3>
+    <dl>
+     <dt>사정</dt><dd>폐업한 법인의 지분 대부분이 의뢰인 명의였다는 이유로, 법인 체납에 대한 제2차 납세의무 지정 안내를 받았습니다. 의뢰인은 법인 운영에 관여하지 않았습니다.</dd>
+     <dt>저희가 한 일</dt><dd>2021년부터 바뀐 법(국세기본법 제39조)에 따라 지분만이 아니라 경영에 지배적 영향력을 행사했는지를 따져야 한다는 점을 공적 자료로 소명했습니다. 명의 문제로 생길 수 있는 증여세 쟁점도 미리 검토했습니다.</dd>
+     <dt>결과</dt><dd>관할 세무서가 제2차 납세의무 지정을 철회(보류)했습니다.</dd>
+    </dl>
+   </article>
+  </div>
+  <p class="disc">개인정보 보호를 위해 금액, 시기, 지역, 업종은 적지 않았습니다. 결과는 사정마다 다릅니다.</p>
+ </div>
+</section>
+
+<section class="band early" id="team">
+ <div class="in">
+  <p class="kick">그 길을 먼저 걸어 본 사람들</p>
+  <h2>체납 실무를 해 본 사람들이 직접 봅니다</h2>
+  <p class="lead">세무서에서 체납 업무를 직접 처리해 본 경험으로, 서류 속 날짜 하나까지 확인합니다.</p>
+  <div class="people">
+   <div class="person">
+    <img src="yang.jpg" alt="양경섭 대표세무사 사진" width="160" height="178">
+    <div>
+     <p class="role">대표세무사</p>
+     <h3>양경섭</h3>
+     <ul>
+      <li>국세청 경력 13년</li>
+      <li>일선 세무서 체납 실무 업무 경험</li>
+      <li>세무법인 온세 대표세무사</li>
+     </ul>
+    </div>
+   </div>
+   <div class="person">
+    <div class="ph" aria-hidden="true">노현철</div>
+    <div>
+     <p class="role">부장</p>
+     <h3>노현철</h3>
+     <ul>
+      <li>국세청 15년 경력</li>
+      <li class="l3"><span>일선 세무서 10년 이상의 체납업무 중</span> <span>납세자의 사정을 살펴 다수의</span> <span>소멸시효 업무를 경험함</span></li>
+     </ul>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band morning" id="promise">
+ <div class="in">
+  <p class="kick">아침이 와도 지킬 것</p>
+  <h2>저희가 지키는 약속</h2>
+  <div class="plist">
+   <div><h3>결과를 미리 약속하지 않습니다</h3><p>성공률이나 '전액 소멸' 같은 말은 쓰지 않습니다. 국세 소멸시효는 납부고지, 독촉, 교부청구, 압류가 언제 있었는지를 하나하나 맞춰 봐야 결론이 나오고, 같은 금액이라도 사정마다 결과가 다르기 때문입니다. 서류로 확인한 만큼만 솔직하게 말씀드리겠습니다.</p></div>
+   <div><h3>근거를 함께 보여 드립니다</h3><p>설명마다 어느 법 몇 조인지 적어 드립니다. 저희 말이 아니라 법이 정한 내용으로 판단하실 수 있도록 하겠습니다.</p></div>
+   <div><h3>성실히 내신 분들을 잊지 않습니다</h3><p>성실히 세금을 내신 분들이 있기에 이 제도도 엄격하게 운영되어야 합니다. 그래서 저희는 법이 정한 요건에 맞는지만 서류로 확인하고, 요건이 안 되면 그대로 말씀드립니다. 낼 수 있는 형편이라면 내는 것이 원칙이라는 점도 함께 말씀드립니다.</p></div>
+   <div><h3>세무서 안내를 피하라고 하지 않습니다</h3><p>세무서나 체납관리단의 연락을 피하라는 조언은 드리지 않습니다. 형편에 맞는 공적 제도가 있으면 그것을 먼저 안내해 드립니다.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="library">
+ <div class="in">
+  <p class="kick">조금 더 알고 싶으시다면</p>
+  <h2>자료실</h2>
+  <p class="lead">유튜브 '체납소멸 SOS'에서 국세 체납과 소멸시효를 1분 쇼츠로 쉽게 풀어 드립니다.</p>
+  <ul class="topics">
+   <li>세금에도 시효가 있나요</li><li>시효는 언제부터 세나요</li><li>압류되면 시효가 멈추나요</li><li>압류하지 못하는 재산</li><li>보험이 압류됐을 때</li><li>통장이 압류됐을 때</li><li>제2차 납세의무란</li><li>생계형 체납자 소멸 특례</li>
+  </ul>
+  <div class="yt">
+   <img src="logo.png" alt="">
+   <div>
+    <h3 style="margin-bottom:.2em">유튜브 '체납소멸 SOS'</h3>
+    <p style="margin:0;color:var(--sub)">새 영상은 채널에서 먼저 보실 수 있습니다.</p>
+   </div>
+   <a class="btn ghost" href="https://www.youtube.com/@세무법인온세체납센터">채널 보러 가기</a>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="faq">
+ <div class="in"><div style="max-width:820px">
+  <p class="kick">많이들 물어보십니다</p>
+  <h2>자주 묻는 질문</h2>
+  <details><summary>시효로 세금을 없애는 게 떳떳하지 못한 것 아닌가요?</summary><p>그렇게 고민하시는 것만으로도 성실한 분이라는 뜻입니다. 소멸시효는 편법이 아니라 법이 정한 정당한 권리입니다. 국가도 정해진 기간 안에 절차를 밟아야 하고, 그 기간이 지났는지를 확인하는 것은 누구나 할 수 있는 일입니다. 너무 자책하지 마세요.</p></details>
+  <details><summary>제 세금이 국세인지 어떻게 알 수 있나요?</summary><p>고지서나 독촉장을 보낸 곳이 '○○세무서'이면 국세이고, 시청·구청·군청이면 지방세입니다. 부가가치세, 종합소득세, 양도소득세, 법인세, 상속·증여세가 대표적인 국세입니다. 잘 모르시면 1차 확인에서 '모름'을 고르셔도 괜찮습니다.</p></details>
+  <details><summary>시효는 언제부터 세나요?</summary><p>실무에서는 첫 독촉장에 적힌 납부기한의 다음 날부터 세기 시작한다고 보시면 됩니다. 신고하고 못 낸 세금은 세무서가 고지서를 보내고 그래도 못 내면 독촉장을 보내고, 세무서가 고지한 세금도 기한까지 못 내면 독촉장이 나오기 때문입니다.</p><p class="src">근거: 국세기본법 제28조 제2항 제2호, 국세징수법 제10조</p></details>
+  <details><summary>압류하지 못하는 재산도 있나요?</summary><p>법은 생활에 꼭 필요한 것은 압류하지 못하게 정하고 있습니다. 옷·이불·가구 같은 생활필수품, 석 달 치 식료품과 연료, 안경·보청기·휠체어, 경형자동차, 일정 금액 미만의 소액 예금, 치료비 보험금 등 보장성 보험금 일부, 급여의 절반(일정 금액까지) 등이 대표적입니다. 생활은 지키면서 정리하라는 것이 법의 뜻입니다.</p><p class="src">근거: 국세징수법 제41조·제42조, 같은 법 시행령 제31조·제32조</p></details>
+  <details><summary>광고에서 '성공률 90%', '전액 소멸'이라고 봤는데 사실인가요?</summary><p>다른 곳 광고가 맞는지는 저희가 판단해 드리기 어렵습니다. 다만 저희는 성공률이나 '전액 소멸' 같은 결과를 미리 약속하지 않습니다. 서류로 확인한 만큼만 솔직하게 말씀드리겠습니다.</p></details>
+  <details><summary>통장에 압류만 걸려 있으면 시효가 계속 멈춰 있나요?</summary><p>세무서가 예금 등을 압류하고 바로 충당하지 않은 채 두는 경우가 있습니다. 압류가 유지되는 동안은 시효가 새로 시작하지 못하지만, 시효 진행을 원하면 세무서에 체납처분 속행을 요청할 수 있습니다. 실제로 어떻게 할지는 압류 내역을 확인한 뒤 말씀드립니다.</p><p class="src">근거: 국세기본법 제28조</p></details>
+  <details><summary>꼭 전문가 상담을 받아야 하나요?</summary><p>단순한 경우는 세무서 담당자에게 직접 문의해도 해결될 수 있습니다. '세금면책', '세금탕감' 같은 광고에 현혹되지 마시고, 법 조문부터 확인해 보시기 바랍니다.</p></details>
+  <details><summary>상담 비용은 얼마인가요?</summary><p>1차 확인은 무료입니다. 정밀진단부터는 사정에 따라 달라 상담에서 먼저 안내해 드리고, 동의하실 때만 진행합니다.</p></details>
+ </div></div>
+</section>
+
+<section class="band morning" id="apply">
+ <div class="in">
+  <div class="head">
+   <p class="kick">오늘, 첫 연락</p>
+  <h2>상담 신청</h2>
+   <p class="lead">편하신 방법으로 연락 주세요. 1차 확인은 무료입니다.</p>
+  </div>
+  <div class="apply">
+  <div>
+   <div class="ways">
+    <a href="https://pf.kakao.com/_tmYxmX"><b>카카오톡 무료 1차 확인</b><span>질문 5개, 1분.<br>영업일 1일 안에 답을 드립니다.</span></a>
+    <a href="tel:01020507029"><b>전화 010-2050-7029</b><span>평일 09:00~18:00</span></a>
+   </div>
+  </div>
+  <div>
+   <h3>상담 전에 알아 두실 점</h3>
+   <ul class="check">
+    <li>국세만 살펴드립니다. 지방세나 건강보험료 등 4대보험료만 있는 분은 상담하지 않습니다.</li>
+    <li>지금 사업을 계속하고 계신 분은 상담하지 않습니다.</li>
+    <li>체납 기간이나 금액이 적어도 괜찮습니다.</li>
+    <li>카카오톡 1차 확인에서는 이름, 주민등록번호, 계좌번호를 묻지 않습니다.</li>
+   </ul>
+  </div>
+  </div>
+ </div>
+</section>
+
+<section class="band end photo">
+ <img class="endbg" src="end-hug.jpg" alt="" aria-hidden="true">
+ <div class="in">
+  <h2>당신의 내일을 응원합니다.</h2>
+  <p class="endsub">온세가 그 첫발을 함께 하겠습니다.</p>
+  <a class="btn kakao" href="https://pf.kakao.com/_tmYxmX">카카오톡으로 무료 1차 확인</a>
+ </div>
+</section>
+
+<footer class="band" style="padding-block:36px">
+ <div class="in">
+  <div>
+   <p><b>세무법인 온세 체납권익 지원팀</b><br>대표자 양경섭 · 사업자등록번호 519-87-03365</p>
+   <p>서울시 강남구 테헤란로 226, 태왕빌딩 8층 (역삼역 1번 출구)<br>대표전화 <a class="tel" href="tel:01020507029">010-2050-7029</a> · 평일 09:00~18:00</p>
+   <p><a href="privacy.html">개인정보처리방침</a></p>
+  </div>
+  <div>
+   <p>이 홈페이지의 내용은 국세 소멸시효에 관한 일반적인 안내이며, 개별 사정에 따라 결과가 다를 수 있습니다. 구체적인 판단은 서류 확인 뒤에 말씀드립니다.</p>
+   <p>카카오톡 채널 <a href="https://pf.kakao.com/_tmYxmX">pf.kakao.com/_tmYxmX</a></p>
+  </div>
+ </div>
+</footer>
+
+<script>
+(function(){
+ var hero=document.querySelector('.hero'),img=hero.querySelector('.bg'),beam=hero.querySelector('.beam'),pool=hero.querySelector('.pool');
+ var LX=0.881,LY=0.153,TX=0.5146,TY=0.540,PX=0.68,PY=0.5; // 등대 불, 사람 위치(그림 비율), object-position
+ function place(){
+  if(!img.naturalWidth)return;
+  var W=hero.clientWidth,H=hero.clientHeight,iw=img.naturalWidth,ih=img.naturalHeight;
+  var s=Math.max(W/iw,H/ih),dw=iw*s,dh=ih*s,ox=(W-dw)*PX,oy=(H-dh)*PY;
+  var lx=ox+dw*LX,ly=oy+dh*LY,tx=ox+dw*TX,ty=oy+dh*TY,dx=tx-lx,dy=ty-ly;
+  beam.style.left=lx+'px';beam.style.top=ly+'px';
+  beam.style.setProperty('--len',Math.round(Math.hypot(dx,dy)*1.04)+'px');
+  beam.style.setProperty('--wid',Math.round(dh*0.075)+'px');
+  if(pool){pool.style.left=tx+'px';pool.style.top=ty+'px';pool.style.setProperty('--pw',Math.round(dh*0.13)+'px');pool.style.setProperty('--ph',Math.round(dh*0.13)+'px');}
+  var ang=(Math.atan2(dy,dx)*180/Math.PI).toFixed(2);beam.style.setProperty('--ang',ang+'deg');beam.style.transform='rotate('+ang+'deg)';
+ }
+ place();img.addEventListener('load',place);addEventListener('load',place);addEventListener('resize',place);
+ if(window.ResizeObserver)new ResizeObserver(place).observe(hero);
+ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(place);
+})();
+</script>
+<script>
+(function(){
+ var els=document.querySelectorAll('.line,.term,.sample');
+ if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('on')});return;}
+ var io=new IntersectionObserver(function(es){es.forEach(function(e){var t=e.target;if(e.intersectionRatio>=.45){t.classList.add('on');if(!t.classList.contains('line'))io.unobserve(t);}else if(t.classList.contains('line')&&e.intersectionRatio===0){t.classList.remove('on');}})},{threshold:[0,.45]});
+ els.forEach(function(e){io.observe(e)});
+})();
+</script>
+
+</body>
+</html>
