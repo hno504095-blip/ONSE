@@ -479,7 +479,7 @@ header .kakao,header .tel,header .btn{white-space:nowrap;flex:none}
 .apply>div:last-child h3{margin:0 0 16px;line-height:1.5}
 .ways a b{line-height:1.5}
 .ways a span{text-wrap:balance}
-.person{grid-template-columns:200px minmax(0,1fr);align-items:stretch}.person img,.person .ph{width:200px;height:100%;min-height:0;object-fit:cover;object-position:50% 20%}.people{align-items:start}.person ul li:last-child{margin-bottom:0}@media(max-width:420px){.person img,.person .ph{width:160px;height:190px;min-height:0}}.person{grid-template-columns:clamp(130px,15vw,200px) minmax(0,1fr)}.person img,.person .ph{width:100%}.person li.l3 span{white-space:nowrap}.person li.l3 span:nth-child(2)::after{content:'';}.person li.l3{text-wrap:wrap}@media(min-width:761px){.person li.l3 span{display:block}.person li{font-size:clamp(15px,1.35vw,18px)}}@media(max-width:1000px){.people{grid-template-columns:minmax(0,1fr)}.person li{font-size:17px}}@media(max-width:600px){.person li.l3 span{white-space:normal}.person{grid-template-columns:110px minmax(0,1fr);gap:16px}.person li{font-size:16px}.person li.l3{font-size:15px;letter-spacing:-.03em;text-wrap:balance}}</style>
+.person{grid-template-columns:200px minmax(0,1fr);align-items:stretch}.person img,.person .ph{width:200px;height:100%;min-height:0;object-fit:cover;object-position:50% 20%}.people{align-items:start}.person ul li:last-child{margin-bottom:0}@media(max-width:420px){.person img,.person .ph{width:160px;height:190px;min-height:0}}.person{grid-template-columns:clamp(130px,15vw,200px) minmax(0,1fr)}.person img,.person .ph{width:100%}.person li.l3 span{white-space:nowrap}.person li.l3 span:nth-child(2)::after{content:'';}.person li.l3{text-wrap:wrap}@media(min-width:761px){.person li.l3 span{display:block}.person li{font-size:clamp(15px,1.35vw,18px)}}@media(max-width:1000px){.people{grid-template-columns:minmax(0,1fr)}.person li{font-size:17px}}@media(max-width:600px){.person li.l3 span{white-space:normal}.person{grid-template-columns:110px minmax(0,1fr);gap:16px}.person li{font-size:16px}.person li.l3{font-size:15px;letter-spacing:-.03em;text-wrap:balance}}.steps.four{grid-template-columns:repeat(4,minmax(0,1fr))}@media(max-width:1000px){.steps.four{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:28px}}@media(max-width:600px){.steps.four{grid-template-columns:minmax(0,1fr)}}</style>
 </head>
 <body>
 
@@ -609,24 +609,30 @@ header .kakao,header .tel,header .btn{white-space:nowrap;flex:none}
  <div class="in">
   <p class="kick">서두르지 않아도 됩니다</p>
   <h2>서두르지 않고, 순서대로 확인합니다</h2>
-  <div class="steps">
+  <div class="steps four">
    <div class="step">
     <p class="n">첫째</p>
     <span class="tag">무료</span>
     <h3>1차 확인</h3>
-    <p>카카오톡에서 질문 5개에 고르기만 하시면 1분이면 끝납니다. 이름, 주민등록번호, 계좌번호는 묻지 않습니다. 답은 영업일 1일 안에 카카오톡 채팅으로 드리고, 서류로 확인해 볼 필요가 있는지를 알려 드립니다.</p>
+    <p>카카오톡에서 질문 5개에 고르기만 하시면 1분이면 끝납니다. 이름, 주민등록번호, 계좌번호는 묻지 않습니다. 답은 영업일 1일 안에 카카오톡 채팅으로 드립니다.</p>
    </div>
    <div class="step">
     <p class="n">둘째</p>
-    <span class="tag">비용은 미리 안내</span>
-    <h3>정밀진단</h3>
-    <p>체납 내역과 고지, 독촉, 압류 기록을 하나하나 맞춰 보고 시효 진단서로 정리해 드립니다. 시작하기 전에 비용을 먼저 말씀드리고, 동의하실 때만 진행합니다.</p>
+    <span class="tag">서명 한 번</span>
+    <h3>맡겨 주세요</h3>
+    <p>휴대폰 서명 한 번과 신분증 사진 한 장만 부탁드립니다. 서류는 저희가 준비합니다. 지난 일을 하나하나 떠올리지 않으셔도 됩니다.</p>
    </div>
    <div class="step">
     <p class="n">셋째</p>
+    <span class="tag">비용은 미리 안내</span>
+    <h3>세무서 확인과 진단</h3>
+    <p>저희가 세무서에서 체납·압류 내역을 직접 확인하고, 고지, 독촉, 압류 기록을 맞춰 시효 진단서로 정리해 드립니다. 비용은 시작하기 전에 먼저 말씀드립니다.</p>
+   </div>
+   <div class="step">
+    <p class="n">넷째</p>
     <span class="tag">필요할 때만</span>
     <h3>해결 진행</h3>
-    <p>시효가 지났거나 풀어야 할 압류가 확인되면 세무서에 서면으로 요청합니다. 소송이 필요한 경우는 제휴 변호사와 함께합니다.</p>
+    <p>시효가 지났거나 풀어야 할 압류가 확인되면 세무서에 고충민원 등 서면으로 요청합니다. 소송이 필요한 경우는 제휴 변호사와 함께합니다.</p>
    </div>
   </div>
   <figure class="sample">

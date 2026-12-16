@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<meta name="robots" content="noindex">
+<title>위임 서류 서명 | 세무법인 온세 체납권익 지원팀</title>
+<style>
+ body{margin:0;font-family:-apple-system,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;background:#f4f1ea;color:#16202b;word-break:keep-all}
+ .w{max-width:560px;margin:0 auto;padding:22px 18px 40px}
+ h1{font-size:21px;margin:6px 0 4px}
+ .sub{color:#5a6470;font-size:14px;margin:0 0 18px}
+ .card{background:#fff;border:1px solid #ddd6c8;border-radius:10px;padding:16px;margin:0 0 14px}
+ .card h2{font-size:16px;margin:0 0 8px;color:#0f1e2b}
+ ol{padding-left:20px;margin:6px 0}
+ li{margin:0 0 6px;font-size:15px;line-height:1.5}
+ details{font-size:14px;color:#333;line-height:1.6}
+ summary{cursor:pointer;color:#8a652b;font-weight:600}
+ label{display:block;font-size:15px;margin:10px 0 6px;font-weight:600}
+ input[type=text]{width:100%;box-sizing:border-box;font-size:17px;padding:10px;border:1px solid #bbb;border-radius:8px}
+ canvas{width:100%;height:190px;border:2px dashed #8a652b;border-radius:8px;background:#fff;touch-action:none;display:block}
+ .row{display:flex;gap:8px;margin-top:8px}
+ button{flex:1;font-size:17px;padding:13px;border-radius:9px;border:0;background:#0f1e2b;color:#fff;font-weight:700}
+ button.sec{background:#e9e3d6;color:#16202b}
+ .chk{display:flex;gap:10px;align-items:flex-start;font-size:15px;line-height:1.5;margin-top:12px}
+ .chk input{width:22px;height:22px;margin-top:2px}
+ .note{font-size:13px;color:#6b7480;line-height:1.6}
+ #done{display:none}
+ img#out{width:100%;border:1px solid #ccc;border-radius:8px;margin-top:10px}
+</style>
+</head>
+<body>
+<div class="w">
+ <h1>위임 서류 서명</h1>
+ <p class="sub">세무법인 온세 체납권익 지원팀 · <span id="cid"></span></p>
+
+ <div class="card">
+  <h2>서명하시는 서류 네 가지</h2>
+  <ol>
+   <li><b>위임장</b> · 저희가 세무서에서 체납·압류 내역을 확인하고, 필요하면 고충민원을 내도록 맡기는 서류</li>
+   <li><b>세무정보 이용 동의서</b> · 저희가 홈택스에서 고객님의 체납 내역을 볼 수 있게 하는 동의</li>
+   <li><b>홈택스 세무대리정보 이용신청서</b> · 위 동의를 세무서에 신청하는 국세청 서식</li>
+   <li><b>개인정보 수집·이용 동의서</b> · 이 일에만 쓰고, 끝난 뒤 5년 보관 후 파기</li>
+  </ol>
+  <details><summary>자세한 내용 보기</summary>
+   <p>위임하는 일: ① 국세 체납·고지 내역 조회와 체납 내역 증명 발급 ② 압류 내역 열람·사본 수령 ③ 홈택스 세무대리정보 이용 신청 ④ 고충민원·권리보호요청·압류 해제와 추심 요청 ⑤ 이에 필요한 정보공개 청구.</p>
+   <p>위임 기간은 서명한 날부터 일이 끝날 때까지(최대 1년)이며 언제든 철회하실 수 있습니다. 지방세와 4대 보험료는 다루지 않습니다.</p>
+   <p>주민등록번호는 이 화면에서 받지 않습니다. 세무서 제출 서류에는 담당 세무사가 신분증 사본을 보고 적습니다.</p>
+  </details>
+ </div>
+
+ <div class="card">
+  <label for="nm">성함</label>
+  <input id="nm" type="text" autocomplete="name" placeholder="예: 홍길동">
+  <label>서명 (손가락으로 써 주세요)</label>
+  <canvas id="pad"></canvas>
+  <div class="row"><button class="sec" id="clr" type="button">다시 쓰기</button></div>
+  <div class="chk"><input type="checkbox" id="ok"><label for="ok" style="margin:0;font-weight:400">위 네 가지 서류의 내용을 보았고, 이 서명을 네 서류의 서명란에 쓰는 데 동의합니다.</label></div>
+  <div class="row" style="margin-top:14px"><button id="go" type="button">서명 보내기</button></div>
+  <p class="note">'서명 보내기'를 누르면 서명 그림이 만들어지고, 카카오톡 채팅방이나 문자로 보내실 수 있습니다. 이 화면은 서명을 어디에도 저장하거나 올리지 않습니다.</p>
+ </div>
+
+ <div class="card" id="done">
+  <h2>거의 끝났습니다</h2>
+  <p class="note">아래 그림을 저희 카카오톡 채팅방에 보내 주세요. 공유 창이 뜨지 않으면 그림을 길게 눌러 저장한 뒤 보내 주시면 됩니다.</p>
+  <div class="row"><button id="share" type="button">카카오톡 등으로 보내기</button></div>
+  <img id="out" alt="서명 그림">
+ </div>
+</div>
+<script>
+const q=new URLSearchParams(location.search); const cid=(q.get('id')||'').replace(/[^0-9A-Za-z-]/g,'').slice(0,20);
+document.getElementById('cid').textContent=cid?('관리번호 '+cid):'';
+const pad=document.getElementById('pad'), ctx=pad.getContext('2d'); let drawing=false, inked=false, last=null;
+function fit(){const r=pad.getBoundingClientRect(), s=window.devicePixelRatio||1; pad.width=r.width*s; pad.height=r.height*s; ctx.setTransform(s,0,0,s,0,0); ctx.lineWidth=3.2; ctx.lineCap='round'; ctx.lineJoin='round'; ctx.strokeStyle='#14213a'; inked=false;}
+fit(); window.addEventListener('resize',()=>{ if(!inked) fit(); });
+function pos(e){const r=pad.getBoundingClientRect(); return [e.clientX-r.left,e.clientY-r.top];}
+pad.addEventListener('pointerdown',e=>{drawing=true; last=pos(e); pad.setPointerCapture(e.pointerId);});
+pad.addEventListener('pointermove',e=>{ if(!drawing) return; const p=pos(e); ctx.beginPath(); ctx.moveTo(...last); ctx.lineTo(...p); ctx.stroke(); last=p; inked=true;});
+['pointerup','pointercancel'].forEach(t=>pad.addEventListener(t,()=>drawing=false));
+document.getElementById('clr').onclick=fit;
+let blob=null;
+document.getElementById('go').onclick=()=>{
+ const nm=document.getElementById('nm').value.trim();
+ if(!nm){alert('성함을 적어 주세요.');return;} if(!inked){alert('서명을 써 주세요.');return;}
+ if(!document.getElementById('ok').checked){alert('동의 칸에 표시해 주세요.');return;}
+ // 결과 그림: 1200x900. 서명 상자는 (100,330)-(1100,730) 고정 (make_mandate.py가 이 자리를 잘라 씀)
+ const W=1200,H=900,c=document.createElement('canvas'); c.width=W;c.height=H; const g=c.getContext('2d');
+ g.fillStyle='#fff'; g.fillRect(0,0,W,H); g.fillStyle='#0f1e2b';
+ g.font='bold 44px sans-serif'; g.fillText('위임 서류 서명',100,95);
+ g.font='30px sans-serif';
+ const d=new Date(), ds=d.getFullYear()+'. '+(d.getMonth()+1)+'. '+d.getDate()+'.';
+ g.fillText('성함: '+nm+'    서명일: '+ds+(cid?('    관리번호: '+cid):''),100,160);
+ g.font='26px sans-serif'; g.fillStyle='#333';
+ g.fillText('위임장, 세무정보 이용 동의서, 홈택스 세무대리정보 이용신청서,',100,215);
+ g.fillText('개인정보 수집·이용 동의서의 내용을 보았고, 아래 서명을 네 서류에 쓰는 데 동의합니다.',100,255);
+ g.strokeStyle='#bbb'; g.lineWidth=2; g.strokeRect(100,330,1000,400);
+ // 서명을 상자 안에 비율 유지로 넣기
+ const sw=pad.width, sh=pad.height, k=Math.min(980/sw,380/sh), dw=sw*k, dh=sh*k;
+ g.drawImage(pad,100+(1000-dw)/2,330+(400-dh)/2,dw,dh);
+ g.font='22px sans-serif'; g.fillStyle='#777'; g.fillText('세무법인 온세 체납권익 지원팀',100,800);
+ c.toBlob(b=>{ blob=b; const u=URL.createObjectURL(b); document.getElementById('out').src=u; document.getElementById('done').style.display='block'; document.getElementById('done').scrollIntoView({behavior:'smooth'}); },'image/png');
+};
+document.getElementById('share').onclick=async()=>{
+ if(!blob) return; const f=new File([blob],(cid||'서명')+'_위임서명.png',{type:'image/png'});
+ if(navigator.canShare&&navigator.canShare({files:[f]})){ try{ await navigator.share({files:[f],title:'위임 서류 서명'}); }catch(e){} }
+ else { const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=f.name; a.click(); }
+};
+</script>
+</body>
+</html>
