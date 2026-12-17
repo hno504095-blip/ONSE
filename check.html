@@ -41,7 +41,7 @@
   box.scrollIntoView({block:'nearest'});
  }
  function re(){
-  box.innerHTML='<p class="note">4 / '+ONSE.Q.length+' · 하나만 더 여쭙니다</p><p class="q">예전 사업을 폐업하고 새로 사업을 시작하셨거나 취업하셨나요?</p><div class="opts"><button type="button" id="r1">예, 예전 사업은 폐업했습니다</button><button type="button" id="r2">아니요, 같은 사업을 계속하고 있습니다</button></div><div class="btns"><button class="b sec" id="back" type="button">이전 질문</button></div>';
+  box.innerHTML='<p class="note">4 / '+ONSE.Q.length+' · 하나만 더 여쭙니다</p><p class="q">지금 하시는 일이 예전 사업을 폐업한 뒤 새로 시작하신 사업이나 취업인가요?</p><div class="opts"><button type="button" id="r1">예, 예전 사업은 폐업했습니다</button><button type="button" id="r2">아니요, 같은 사업을 계속하고 있습니다</button></div><div class="btns"><button class="b sec" id="back" type="button">이전 질문</button></div>';
   document.getElementById('r1').onclick=function(){a[3]=ONSE.RE;ask(4)};
   document.getElementById('r2').onclick=function(){a[3]='하고 있다';ask(4)};
   document.getElementById('back').onclick=function(){ask(3)};
@@ -49,14 +49,14 @@
  function done(){
   var j=ONSE.judge(a),h='';
   box.innerHTML='<h2>고르신 답</h2><ol style="padding-left:20px;margin:0">'+ONSE.Q.map(function(q,i){return '<li>'+ONSE.esc(q[0].replace(/ \(.*\)$/,''))+' <b>'+ONSE.esc(a[i])+'</b></li>'}).join('')+'</ol>';
-  ONSE.flowBar(fl,j=='정밀'||j=='추가'?1:0);
-  h+='<div class="card"><h2>'+(j=='사업중'||j=='지방세'?'살펴드리기 어려운 경우입니다':j=='추가'?'화면 두 장만 더 보여 주세요':'정밀진단을 권해 드립니다')+'</h2><div class="msg">'+ONSE.esc(ONSE.T[j])+'</div>';
+  ONSE.flowBar(fl,j=='정밀'||j=='추가'||j=='징수특례'?1:0);
+  h+='<div class="card"><h2>'+(j=='사업중'||j=='지방세'?'살펴드리기 어려운 경우입니다':j=='추가'?'화면 두 장만 더 보여 주세요':j=='징수특례'?'다시 일어서신 분이 살펴볼 제도가 있습니다':'정밀진단을 권해 드립니다')+'</h2><div class="msg">'+ONSE.esc(ONSE.T[j])+'</div>';
   if(j=='정밀'&&ONSE.tok(a))h+='<div class="msg">'+ONSE.esc(ONSE.T['특례'])+'</div>';
   h+='<div class="btns">';
-  if(j=='정밀')h+='<a class="b" href="apply.html?k=정밀">정밀진단 의뢰하기</a>';
+  if(j=='정밀'||j=='징수특례')h+='<a class="b" href="apply.html?k=정밀">정밀진단 의뢰하기</a>';
   if(j=='추가')h+='<a class="b" href="apply.html?k=추가">화면 올리기 (무료 추가 확인)</a>';
   h+='<button class="b sec" type="button" id="again">다른 답으로 다시 해 보기</button></div>';
-  if(j=='정밀'||j=='추가')h+='<p class="note" style="margin-top:12px">카카오톡이 편하시면 <a href="'+ONSE.KAKAO+'">카카오톡 채널</a>에서 이어서 하셔도 됩니다. 화면 찍는 법은 <a href="guide.html">여기</a>에 그림으로 있습니다.</p>';
+  if(j!='사업중'&&j!='지방세')h+='<p class="note" style="margin-top:12px">카카오톡이 편하시면 <a href="'+ONSE.KAKAO+'">카카오톡 채널</a>에서 이어서 하셔도 됩니다. 화면 찍는 법은 <a href="guide.html">여기</a>에 그림으로 있습니다.</p>';
   h+='</div>';
   res.innerHTML=h;
   try{sessionStorage.setItem('onse_q',JSON.stringify({a:a,j:j,t:Date.now()}))}catch(e){}
