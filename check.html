@@ -29,7 +29,7 @@
   box.innerHTML='<p class="note">'+(i+1)+' / '+ONSE.Q.length+'</p><p class="q">'+ONSE.esc(q[0])+'</p><div class="opts"></div>'+(i?'<div class="btns"><button class="b sec" id="back" type="button">이전 질문</button></div>':'');
   var o=box.querySelector('.opts');
   q[1].forEach(function(t){var b=document.createElement('button');b.type='button';b.textContent=t;
-   b.onclick=function(){if(!multi){a[i]=t;ask(i+1);return}
+   b.onclick=function(){if(!multi){a[i]=t;if(i==3&&t=='하고 있다')return re();ask(i+1);return}
     if(t=='없다'||t=='모름'){Object.keys(sel).forEach(function(k){delete sel[k]});o.querySelectorAll('button').forEach(function(x){x.classList.remove('pick')})}
     else{delete sel['없다'];delete sel['모름'];o.querySelectorAll('button').forEach(function(x){if(x.textContent=='없다'||x.textContent=='모름')x.classList.remove('pick')})}
     if(sel[t]){delete sel[t];b.classList.remove('pick')}else{sel[t]=1;b.classList.add('pick')}
@@ -39,6 +39,12 @@
    go.onclick=function(){a[i]=q[1].filter(function(t){return sel[t]}).join(', ');ask(i+1)};o.appendChild(go)}
   var bk=document.getElementById('back');if(bk)bk.onclick=function(){ask(i-1)};
   box.scrollIntoView({block:'nearest'});
+ }
+ function re(){
+  box.innerHTML='<p class="note">4 / '+ONSE.Q.length+' · 하나만 더 여쭙니다</p><p class="q">예전 사업을 폐업하고 새로 사업을 시작하셨거나 취업하셨나요?</p><div class="opts"><button type="button" id="r1">예, 예전 사업은 폐업했습니다</button><button type="button" id="r2">아니요, 같은 사업을 계속하고 있습니다</button></div><div class="btns"><button class="b sec" id="back" type="button">이전 질문</button></div>';
+  document.getElementById('r1').onclick=function(){a[3]=ONSE.RE;ask(4)};
+  document.getElementById('r2').onclick=function(){a[3]='하고 있다';ask(4)};
+  document.getElementById('back').onclick=function(){ask(3)};
  }
  function done(){
   var j=ONSE.judge(a),h='';
