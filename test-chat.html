@@ -25,7 +25,7 @@
 .menu button,.menu a{background:none;border:0;border-right:1px solid #3e4f61;border-top:1px solid #3e4f61;color:#fff;padding:10px 4px;font-size:13px;cursor:pointer;font-family:inherit;text-align:center;text-decoration:none}
 .menu button:hover,.menu a:hover{background:#3a4c5f}
 </style></head><body><div class="phone">
-<div class="top"><div class="av">SOS</div><div><b>온세 체납권익 지원팀</b><small>시험 화면 · 실제 채널 문구 그대로</small></div><button id="reset">처음부터</button></div>
+<div class="top"><div class="av">SOS</div><div><b>온세 체납권익 지원팀</b><small>시험 화면 · 휴대폰·PC 모두 같은 순서</small></div><button id="reset">처음부터</button></div>
 <div class="steps" id="steps"></div>
 <div class="log" id="log"></div>
 <div class="chips" id="chips"></div>
@@ -62,7 +62,7 @@ function reply1(){steps(2);const j=judge();
  const tok=ans[0].startsWith('국세')&&ans[3]=='폐업했다'&&(ans[2]=='1천만원 미만'||ans[2]=='1천만원~5천만원');
  if(tok)later(()=>bot(F['1차-특례안내'],'h'),300);
  opts([['메뉴 정밀진단의뢰 누르기',()=>{menuK('정밀진단 의뢰하기');later(photo)},'go'],['다른 답으로 다시 해 보기',q1]])}
-function photo(){steps(3);opts([['손택스 화면 사진 2장 보내기',()=>{me('📷 사진 2장 (체납내역, 압류내역)');later(()=>{steps(4);bot(F['정밀진단 입금 안내'],'h');opts([['10만원 입금했어요',paid1,'go']])})},'go']])}
+function photo(){steps(3);const go=t=>()=>{me(t);later(()=>{steps(4);bot(F['정밀진단 입금 안내'],'h');opts([['10만원 입금했어요',paid1,'go']])})};opts([['휴대폰: 손택스 사진 2장 보내기',go('📷 사진 2장 (손택스 체납내역, 압류내역)'),'go'],['PC: 홈택스 화면 캡처 2장 보내기',go('🖥️ 그림 파일 2개 (PC 홈택스 체납내역, 압류내역 캡처)'),'go'],['PC로 하는 법 보기',()=>window.open?void 0:0]]);const a=document.createElement('a');a.href='guide.html#pc';a.target='_blank';a.rel='noopener';a.textContent='PC로 하는 법 보기';a.style.cssText='border:1px solid #2f3e4e;background:#fff;border-radius:16px;padding:8px 12px;font-size:13px;color:#222;text-decoration:none';chips.lastChild.replaceWith(a)}
 function paid1(){me('입금했어요');later(()=>{bot(F['진단-입금확인'],'h');sys('담당 세무사가 진단합니다. 결과에 따라 세 가지 회신 가운데 하나가 갑니다. 하나를 골라 보세요.');opts([['결과: 소멸 가능',()=>diag('진단-회보-소멸가능')],['결과: 시효 진행 가능',()=>diag('진단-회보-시효진행')],['결과: 지금은 어려움',()=>diag('진단-회보-지금은어려움')]])})}
 function pdf(u,n){const r=document.createElement('div');r.className='row';r.innerHTML='<div class="av">SOS</div><div><div class="name">온세 체납권익 지원팀<span class="tag h">담당자</span></div><a class="file" target="_blank" rel="noopener" href="'+u+'"><b>PDF</b><span>'+n+'<small>소멸시효 진단서 · 눌러서 열기</small></span></a></div>';log.appendChild(r);log.scrollTop=log.scrollHeight}
 function diag(k){steps(5);pdf(k.endsWith('시효진행')?'sample/diag-example-B.pdf':'sample/diag-example-A.pdf',k.endsWith('시효진행')?'T-0001_시효진단서.pdf':'2027-000_시효진단서.pdf');sys('위 PDF는 지어낸 예시 사건의 실제 진단서 양식입니다.');bot(F[k],'h');
