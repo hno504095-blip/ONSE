@@ -52,3 +52,4 @@ input[type=text],input[type=tel]{width:100%;font:inherit;font-size:16px;padding:
 .foot{font-size:13px;color:var(--sub);text-align:center;margin-top:24px;line-height:1.7}
 .foot a{color:var(--sub)}
 .w a:not(.b):not(.file){color:#8a652b}
+.opts button.b{background:var(--navy);color:#fff;border:0;text-align:center;font-weight:700}.opts button.b:disabled{opacity:.35}
