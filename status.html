@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.css">
+<link rel="stylesheet" href="flow.css">
+<meta name="robots" content="noindex">
+<title>내 진행 확인 | 세무법인 온세 체납권익 지원팀</title>
+</head>
+<body>
+<header class="top"><div class="w" style="padding:12px 16px"><img src="logo.png" alt=""><a href="./">세무법인 온세<br>체납권익 지원팀</a><a class="r" href="status.html">내 진행 확인</a></div></header>
+<main class="w">
+<h1>내 진행 확인</h1>
+<div id="login" class="card">
+ <p class="sub" style="margin-bottom:6px">접수번호와 휴대폰 뒤 4자리를 넣으시면 지금 어디까지 왔는지, 다음에 하실 일이 무엇인지 보여 드립니다. 진단서와 계약서도 여기서 열어 보실 수 있습니다.</p>
+ <label class="f" for="id">접수번호</label><input type="text" id="id" placeholder="예: C261217-AB2C" autocapitalize="characters">
+ <label class="f" for="p4">휴대폰 뒤 4자리</label><input type="tel" id="p4" maxlength="4" inputmode="numeric" placeholder="예: 5678">
+ <div class="btns"><button class="b" id="go" type="button">확인하기</button></div>
+ <p class="err" id="er"></p>
+ <p class="note">아직 의뢰하지 않으셨다면 <a href="check.html">무료 1차 확인</a>부터 해 보세요.</p>
+</div>
+<div id="out" hidden></div>
+<p class="foot">세무법인 온세 체납권익 지원팀 · 서울시 강남구 테헤란로 226, 태왕빌딩 8층<br>전화 <a href="tel:01020507029">010-2050-7029</a> · 카카오톡 <a href="https://pf.kakao.com/_tmYxmX">온세 체납권익 지원팀</a> · <a href="privacy.html">개인정보처리방침</a></p>
+</main>
+<script src="flow.js"></script>
+<script>
+(function(){
+ var $=function(i){return document.getElementById(i)},q=new URLSearchParams(location.search),last={};
+ try{last=JSON.parse(localStorage.getItem('onse_last')||'{}')}catch(e){}
+ $('id').value=q.get('id')||last.id||'';if(last.id&&last.id==$('id').value)$('p4').value=last.p4||'';
+ var ID,P4,demo=false;
+ function api(p){return fetch(ONSE.ENDPOINT+'?'+new URLSearchParams(p),{cache:'no-store'}).then(function(r){return r.json()})}
+ function post(o){return fetch(ONSE.ENDPOINT,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(o)}).then(function(r){return r.json()})}
+ function demoGet(){var d={};try{d=JSON.parse(localStorage.getItem('onse_demo')||'{}')}catch(e){}return d}
+ function demoRec(){var d=demoGet(),st=d.stage||'입금 대기',f=[],i=ONSE.STAGE[st]||0;
+  if(i>=3)f.push({id:'sample/'+(d.result=='시효진행'?'diag-example-B.pdf':'diag-example-A.pdf'),name:ID+'_시효진단서.pdf (예시)'});
+  return{ok:true,name:d.name,stage:st,result:d.result||'소멸가능',code:'7K3Q',amount:'1,500,000',tax:'2016년 귀속 종합소득세',amt:'12,000,000',seize:'보험',when:'2029년 3월',note:'',req:d.req||'',files:f}}
+ $('go').onclick=function(){ID=$('id').value.trim().toUpperCase();P4=$('p4').value.replace(/\D/g,'');$('er').textContent='';
+  if(!ID||P4.length!=4){$('er').textContent='접수번호와 휴대폰 뒤 4자리를 넣어 주세요.';return}
+  demo=ONSE.demo()||/^DEMO-/.test(ID);
+  if(demo){var d=demoGet();if(d.id!=ID||d.p4!=P4){$('er').textContent='접수번호나 휴대폰 뒤 4자리가 맞지 않습니다.';return}show(demoRec());return}
+  this.disabled=true;var b=this;
+  api({act:'status',id:ID,p4:P4}).then(function(r){b.disabled=false;if(!r.ok){$('er').textContent=r.error||'찾지 못했습니다.';return}show(r)}).catch(function(e){b.disabled=false;$('er').textContent='연결하지 못했습니다. 잠시 뒤 다시 해 주세요.'})};
+ function fill(t,r){return t.replace('〔세목·연도〕',r.tax||'진단서에 적은').replace('〔금액〕원',r.amt?r.amt+'원':'진단서에 적은 금액').replace('〔압류 재산〕',r.seize||'진단서에 적은 재산').replace('〔예상 완성 시기〕',r.when||'진단서에 적은 시기').replace('〔코드〕',r.code||'-').replace('〔금액〕',r.amount||'계약서에 적은 금액')}
+ function show(r){
+  $('login').hidden=true;var o=$('out');o.hidden=false;
+  var st=r.stage||'입금 대기',n=ONSE.STAGE[st];if(n==null)n=2;
+  var key=st=='진단서 회보'?(r.result||'소멸가능'):st,msg=ONSE.T[key]||'';
+  if(st=='선불 입금')msg=msg.replace('〔금액〕원',(r.amount||'계약서에 적은 금액')+(r.amount?'원':''));
+  msg=fill(msg,r);
+  var h='';
+  if(demo)h+='<div class="demo"><b>체험 모드</b> · 실제로는 담당자가 접수대장에서 단계를 바꾸면 이 화면이 바뀝니다. 아래 단추로 담당자 쪽 진행을 흉내 내 보세요.<br>'+
+   ['입금 대기','진단 중','진단서 회보','수임계약','선불 입금','수임동의','검수 중','접수 완료','결과·정산'].map(function(s){return '<button type="button" data-s="'+s+'">'+s+'</button>'}).join('')+
+   '<br>진단 결과: '+['소멸가능','시효진행','지금은어려움'].map(function(s){return '<button type="button" data-r="'+s+'">'+s+'</button>'}).join('')+'</div>';
+  h+='<div class="card"><p class="note" style="margin:0">접수번호 <b>'+ONSE.esc(ID)+'</b>'+(r.name?' · '+ONSE.esc(r.name)+'님':'')+'</p></div>';
+  if(r.note)h+='<div class="card"><h2>담당자가 남긴 말</h2><div class="msg">'+ONSE.esc(r.note)+'</div></div>';
+  h+='<div class="card"><h2>지금 단계: '+ONSE.esc(st=='진단서 회보'?'진단서 회보':st)+'</h2><div class="msg">'+ONSE.esc(msg)+'</div>';
+  var bt='';
+  if(st=='진단서 회보'&&r.result!='지금은어려움')bt+=r.req=='맡길게요'?'<p class="gold">"맡길게요" 잘 받았습니다. 담당자가 수임계약서를 준비해 이 화면에 올리고 문자로 알려 드립니다.</p>':'<button class="b" type="button" id="acc">맡길게요</button>';
+  if(st=='수임계약')bt+='<a class="b" href="sign.html?doc=contract&id='+encodeURIComponent(ID)+'&v='+encodeURIComponent(r.code||'')+'">계약서 서명하기</a>';
+  if(st=='수임동의')bt+=r.req=='어려워요'?'<p class="gold">괜찮습니다. 서명 한 번으로 대신하는 서면 신청으로 저희가 처리하겠습니다. 아래 화면에서 서류를 보시고 맨 아래 칸에 손가락으로 서명해 주세요.</p><a class="b" href="sign.html?id='+encodeURIComponent(ID)+'">위임 서류 서명하기</a>':'<a class="b sec" href="https://hometax.go.kr" target="_blank" rel="noopener">홈택스 열기</a><button class="b" type="button" id="hard">어려워요</button>';
+  if(st=='입금 대기'||st=='선불 입금')bt+='<a class="b sec" href="tel:01020507029">계좌 문자를 못 받았어요 (전화)</a>';
+  if(bt)h+='<div class="btns">'+bt+'</div>';
+  h+='</div>';
+  if(r.files&&r.files.length)h+='<div class="card"><h2>받으신 서류</h2>'+r.files.map(function(f){return '<a class="file" data-f="'+ONSE.esc(f.id)+'"><b>PDF</b><span>'+ONSE.esc(f.name)+'<small>눌러서 열기</small></span></a>'}).join('')+'</div>';
+  h+='<div class="card"><h2>전체 순서</h2><ol class="steps">'+ONSE.FLOW.map(function(s,i){return '<li class="'+(i==n?'on':i<n?'done':'')+'"><i>'+(i<n?'✓':i+1)+'</i><span>'+s+'</span></li>'}).join('')+'</ol>';
+  h+='<p class="note" style="margin-top:12px">궁금하신 점은 <a href="'+ONSE.KAKAO+'">카카오톡</a>이나 전화 <a href="tel:01020507029">010-2050-7029</a>로 접수번호를 알려 주세요.</p></div>';
+  o.innerHTML=h;
+  o.querySelectorAll('[data-s]').forEach(function(b){b.onclick=function(){var d=demoGet();d.stage=b.dataset.s;d.req='';localStorage.setItem('onse_demo',JSON.stringify(d));show(demoRec())}});
+  o.querySelectorAll('[data-r]').forEach(function(b){b.onclick=function(){var d=demoGet();d.result=b.dataset.r;d.stage='진단서 회보';d.req='';localStorage.setItem('onse_demo',JSON.stringify(d));show(demoRec())}});
+  var acc=$('acc'),hd=$('hard');
+  function req(v){if(demo){var d=demoGet();d.req=v;localStorage.setItem('onse_demo',JSON.stringify(d));show(demoRec());return}
+   post({act:'req',id:ID,p4:P4,v:v}).then(function(x){if(x.ok){r.req=v;show(r)}else alert(x.error||'보내지 못했습니다')})}
+  if(acc)acc.onclick=function(){req('맡길게요')};if(hd)hd.onclick=function(){req('어려워요')};
+  o.querySelectorAll('[data-f]').forEach(function(a){a.onclick=function(){var f=a.dataset.f;
+   if(demo){window.open(f,'_blank');return}
+   var w=window.open('','_blank');api({act:'file',id:ID,p4:P4,f:f}).then(function(x){if(!x.ok){w&&w.close();alert(x.error);return}
+    var bin=atob(x.data),u=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);var url=URL.createObjectURL(new Blob([u],{type:x.type||'application/pdf'}));if(w)w.location=url;else location=url})}});
+  window.scrollTo(0,0);
+ }
+ if($('id').value&&$('p4').value.length==4)$('go').click();
+})();
+</script>
+</body>
+</html>
