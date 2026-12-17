@@ -20,7 +20,7 @@
 <div class="card">
  <h2>1. 화면 올리기</h2>
  <p class="note">찍는 법이 궁금하시면 <a href="guide.html" target="_blank" rel="noopener">휴대폰·PC 찍는 법 보기</a>. 사진이나 캡처 그림, PDF 모두 됩니다(최대 10개).</p>
- <label class="drop" id="drop"><input type="file" id="fi" accept="image/*,application/pdf" multiple hidden><b>여기를 눌러 화면 사진 고르기</b><br><span class="note">체납내역 1장, 압류내역 1장이면 됩니다. 압류 결과가 없어도 그 화면을 그대로 올려 주세요.</span></label>
+ <label class="drop" id="drop"><input type="file" id="fi" accept="image/*,application/pdf" multiple hidden><b>여기를 눌러 화면 사진 고르기</b><br><span class="note">PC에서는 사진을 이 칸으로 끌어다 놓거나, 캡처한 뒤 Ctrl+V로 붙여 넣으셔도 됩니다.</span><br><span class="note">체납내역 1장, 압류내역 1장이면 됩니다. 압류 결과가 없어도 그 화면을 그대로 올려 주세요.</span></label>
  <div class="thumbs" id="th"></div>
 </div>
 <div class="card">
@@ -51,16 +51,24 @@
   document.getElementById('go').textContent='화면 보내기'}
  if(ONSE.demo())document.getElementById('demo').innerHTML='<div class="demo"><b>체험 모드</b> · 아직 서류 받는 곳이 연결되기 전이라, 올린 화면은 어디로도 보내지지 않고 이 휴대폰(PC) 안에서만 접수 흉내를 냅니다. 실제 접수가 연결되면 이 안내는 사라집니다.</div>';
  var fi=document.getElementById('fi'),th=document.getElementById('th'),er=document.getElementById('er');
- fi.onchange=function(){[].forEach.call(fi.files,function(f){if(files.length<10&&(/^image\//.test(f.type)||f.type=='application/pdf'))files.push(f)});fi.value='';draw()};
+ function kind(f){if(f.type)return f.type;var e=(f.name.split('.').pop()||'').toLowerCase();return{jpg:'image/jpeg',jpeg:'image/jpeg',png:'image/png',gif:'image/gif',webp:'image/webp',bmp:'image/bmp',heic:'image/heic',heif:'image/heif',pdf:'application/pdf'}[e]||''}
+ function add(list){var bad=0;[].forEach.call(list,function(f){var t=kind(f);if(files.length>=10)return;if(/^image\//.test(t)||t=='application/pdf'){f._t=t;files.push(f)}else bad++});
+  er.textContent=bad?'사진이나 PDF가 아닌 파일 '+bad+'개는 뺐습니다.':'';draw()}
+ fi.onchange=function(){add(fi.files);fi.value=''};
+ var dp=document.getElementById('drop');
+ ['dragenter','dragover'].forEach(function(n){dp.addEventListener(n,function(e){e.preventDefault();dp.style.borderColor='#0f1e2b'})});
+ ['dragleave','drop'].forEach(function(n){dp.addEventListener(n,function(e){e.preventDefault();dp.style.borderColor=''})});
+ dp.addEventListener('drop',function(e){if(e.dataTransfer&&e.dataTransfer.files)add(e.dataTransfer.files)});
+ document.addEventListener('paste',function(e){var it=e.clipboardData&&e.clipboardData.files;if(it&&it.length)add(it)});
  function draw(){th.innerHTML='';files.forEach(function(f,i){var d=document.createElement('div');
-  d.innerHTML=(/^image\//.test(f.type)?'<img alt="">':'<div style="height:90px;display:grid;place-items:center;border:1px solid #ddd6c8;border-radius:6px;background:#fff"><b style="color:#c8262c">PDF</b></div>')+'<span>'+ONSE.esc(f.name.slice(0,14))+'</span><button type="button" aria-label="빼기">×</button>';
-  if(/^image\//.test(f.type))d.querySelector('img').src=URL.createObjectURL(f);
+  d.innerHTML=(/^image\//.test(f._t)?'<img alt="">':'<div style="height:90px;display:grid;place-items:center;border:1px solid #ddd6c8;border-radius:6px;background:#fff"><b style="color:#c8262c">PDF</b></div>')+'<span>'+ONSE.esc(f.name.slice(0,14))+'</span><button type="button" aria-label="빼기">×</button>';
+  if(/^image\//.test(f._t))d.querySelector('img').src=URL.createObjectURL(f);
   d.querySelector('button').onclick=function(){files.splice(i,1);draw()};th.appendChild(d)})}
  function shrink(f){return new Promise(function(ok,no){
-  if(!/^image\//.test(f.type)||f.size<600000){var r=new FileReader();r.onload=function(){ok({name:f.name,type:f.type,data:r.result.split(',')[1]})};r.onerror=no;r.readAsDataURL(f);return}
+  var T=f._t;if(!/^image\/(jpeg|png|gif|webp|bmp)$/.test(T)||f.size<600000){var r=new FileReader();r.onload=function(){ok({name:f.name,type:T,data:r.result.split(',')[1]})};r.onerror=no;r.readAsDataURL(f);return}
   var im=new Image();im.onload=function(){var s=Math.min(1,2000/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);
    c.getContext('2d').drawImage(im,0,0,c.width,c.height);ok({name:f.name.replace(/\.\w+$/,'')+'.jpg',type:'image/jpeg',data:c.toDataURL('image/jpeg',.86).split(',')[1]})};
-  im.onerror=no;im.src=URL.createObjectURL(f)})}
+  im.onerror=function(){var r=new FileReader();r.onload=function(){ok({name:f.name,type:T,data:r.result.split(',')[1]})};r.onerror=no;r.readAsDataURL(f)};im.src=URL.createObjectURL(f)})}
  function newId(){var d=new Date(),p=function(n){return('0'+n).slice(-2)},cs='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',r='';
   var u=new Uint32Array(4);crypto.getRandomValues(u);for(var i=0;i<4;i++)r+=cs[u[i]%cs.length];
   return 'C'+String(d.getFullYear()).slice(2)+p(d.getMonth()+1)+p(d.getDate())+'-'+r}
@@ -77,7 +85,7 @@
    for(var i=0;i<files.length;i++)data.push(await shrink(files[i]));
    var tot=data.reduce(function(s,f){return s+f.data.length},0);if(tot>34e6)throw '파일이 너무 큽니다. 사진 수를 줄여 주세요.';
    var body={act:'new',id:id,name:nm,phone:ph,kind:K=='추가'?'추가 확인':'정밀진단',ans:(qq.a||[]).join(' / '),judge:qq.j||'',memo:mm,files:data};
-   if(ONSE.demo()){localStorage.setItem('onse_demo',JSON.stringify({id:id,p4:ph.slice(-4),name:nm,stage:K=='추가'?'추가 확인 중':'입금 대기',n:data.length}));}
+   if(ONSE.demo()){try{localStorage.setItem('onse_demo',JSON.stringify({id:id,p4:ph.slice(-4),name:nm,stage:K=='추가'?'추가 확인 중':'입금 대기',n:data.length}))}catch(e){}}
    else{var r=await fetch(ONSE.ENDPOINT,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)});var j=await r.json();if(!j.ok)throw j.error||'전송 실패';}
    try{localStorage.setItem('onse_last',JSON.stringify({id:id,p4:ph.slice(-4)}))}catch(e){}
    ONSE.flowBar(fl,K=='추가'?1:2);
