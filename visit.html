@@ -9,7 +9,7 @@
 <meta name="robots" content="noindex">
 <title>방문 상담 예약 | 세무법인 온세 체납권익 지원팀</title>
 <style>.slots{display:flex;flex-wrap:wrap;gap:6px}.slots button{flex:1 0 30%;padding:11px 4px;font:inherit;font-size:15px;border:1px solid var(--line);border-radius:8px;background:#fff;cursor:pointer}
-.slots button.on{background:var(--navy);color:#fff;border-color:var(--navy)}input[type=date]{font:inherit}.tabs{display:flex;gap:6px;margin:0 0 14px}.tabs button{flex:1;padding:10px;font:inherit;font-weight:700;border:1px solid var(--line);border-radius:8px;background:#fff;cursor:pointer}.tabs button.on{background:var(--navy);color:#fff}</style>
+.slots button.on{background:var(--navy);color:#fff;border-color:var(--navy)}input[type=date]{font:inherit}.tabs{display:flex;gap:6px;margin:0 0 14px}.tabs button{flex:1;padding:10px;font:inherit;font-weight:700;border:1px solid var(--line);border-radius:8px;background:#fff;cursor:pointer}.tabs button.on{background:var(--navy);color:#fff}#qa details{border-top:1px solid var(--line);padding:10px 0}#qa summary{font-weight:700;cursor:pointer}#qa details p{margin:8px 0 0}</style>
 </head>
 <body>
 <header class="top"><div class="w" style="padding:12px 16px"><img src="logo.png" alt=""><a href="./">세무법인 온세<br>체납권익 지원팀</a><a class="r" href="status.html">내 진행 확인</a></div></header>
@@ -19,6 +19,7 @@
 <div id="off" class="card" hidden><p>방문 상담 예약은 준비 중입니다. 전화 <a href="tel:01020507029">010-2050-7029</a>(평일 09:00~18:00)로 원하시는 날짜와 시간을 말씀해 주세요.</p></div>
 <div id="form" class="card">
  <p class="sub" style="margin-bottom:6px">원하시는 날짜와 시간을 골라 주시면 담당 세무사가 확인하고 문자로 확정해 드립니다. 상담은 평일에 합니다.</p>
+ <p class="gold" style="margin:6px 0 4px">방문 상담료는 <b>정밀진단을 맡기신 분은 면제</b>이고, 그 밖의 방문 상담은 <b>10만원(부가가치세 포함)</b>입니다. 정밀진단을 맡기셨다면 아래에 접수번호를 꼭 적어 주세요.</p>
  <label class="f" for="nm">성함</label><input type="text" id="nm">
  <label class="f" for="ph">휴대폰 번호</label><input type="tel" id="ph" inputmode="numeric" placeholder="010-0000-0000">
  <label class="f" for="cs">접수번호 (있으면)</label><input type="text" id="cs" autocapitalize="characters" placeholder="예: C261217-AB2C">
@@ -34,6 +35,12 @@
  <label class="f" for="vp">휴대폰 뒤 4자리</label><input type="tel" id="vp" maxlength="4" inputmode="numeric">
  <div class="btns"><button class="b" id="cgo" type="button">확인하기</button></div>
  <p class="err" id="cer"></p><div id="cout"></div>
+</div>
+<div class="card" id="qa"><h2>자주 묻는 질문</h2>
+ <details><summary>방문 상담료는 얼마인가요?</summary><p>정밀진단을 맡기신 분은 방문 상담료가 없습니다. 그 밖의 방문 상담은 10만원(부가가치세 포함)이며, 법에 따라 현금영수증을 발급해 드립니다.</p></details>
+ <details><summary>정밀진단을 맡겼는지는 어떻게 확인하나요?</summary><p>예약할 때 적어 주신 접수번호로 확인합니다. 접수번호를 모르시면 성함과 휴대폰 번호로 찾아 드립니다.</p></details>
+ <details><summary>방문하지 않고 상담받을 수는 없나요?</summary><p>무료 1차 확인과 정밀진단은 방문 없이 홈페이지와 카카오톡으로 끝납니다. 정밀진단을 맡기신 분은 전화로도 설명해 드립니다.</p></details>
+ <details><summary>예약한 시간을 바꾸고 싶어요.</summary><p>전화 010-2050-7029(평일 09:00~18:00)로 알려 주세요.</p></details>
 </div>
 <p class="foot">세무법인 온세 체납권익 지원팀 · 서울시 강남구 테헤란로 226, 태왕빌딩 8층<br>전화 <a href="tel:01020507029">010-2050-7029</a> · 카카오톡 <a href="https://pf.kakao.com/_tmYxmX">온세 체납권익 지원팀</a> · <a href="privacy.html">개인정보처리방침</a></p>
 </main>
