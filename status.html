@@ -81,6 +81,7 @@
   if(st=='수임계약')bt+='<a class="b" href="sign.html?doc=contract&id='+encodeURIComponent(ID)+'&v='+encodeURIComponent(r.code||'')+'">계약서 서명하기</a>';
   if(ONSE.PAID_ON&&(st=='입금 대기'||st=='선불 입금'))bt+=(r.req=='입금했어요'?'<p class="gold">"입금했어요" 잘 받았습니다. 담당자가 상담 시간(평일 9~18시)에 통장을 확인하면 이 화면이 다음 단계로 바뀝니다.</p>':'<button class="b" type="button" id="paid">입금했어요 (입금 확인 요청)</button>')+'';
   if(st=='입금 대기'||st=='선불 입금')bt+='<a class="b sec" href="tel:01020507029">계좌 문자를 못 받았어요 (전화)</a>';
+  if(st=='검수 중')bt+='<a class="b sec" href="docs.html">서류 준비 안내 보기</a>';
   if(bt)h+='<div class="btns">'+bt+'</div>';
   h+='</div>';
   if(r.files&&r.files.length)h+='<div class="card"><h2>받으신 서류</h2>'+r.files.map(function(f){return '<a class="file" data-f="'+ONSE.esc(f.id)+'"><b>PDF</b><span>'+ONSE.esc(f.name)+'<small>눌러서 열기</small></span></a>'}).join('')+'</div>';
