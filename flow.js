@@ -2,6 +2,8 @@
 var ONSE={
  ENDPOINT:'https://script.google.com/macros/s/AKfycbxWqzn7IfM-wLsXyzuTsP4nKhjQ7_3QkrEh8Y9DWvSslfpdp4EmrYtYD2kFTGzlB4HSjg/exec', // 체납팀 서류접수 웹 앱 주소(https://script.google.com/macros/s/…/exec). 비어 있으면 체험 모드로 동작
  KAKAO:'https://pf.kakao.com/_tmYxmX', TEL:'010-2050-7029',
+ // 입금했어요 단추: 접수 코드(Code.gs) 새 판 배포 뒤 true로 바꿉니다. 옛 판은 이 요청을 거절합니다.
+ PAID_ON:false, PAID_NOTE:'\n\n입금하신 뒤에는 꼭 \'내 진행 확인\' 화면의 \'입금했어요\' 단추를 눌러 주세요. 담당자가 통장을 확인하고 바로 다음 단계로 진행합니다.',
  FLOW:['1차 확인','정밀진단 의뢰','입금','진단서 회보','수임계약','선불 입금','수임동의','세무서 접수','결과·정산'],
  Q:[['밀린 세금은 국세입니까?',['국세(부가세, 소득세 등)','지방세나 건강보험료만','모름']],
     ['세금이 밀린 지 얼마나 되셨나요?',['5년 넘었다','5년 안 됐다','모름']],
