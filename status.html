@@ -69,7 +69,7 @@
   if(ONSE.PAID_ON&&(st=='입금 대기'||st=='선불 입금'))msg+=ONSE.PAID_NOTE;
   var h='';
   if(demo)h+='<div class="demo"><b>체험 모드</b> · 실제로는 담당자가 접수대장에서 단계를 바꾸면 이 화면이 바뀝니다. 아래 단추로 담당자 쪽 진행을 흉내 내 보세요.<br>'+
-   ['입금 대기','진단 중','진단서 회보','수임계약','선불 입금','수임동의','검수 중','접수 완료','결과·정산'].map(function(s){return '<button type="button" data-s="'+s+'">'+s+'</button>'}).join('')+
+   ['입금 대기','진단 중','진단서 회보','수임계약','선불 입금','수임동의','자료 확인 중','검수 중','접수 완료','결과·정산'].map(function(s){return '<button type="button" data-s="'+s+'">'+s+'</button>'}).join('')+
    '<br>진단 결과: '+['소멸가능','시효진행','지금은어려움'].map(function(s){return '<button type="button" data-r="'+s+'">'+s+'</button>'}).join('')+'</div>';
   h+='<div class="card"><p class="note" style="margin:0">접수번호 <b>'+ONSE.esc(ID)+'</b>'+(r.name?' · '+ONSE.esc(r.name)+'님':'')+'</p></div>';
   if(r.note)h+='<div class="card"><h2>담당자가 남긴 말</h2><div class="msg">'+ONSE.esc(r.note)+'</div></div>';
