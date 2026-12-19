@@ -49,9 +49,10 @@
  </div>
 
  <div class="card" id="cardP">
-  <h2>서명하시는 서류 네 가지</h2>
+  <h2>서명하시는 서류 다섯 가지</h2>
   <ol>
    <li><b>위임장</b> · 저희가 세무서에서 체납·압류 내역을 확인하고, 필요하면 고충민원을 내도록 맡기는 서류</li>
+   <li><b>정보공개 위임장</b> · 저희가 고객님을 대신해 세무서에 정보공개를 청구하고 고지·독촉·압류·추심 기록을 받는 데 쓰는 법정 서식(정보공개법 시행규칙 별지 제8호)</li>
    <li><b>세무정보 이용 동의서</b> · 저희가 홈택스에서 고객님의 체납 내역을 볼 수 있게 하는 동의</li>
    <li><b>홈택스 세무대리정보 이용신청서</b> · 위 동의를 세무서에 신청하는 국세청 서식</li>
    <li><b>개인정보 수집·이용 동의서</b> · 이 일에만 쓰고, 끝난 뒤 5년 보관 후 파기</li>
@@ -69,7 +70,7 @@
   <label>서명 (손가락으로 써 주세요)</label>
   <canvas id="pad"></canvas>
   <div class="row"><button class="sec" id="clr" type="button">다시 쓰기</button></div>
-  <div class="chk"><input type="checkbox" id="ok"><label for="ok" id="oklbl" style="margin:0;font-weight:400">위 네 가지 서류의 내용을 보았고, 이 서명을 네 서류의 서명란에 쓰는 데 동의합니다.</label></div>
+  <div class="chk"><input type="checkbox" id="ok"><label for="ok" id="oklbl" style="margin:0;font-weight:400">위 다섯 가지 서류의 내용을 보았고, 이 서명을 다섯 서류의 서명란에 쓰는 데 동의합니다.</label></div>
   <div class="chk" id="ok2w" style="display:none"><input type="checkbox" id="ok2"><label for="ok2" style="margin:0;font-weight:400">시효 완성 여부는 세무서가 판단하며, 온세가 결과를 약속하지 않는다는 점을 알고 있습니다.</label></div>
   <div class="row" style="margin-top:14px"><button id="go" type="button">서명 보내기</button></div>
   <p class="note">'서명 보내기'를 누르면 서명 그림이 만들어지고, 카카오톡 채팅방이나 문자로 보내실 수 있습니다. 이 화면은 서명을 어디에도 저장하거나 올리지 않습니다.</p>
@@ -116,8 +117,9 @@ document.getElementById('go').onclick=()=>{
   g.fillText('확인코드 '+(vcode||'-')+' 수임계약서를 모두 읽고 이 서명으로 동의합니다.',100,215);
   g.fillText('선불: '+pay+' · 결과는 세무서가 판단하며 약속이 아님을 압니다.',100,255);
  } else {
- g.fillText('위임장, 세무정보 이용 동의서, 홈택스 세무대리정보 이용신청서,',100,215);
- g.fillText('개인정보 수집·이용 동의서의 내용을 보았고, 아래 서명을 네 서류에 쓰는 데 동의합니다.',100,255); }
+ g.fillText('위임장, 정보공개 위임장, 세무정보 이용 동의서,',100,210);
+ g.fillText('홈택스 세무대리정보 이용신청서, 개인정보 수집·이용 동의서의 내용을 보았고,',100,248);
+ g.fillText('아래 서명을 다섯 서류에 쓰는 데 동의합니다.',100,286); }
  g.strokeStyle='#bbb'; g.lineWidth=2; g.strokeRect(100,330,1000,400);
  // 서명을 상자 안에 비율 유지로 넣기
  const sw=pad.width, sh=pad.height, k=Math.min(980/sw,380/sh), dw=sw*k, dh=sh*k;
