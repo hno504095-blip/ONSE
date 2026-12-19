@@ -7,15 +7,15 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.css">
 <link rel="stylesheet" href="flow.css">
 <meta name="robots" content="noindex">
-<title>정밀진단 의뢰하기 | 세무법인 온세 체납권익 지원팀</title>
+<title>예비진단 의뢰하기 | 세무법인 온세 체납권익 지원팀</title>
 </head>
 <body>
 <header class="top"><div class="w" style="padding:12px 16px"><img src="logo.png" alt=""><a href="./">세무법인 온세<br>체납권익 지원팀</a><a class="r" href="status.html">내 진행 확인</a></div></header>
 <main class="w">
 <div class="flow" id="flow"></div>
 <div id="form">
-<h1 id="ttl">정밀진단 의뢰하기</h1>
-<p class="sub" id="lead">손택스(휴대폰)나 홈택스(PC)의 <b>체납내역</b>과 <b>압류내역</b> 화면 두 장을 올려 주시면 의뢰가 접수됩니다. 내용은 보지 않으셔도 됩니다. 정밀진단 비용은 <b>10만원(부가가치세 별도)</b>이며 정식 수임 시 수임료로 대체됩니다. 입금 계좌는 접수 뒤 담당자가 문자로 알려 드립니다.</p>
+<h1 id="ttl">예비진단 의뢰하기</h1>
+<p class="sub" id="lead">손택스(휴대폰)나 홈택스(PC)의 <b>체납내역</b>과 <b>압류내역</b> 화면 두 장을 올려 주시면 의뢰가 접수됩니다. 내용은 보지 않으셔도 됩니다. 예비진단 비용은 <b>10만원(부가가치세 별도)</b>이며 정식 수임 시 수임료로 대체됩니다. 입금 계좌는 접수 뒤 담당자가 문자로 알려 드립니다.</p>
 <div id="demo"></div>
 <div class="card">
  <h2>1. 화면 올리기</h2>
@@ -29,13 +29,13 @@
  <label class="f" for="ph">휴대폰 번호</label><input type="tel" id="ph" autocomplete="tel" placeholder="예: 010-1234-5678" inputmode="tel">
  <label class="f" for="cr">현금영수증 받을 번호</label><select id="cr"><option value="ph">위 휴대폰 번호로 (소득공제용)</option><option value="etc">다른 휴대폰 번호나 사업자등록번호로</option></select>
  <input type="text" id="crn" inputmode="numeric" placeholder="예: 010-1234-5678 또는 123-45-67890" hidden>
- <p class="note">입금하신 금액(정밀진단 비용, 선불 보수)은 법에 따라 모두 현금영수증을 발급해 드립니다.</p>
+ <p class="note">입금하신 금액(예비진단 비용, 선불 보수)은 법에 따라 모두 현금영수증을 발급해 드립니다.</p>
  <label class="f" for="mm">남기실 말 (안 쓰셔도 됩니다)</label><input type="text" id="mm" maxlength="300" placeholder="예: 통화는 저녁이 편합니다">
  <p class="note">주민등록번호, 계좌번호, 신분증 사진은 올리지 마세요.</p>
 </div>
 <div class="card">
  <h2>3. 개인정보 수집·이용 동의</h2>
- <p class="note">받는 정보: 성함, 휴대폰 번호, 현금영수증 받을 번호, 올려 주신 체납·압류 화면 · 쓰는 곳: 소멸시효 정밀진단과 연락 · 보관: 진단을 마친 뒤 6개월(정식으로 맡기시면 업무가 끝난 뒤 5년) 보관 후 파기 · 동의하지 않으실 수 있으나, 그 경우 홈페이지로는 의뢰를 받을 수 없습니다. 자세한 내용은 <a href="privacy.html" target="_blank" rel="noopener">개인정보처리방침</a>.</p>
+ <p class="note">받는 정보: 성함, 휴대폰 번호, 현금영수증 받을 번호, 올려 주신 체납·압류 화면 · 쓰는 곳: 소멸시효 예비진단과 연락 · 보관: 진단을 마친 뒤 6개월(정식으로 맡기시면 업무가 끝난 뒤 5년) 보관 후 파기 · 동의하지 않으실 수 있으나, 그 경우 홈페이지로는 의뢰를 받을 수 없습니다. 자세한 내용은 <a href="privacy.html" target="_blank" rel="noopener">개인정보처리방침</a>.</p>
  <div class="chk"><input type="checkbox" id="ok"><label for="ok">위 내용을 읽었고 개인정보 수집·이용에 동의합니다.</label></div>
 </div>
 <button class="b" id="go" type="button" style="width:100%">의뢰 접수하기</button>
@@ -50,7 +50,7 @@
  var q=new URLSearchParams(location.search),K=q.get('k')=='추가'?'추가':'정밀',files=[],fl=document.getElementById('flow');
  ONSE.flowBar(fl,1);
  if(K=='추가'){document.getElementById('ttl').textContent='화면 올리기 (무료 추가 확인)';document.title='화면 올리기 | 세무법인 온세 체납권익 지원팀';
-  document.getElementById('lead').innerHTML='손택스(휴대폰)나 홈택스(PC)의 <b>체납내역</b>과 <b>압류내역</b> 화면 두 장을 올려 주세요. 화면을 보고 정밀진단이 필요한지 영업일 1일 안에 문자로 알려 드립니다. <b>이 확인에는 비용이 들지 않습니다.</b>';
+  document.getElementById('lead').innerHTML='손택스(휴대폰)나 홈택스(PC)의 <b>체납내역</b>과 <b>압류내역</b> 화면 두 장을 올려 주세요. 화면을 보고 예비진단이 필요한지 영업일 1일 안에 문자로 알려 드립니다. <b>이 확인에는 비용이 들지 않습니다.</b>';
   document.getElementById('go').textContent='화면 보내기'}
  if(ONSE.demo())document.getElementById('demo').innerHTML='<div class="demo"><b>체험 모드</b> · 아직 서류 받는 곳이 연결되기 전이라, 올린 화면은 어디로도 보내지지 않고 이 휴대폰(PC) 안에서만 접수 흉내를 냅니다. 실제 접수가 연결되면 이 안내는 사라집니다.</div>';
  var cr=document.getElementById('cr'),crn=document.getElementById('crn');cr.onchange=function(){crn.hidden=cr.value!='etc'};
@@ -90,13 +90,13 @@
    var id=ONSE.demo()?'DEMO-'+newId().slice(-4):newId(),data=[];
    for(var i=0;i<files.length;i++)data.push(await shrink(files[i]));
    var tot=data.reduce(function(s,f){return s+f.data.length},0);if(tot>34e6)throw '파일이 너무 큽니다. 사진 수를 줄여 주세요.';
-   var body={act:'new',id:id,name:nm,phone:ph,kind:K=='추가'?'추가 확인':'정밀진단',ans:(qq.a||[]).join(' / '),judge:qq.j||'',memo:'[현금영수증 '+(crv.length==10?'사업자 ':'')+crv+'] '+mm,files:data};
+   var body={act:'new',id:id,name:nm,phone:ph,kind:K=='추가'?'추가 확인':'예비진단',ans:(qq.a||[]).join(' / '),judge:qq.j=='정밀'?'예비':(qq.j||''),memo:'[현금영수증 '+(crv.length==10?'사업자 ':'')+crv+'] '+mm,files:data};
    if(ONSE.demo()){try{localStorage.setItem('onse_demo',JSON.stringify({id:id,p4:ph.slice(-4),name:nm,stage:K=='추가'?'추가 확인 중':'입금 대기',n:data.length}))}catch(e){}}
    else{var r=await fetch(ONSE.ENDPOINT,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)});var j=await r.json();if(!j.ok)throw j.error||'전송 실패';}
    try{localStorage.setItem('onse_last',JSON.stringify({id:id,p4:ph.slice(-4)}))}catch(e){}
    ONSE.flowBar(fl,K=='추가'?1:2);
    document.getElementById('form').hidden=true;var d=document.getElementById('done');d.hidden=false;
-   d.innerHTML='<h1>'+(K=='추가'?'화면을 잘 받았습니다':'정밀진단 의뢰가 접수되었습니다')+'</h1><div class="card"><p>접수번호</p><p style="font-size:28px;font-weight:800;letter-spacing:2px;color:#8a652b;margin:0 0 6px">'+id+'</p><p class="note">이 번호와 휴대폰 뒤 4자리로 언제든 진행 상황을 보실 수 있습니다. 담당자가 문자로도 알려 드립니다.</p></div>'+
+   d.innerHTML='<h1>'+(K=='추가'?'화면을 잘 받았습니다':'예비진단 의뢰가 접수되었습니다')+'</h1><div class="card"><p>접수번호</p><p style="font-size:28px;font-weight:800;letter-spacing:2px;color:#8a652b;margin:0 0 6px">'+id+'</p><p class="note">이 번호와 휴대폰 뒤 4자리로 언제든 진행 상황을 보실 수 있습니다. 담당자가 문자로도 알려 드립니다.</p></div>'+
     '<div class="card"><div class="msg">'+ONSE.esc(ONSE.T[K=='추가'?'추가 확인 중':'입금 대기']+(K!='추가'&&ONSE.PAID_ON?ONSE.PAID_NOTE:''))+'</div><div class="btns"><a class="b" href="status.html?id='+id+'">내 진행 확인</a><a class="b sec" href="./">홈으로</a></div></div>';
    window.scrollTo(0,0);
   }catch(e){er.textContent='보내지 못했습니다: '+e+' · 잠시 뒤 다시 해 보시거나 카카오톡 채널로 보내 주세요.';b.disabled=false;b.textContent='다시 보내기'}
