@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>한마디와 소개 동의 | 세무법인 온세 체납권익 지원팀</title>
+<meta name="claude:search" content="세무 일을 마친 손님이 한두 줄 의견을 남기고, 사례 소개(홈페이지 후기, 익명 사례, 재연 영상, 카카오톡 채널 글)에 곳마다 동의하거나 거절하는 휴대폰용 화면입니다. 안부 연락 동의와 언제든 내려 달라고 하는 철회 화면도 있습니다. 후기 동의서, 사례 공개 동의, 고객 의견 받기 양식과 같은 종류입니다.">
+<style>
+:root{--navy:#0f1e2b;--ivory:#f4f1ea;--gold:#8a652b;--gold2:#e3b672;--line:#ddd6c8;--sub:#5a6470}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;background:var(--ivory);color:#16202b;word-break:keep-all;font-size:16px}
+.top{background:var(--navy);color:#fff}
+.top .in{display:flex;align-items:center;gap:10px;padding:12px 16px;max-width:620px;margin:0 auto;font-weight:700;font-size:15px}
+.top .r{margin-left:auto;font-size:13px;color:var(--gold2);font-weight:400}
+.w{max-width:620px;margin:0 auto;padding:22px 16px 56px}
+h1{font-size:23px;margin:6px 0 8px;letter-spacing:-.02em}
+.sub{color:var(--sub);font-size:15.5px;margin:0 0 18px;line-height:1.7}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px;margin:0 0 16px}
+.card h2{font-size:18px;margin:0 0 6px;color:var(--navy)}
+.card p{font-size:15.5px;line-height:1.7;margin:0 0 8px}
+.tag{display:inline-block;font-size:12.5px;padding:3px 8px;border-radius:999px;background:#e9e3d6;color:#4b5560;margin-left:6px;vertical-align:2px;font-weight:400}
+textarea,input[type=text],input[type=tel]{width:100%;font:inherit;font-size:16px;padding:12px 14px;border:1.5px solid var(--line);border-radius:8px;background:#fff}
+textarea{min-height:110px;resize:vertical;line-height:1.6}
+label.f{display:block;font-weight:700;font-size:15px;margin:14px 0 6px}
+.row{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding:12px 0;border-top:1px solid #eee6d6}
+.row:first-of-type{border-top:0}
+.row b{display:block;font-size:16px}
+.row small{display:block;color:var(--sub);font-size:13.5px;line-height:1.55;margin-top:2px}
+.yn{display:flex;border:1.5px solid var(--line);border-radius:9px;overflow:hidden}
+.yn button{font:inherit;font-size:15px;padding:10px 12px;border:0;background:#fff;cursor:pointer;min-width:62px}
+.yn button+button{border-left:1.5px solid var(--line)}
+.yn button.on.y{background:var(--navy);color:#fff;font-weight:700}
+.yn button.on.n{background:#e9e3d6;font-weight:700}
+.note{font-size:14px;color:var(--sub);line-height:1.65}
+.box{background:#fbf8f1;border-left:3px solid var(--gold2);padding:12px 14px;border-radius:6px;font-size:14.5px;line-height:1.7;margin:10px 0 0}
+.box ul{margin:4px 0 0;padding-left:18px}
+.chk{display:flex;gap:10px;align-items:flex-start;margin:12px 0;font-size:15px;line-height:1.6}
+.chk input{width:20px;height:20px;margin-top:3px;flex:none}
+.b{display:block;width:100%;text-align:center;font:inherit;font-size:17px;font-weight:700;padding:15px;border-radius:9px;background:var(--navy);color:#fff;border:0;cursor:pointer;margin-top:8px}
+.b.sec{background:#e9e3d6;color:#16202b}
+.b:disabled{opacity:.45;cursor:default}
+.err{color:#b3261e;font-weight:700;font-size:14.5px;margin-top:8px;min-height:1em}
+.demo{background:#fff7db;border:1px dashed #d8b34a;border-radius:9px;padding:10px 14px;font-size:13.5px;margin:0 0 16px;line-height:1.6}
+.demo a{color:#8a652b}
+.msg{white-space:pre-line;background:#fbf8f1;border-left:3px solid var(--gold2);padding:14px 16px;border-radius:6px;font-size:15.5px;line-height:1.75;margin:0 0 12px}
+.foot{font-size:13px;color:var(--sub);text-align:center;margin-top:24px;line-height:1.7}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="top"><div class="in">세무법인 온세 체납권익 지원팀<span class="r" id="cidTop"></span></div></div>
+<div class="w">
+
+<div class="demo" id="demo" hidden>시안 화면입니다. 실제로 저장되거나 보내지지 않습니다.
+ <br>화면 바꿔 보기: <a href="#review">후기·동의 화면</a> · <a href="#withdraw">내려 주세요 화면</a></div>
+
+<!-- ───── 후기·동의 화면 ───── -->
+<section id="vReview">
+ <h1>그동안 고생 많으셨습니다</h1>
+ <p class="sub">맡겨 주신 일은 모두 마무리되었습니다. 아래는 모두 <b>하지 않으셔도 되는 것</b>입니다. 답하지 않으셔도, '안 함'을 고르셔도 아무런 불이익이 없고 다시 여쭙지 않습니다.</p>
+
+ <div class="card">
+  <h2>1. 한두 줄만 들려주세요<span class="tag">저희만 읽습니다</span></h2>
+  <p class="note">저희와 일하시는 동안 어떠셨는지, 아쉬웠던 점은 무엇인지 편하게 적어 주세요. 이 칸에 쓰신 말은 밖에 올리지 않고, 일하는 방식을 고치는 데만 씁니다.</p>
+  <textarea id="voice" maxlength="1000" placeholder="예: 처음엔 사기인가 싶었는데, 서류가 오가는 것을 보고 안심했습니다."></textarea>
+ </div>
+
+ <div class="card">
+  <h2>2. 다른 분께 소개해도 될까요?<span class="tag">고르신 곳에만</span></h2>
+  <p class="note">비슷한 처지의 분들이 '나도 물어봐도 되겠구나' 하고 용기를 내실 수 있도록, 고객님 일을 이름 없이 소개하고 싶습니다. 곳마다 따로 골라 주세요.</p>
+
+  <div class="row"><div><b>홈페이지 후기</b><small>위 1번에 쓰신 말 가운데 고르신 문장을 줄여서 올립니다. 말을 보태지 않습니다.</small></div><div class="yn" data-k="c_review"><button class="y" type="button">동의</button><button class="n" type="button">안 함</button></div></div>
+  <div class="row"><div><b>이름 없는 사례 소개</b><small>체납 사정, 저희가 한 일, 결과를 몇 줄로 줄여 홈페이지에 올립니다.</small></div><div class="yn" data-k="c_case"><button class="y" type="button">동의</button><button class="n" type="button">안 함</button></div></div>
+  <div class="row"><div><b>유튜브 재연 영상</b><small>고객님은 나오지 않습니다. AI로 만든 가상인물이 재연하며, 화면과 설명란에 '가상인물 재연'이라고 적습니다.</small></div><div class="yn" data-k="c_video"><button class="y" type="button">동의</button><button class="n" type="button">안 함</button></div></div>
+  <div class="row"><div><b>카카오톡 채널 안내 글</b><small>'온세 체납권익 지원팀' 채널 소식 글에 사례를 짧게 싣습니다.</small></div><div class="yn" data-k="c_kakao"><button class="y" type="button">동의</button><button class="n" type="button">안 함</button></div></div>
+
+  <div class="box">약속드리는 것
+   <ul>
+    <li>성함, 상호, 금액, 시기, 지역, 업종, 세무서 이름은 적지 않습니다.</li>
+    <li>올리기 전에 다듬은 글(영상은 대본)을 카카오톡으로 먼저 보내 드리고, 고객님이 '좋아요'라고 하신 것만 올립니다. 답이 없으면 올리지 않습니다.</li>
+    <li>언제든 '내려 주세요' 한마디면 영업일 3일 안에 내리고, 받아 둔 글도 지웁니다.</li>
+    <li>이 소개에는 대가가 없습니다. 상품권이나 할인 같은 것도 드리지 않습니다.</li>
+   </ul>
+  </div>
+ </div>
+
+ <div class="card">
+  <h2>3. 가끔 안부를 여쭤도 될까요?<span class="tag">두 번뿐</span></h2>
+  <div class="row"><div><b>석 달 뒤, 일 년 뒤 안부</b><small>카카오톡으로 "요즘 어떠세요" 한 줄만 여쭙니다. 광고나 다른 서비스 안내는 보내지 않습니다.</small></div><div class="yn" data-k="c_care"><button class="y" type="button">좋아요</button><button class="n" type="button">안 함</button></div></div>
+ </div>
+
+ <div class="card">
+  <h2>확인</h2>
+  <label class="f" for="nm">성함</label>
+  <input id="nm" type="text" autocomplete="name" placeholder="예: 홍길동">
+  <label class="f" for="p4">휴대폰 번호 뒤 4자리</label>
+  <input id="p4" type="tel" inputmode="numeric" maxlength="4" placeholder="예: 1234">
+  <div class="chk" id="okw" hidden><input type="checkbox" id="ok"><label for="ok">위 '약속드리는 것'을 읽었고, 동의한 곳에 제 사례를 이름 없이 소개하는 데 동의합니다. 이 동의는 언제든 철회할 수 있다는 것을 알고 있습니다.</label></div>
+  <button class="b" id="go" type="button">보내기</button>
+  <div class="err" id="er"></div>
+  <p class="note">아무것도 하지 않고 이 창을 닫으셔도 됩니다. 남겨 주신 내용은 사례 소개를 하는 동안과 내린 뒤 3년까지만 보관하고, 철회하시면 바로 지웁니다.</p>
+ </div>
+</section>
+
+<!-- ───── 내려 주세요(철회) 화면 ───── -->
+<section id="vWithdraw" hidden>
+ <h1>내려 드리겠습니다</h1>
+ <p class="sub">이유는 묻지 않습니다. 고르신 곳의 글과 영상을 <b>영업일 3일 안에</b> 내리고, 받아 두었던 후기 원문도 지웁니다.</p>
+ <div class="card">
+  <div class="chk"><input type="checkbox" id="w_all" checked><label for="w_all">전부 내려 주세요</label></div>
+  <div id="w_some" hidden>
+   <div class="chk"><input type="checkbox" class="wk" value="홈페이지 후기"><label>홈페이지 후기</label></div>
+   <div class="chk"><input type="checkbox" class="wk" value="사례 소개"><label>이름 없는 사례 소개</label></div>
+   <div class="chk"><input type="checkbox" class="wk" value="재연 영상"><label>유튜브 재연 영상</label></div>
+   <div class="chk"><input type="checkbox" class="wk" value="카톡 채널 글"><label>카카오톡 채널 안내 글</label></div>
+  </div>
+  <div class="chk"><input type="checkbox" id="w_care"><label for="w_care">안부 연락도 그만 받겠습니다</label></div>
+  <label class="f" for="wp4">휴대폰 번호 뒤 4자리</label>
+  <input id="wp4" type="tel" inputmode="numeric" maxlength="4" placeholder="예: 1234">
+  <button class="b" id="wgo" type="button">내려 주세요</button>
+  <div class="err" id="wer"></div>
+  <p class="note">이미 다른 사람이 저장하거나 옮긴 것은 저희가 거둘 수 없는 점 양해 부탁드립니다. 카카오톡 채팅방에 "내려 주세요"라고만 쓰셔도 똑같이 처리합니다.</p>
+ </div>
+</section>
+
+<!-- ───── 끝 화면 ───── -->
+<section id="vDone" hidden>
+ <h1 id="dT">고맙습니다</h1>
+ <div class="card"><div class="msg" id="dM"></div>
+  <p class="note" id="dCopyNote" hidden>저장하지 못했습니다. 아래 단추로 내용을 복사해 카카오톡 채팅방에 붙여 넣어 주시면 같은 효과가 있습니다.</p>
+  <button class="b sec" id="dCopy" type="button" hidden>내용 복사하기</button>
+ </div>
+</section>
+
+<p class="foot">세무법인 온세 · 광고 담당 세무사 양경섭 · 02-565-1622<br>서울특별시 강남구 테헤란로 226 태왕빌딩 8층</p>
+</div>
+
+<script>
+/* 체납팀 서류접수 웹 앱 주소. 비어 있으면 시안(체험) 모드: 아무 데도 보내지 않습니다.
+   실제로 쓸 때는 flow.js의 ONSE.ENDPOINT와 같은 주소를 넣고, Code.gs에 act:'review'·'withdraw' 처리를 먼저 배포합니다. */
+var REVIEW_ON=true;
+var ENDPOINT=REVIEW_ON?'https://script.google.com/macros/s/AKfycbxWqzn7IfM-wLsXyzuTsP4nKhjQ7_3QkrEh8Y9DWvSslfpdp4EmrYtYD2kFTGzlB4HSjg/exec':'';
+var $=function(i){return document.getElementById(i)};
+var q=new URLSearchParams(location.search), ID=(q.get('id')||'').slice(0,20)||(ENDPOINT?'':'T-0002'), MODE=q.get('mode')||(location.hash==='#withdraw'?'withdraw':'');
+addEventListener('hashchange',function(){location.reload()});
+var DEMO=!ENDPOINT;
+if(DEMO)$('demo').hidden=false;
+$('cidTop').textContent=ID?('관리번호 '+ID):'';
+var ans={};
+document.querySelectorAll('.yn').forEach(function(g){
+ g.querySelectorAll('button').forEach(function(btn){
+  btn.addEventListener('click',function(){
+   g.querySelectorAll('button').forEach(function(x){x.classList.remove('on')});
+   btn.classList.add('on');ans[g.dataset.k]=btn.classList.contains('y');
+   var any=['c_review','c_case','c_video','c_kakao'].some(function(k){return ans[k]});
+   $('okw').hidden=!any;
+  });
+ });
+});
+var CONSENT_TEXT='위 약속(이름·금액·지역 등 미기재, 올리기 전 확인, 답 없으면 미게시, 언제든 철회 시 영업일 3일 내 삭제, 대가 없음)을 읽었고 동의한 곳에 사례를 이름 없이 소개하는 데 동의합니다.';
+function finish(title,msg,copyText,failed){
+ $('vReview').hidden=true;$('vWithdraw').hidden=true;$('vDone').hidden=false;
+ $('dT').textContent=title;$('dM').textContent=msg;
+ if(failed){$('dCopyNote').hidden=false;$('dCopy').hidden=false;
+  $('dCopy').onclick=function(){navigator.clipboard&&navigator.clipboard.writeText(copyText).then(function(){$('dCopy').textContent='복사했습니다'})}}
+ window.scrollTo(0,0);
+}
+async function send(body){
+ if(DEMO)return {ok:true,demo:true};
+ var r=await fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)});
+ return r.json();
+}
+$('go').addEventListener('click',async function(){
+ var er=$('er');er.textContent='';
+ var voice=$('voice').value.trim(),nm=$('nm').value.trim(),p4=$('p4').value.replace(/\D/g,'');
+ var pub=['c_review','c_case','c_video','c_kakao'].filter(function(k){return ans[k]});
+ if(!voice&&!pub.length&&ans.c_care===undefined){er.textContent='남기실 것이 없으면 이 창을 그냥 닫으셔도 됩니다.';return}
+ if(!nm){er.textContent='성함을 적어 주세요.';return}
+ if(!/^\d{4}$/.test(p4)){er.textContent='휴대폰 번호 뒤 4자리를 적어 주세요.';return}
+ if(pub.length&&!$('ok').checked){er.textContent='소개에 동의하시려면 맨 아래 확인 칸에 표시해 주세요. 원하지 않으시면 위에서 \'안 함\'을 고르시면 됩니다.';return}
+ if(ans.c_review&&!voice){er.textContent='홈페이지 후기에 동의하셨는데 1번 칸이 비어 있습니다. 한두 줄 적어 주시거나 \'안 함\'으로 바꿔 주세요.';return}
+ var names={c_review:'홈페이지 후기',c_case:'사례 소개',c_video:'재연 영상',c_kakao:'카톡 채널 글'};
+ var body={act:'review',id:ID,name:nm,p4:p4,voice:voice,
+  consent:{review:!!ans.c_review,case_:!!ans.c_case,video:!!ans.c_video,kakao:!!ans.c_kakao},
+  care:ans.c_care===true,consent_text:pub.length?CONSENT_TEXT:'',at:new Date().toISOString(),ua:navigator.userAgent.slice(0,120)};
+ var summary='[한마디·소개 동의] '+ID+' '+nm+'\n의견: '+(voice||'(없음)')+'\n소개 동의: '+(pub.length?pub.map(function(k){return names[k]}).join(', '):'없음')+'\n안부: '+(ans.c_care?'좋아요':'안 함');
+ var b=this;b.disabled=true;b.textContent='보내는 중…';
+ try{var j=await send(body);if(!j.ok)throw j.error||'저장 실패';
+  var m=pub.length?'들려주시고 소개까지 허락해 주셔서 고맙습니다. 올리기 전에 저희가 다듬은 글(영상은 대본)을 카카오톡으로 먼저 보내 드리겠습니다. 그때 마음이 바뀌시면 올리지 말라고 하셔도 됩니다.':(voice?'들려주셔서 고맙습니다. 남겨 주신 말씀은 저희 안에서만 읽고, 일하는 방식을 고치는 데 쓰겠습니다. 밖에 올리지 않습니다.':'답해 주셔서 고맙습니다.');
+  if(ans.c_care)m+='\n\n석 달 뒤와 일 년 뒤, 두 번만 안부 여쭙겠습니다.';
+  m+='\n\n지난날의 체납보다 중요한 것은 당신의 내일입니다.';
+  finish('고맙습니다',m+(j.demo?'\n\n(시안 화면이라 실제로 저장되지는 않았습니다.)':''),summary,false);
+ }catch(e){finish('보내지 못했습니다','잠시 문제가 생겼습니다. 번거로우시겠지만 아래 단추로 내용을 복사해 카카오톡 채팅방에 보내 주세요.\n\n'+summary,summary,true)}
+});
+/* 철회 */
+if(MODE==='withdraw'){$('vReview').hidden=true;$('vWithdraw').hidden=false;document.title='내려 주세요 | 세무법인 온세 체납권익 지원팀'}
+$('w_all').addEventListener('change',function(){$('w_some').hidden=this.checked});
+$('wgo').addEventListener('click',async function(){
+ var er=$('wer');er.textContent='';var p4=$('wp4').value.replace(/\D/g,'');
+ if(!/^\d{4}$/.test(p4)){er.textContent='휴대폰 번호 뒤 4자리를 적어 주세요.';return}
+ var what=$('w_all').checked?['전부']:Array.prototype.map.call(document.querySelectorAll('.wk:checked'),function(x){return x.value});
+ if(!what.length&&!$('w_care').checked){er.textContent='내릴 곳을 하나 이상 골라 주세요.';return}
+ var body={act:'withdraw',id:ID,p4:p4,what:what,stop_care:$('w_care').checked||$('w_all').checked,at:new Date().toISOString()};
+ var summary='[내려 주세요] '+ID+' / '+what.join(', ')+(body.stop_care?' / 안부 중지':'');
+ var b=this;b.disabled=true;b.textContent='보내는 중…';
+ try{var j=await send(body);if(!j.ok)throw j.error||'저장 실패';
+  finish('잘 받았습니다','내려 달라는 말씀 잘 받았습니다. 영업일 3일 안에 내리고, 받아 두었던 후기 원문도 지우겠습니다. 끝나면 카카오톡으로 다시 알려 드리겠습니다. 그동안 마음 써 주셔서 고맙습니다.'+(j.demo?'\n\n(시안 화면이라 실제로 저장되지는 않았습니다.)':''),summary,false);
+ }catch(e){finish('보내지 못했습니다','잠시 문제가 생겼습니다. 카카오톡 채팅방에 "내려 주세요"라고만 써 주셔도 똑같이 처리합니다.\n\n'+summary,summary,true)}
+});
+</script>
+</body>
+</html>
