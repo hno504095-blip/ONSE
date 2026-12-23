@@ -60,6 +60,9 @@
   h+='</div>';
   res.innerHTML=h;
   try{sessionStorage.setItem('onse_q',JSON.stringify({a:a,j:j,t:Date.now()}))}catch(e){}
+  // 성과표용: 이 화면에서 처음 끝낸 1차 확인의 판정만 보냄(이름·연락처·기기 정보 없음)
+  try{if(!ONSE.demo()&&!sessionStorage.getItem('onse_q1')){sessionStorage.setItem('onse_q1','1');
+   fetch(ONSE.ENDPOINT,{method:'POST',keepalive:true,headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({act:'q1',j:j=='정밀'?'분석':j})}).catch(function(){})}}catch(e){}
   document.getElementById('again').onclick=function(){a=[];ask(0);window.scrollTo(0,0)};
   res.scrollIntoView({behavior:'smooth',block:'start'});
  }
