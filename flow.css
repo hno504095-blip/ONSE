@@ -21,6 +21,7 @@ h1{font-size:24px;margin:6px 0 8px;letter-spacing:-.02em}
 .opts button,.opt{font:inherit;text-align:left;padding:14px 16px;border:1.5px solid var(--line);border-radius:9px;background:#fff;cursor:pointer;font-size:16px}
 .opts button:hover,.opt:hover{border-color:var(--navy)}
 .opts button.pick{border-color:var(--navy);background:#eef2f6;font-weight:700}
+.opts button.pick:not(.b)::before{content:'✓ ';color:var(--navy)}
 .btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 .b{flex:1;min-width:150px;text-align:center;text-decoration:none;font:inherit;font-size:16px;font-weight:700;padding:14px;border-radius:9px;background:var(--navy);color:#fff;border:0;cursor:pointer}
 .b.sec{background:#e9e3d6;color:#16202b}
