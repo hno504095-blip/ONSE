@@ -85,7 +85,7 @@
   <div class="chk" id="rfw"><input type="checkbox" id="rf"><label for="rf" style="margin:0;font-weight:400">시효 분석 비용을 돌려드리는 기준을 읽었습니다. 세무서에 청구한 뒤 취소하면 3만3천원을 빼고 돌려받고, 보고서를 받은 뒤에는 결과와 관계없이 돌려받지 않는다는 점을 확인했습니다. <a href="apply.html#refund" target="_blank" rel="noopener">기준 보기</a></label></div>
   <div class="chk" id="ok2w" style="display:none"><input type="checkbox" id="ok2"><label for="ok2" style="margin:0;font-weight:400">시효 완성 여부는 세무서가 판단하며, 온세가 결과를 약속하지 않는다는 점을 알고 있습니다.</label></div>
   <div class="row" style="margin-top:14px"><button id="go" type="button">서명 보내기</button></div>
-  <p class="note">'서명 보내기'를 누르면 서명 그림(과 신분증 사진)이 담당자의 업무용 보관함(법인이 관리하는 구글 드라이브)으로 바로 전달됩니다. 카카오톡으로 따로 보내실 필요가 없습니다.</p>
+  <p class="note">'서명 보내기'를 누르면 서명 그림(과 신분증 사진)이 담당자의 업무용 보관함(법인이 관리하는 구글 드라이브)으로 바로 전달됩니다. 신분증 사진은 이 휴대폰에서 잠근 뒤 보내져, 담당자만 검수 화면에서 열어 볼 수 있습니다. 카카오톡으로 따로 보내실 필요가 없습니다.</p>
   <p class="err bad" id="er"></p>
  </div>
 
@@ -157,9 +157,11 @@ document.getElementById('go').onclick=()=>{
    try{
     const files=[{kind:isC?'contract':'sign',type:'image/png',data:await b64(b)}];
     const f=document.getElementById('idf').files[0];
-    if(!isC&&f){ const j=await shrink(f); files.push({kind:'id',type:'image/jpeg',data:await b64(j)}); idSent=true; }
+    if(!isC&&f){ const j=await shrink(f); let lk=null; try{ lk=await lockId(j); }catch(x){ lk=null; }
+     if(lk){ files.push({kind:'id',type:'application/onse+json',data:btoa(lk)}); idSent=true; } }
     const r=await fetch(ONSE.ENDPOINT,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({act:'up',id:cid,p4:p4in.value,files:files})});
     const j=await r.json(); if(!j.ok) throw j.error||'전송 실패'; sent=true;
+    if(idSent&&!(j.got||[]).some(x=>String(x).indexOf('신분증')==0)) idSent=false;
    }catch(e){ er.textContent='바로 보내지 못했습니다('+e+'). 아래 방법으로 보내 주세요.'; idSent=false; }
    go.disabled=false; go.textContent='서명 보내기'; }
   const dm=document.getElementById('dmsg');
@@ -169,6 +171,19 @@ document.getElementById('go').onclick=()=>{
   else { dm.textContent=''; }
   document.getElementById('done').style.display='block'; document.getElementById('done').scrollIntoView({behavior:'smooth'}); },'image/png');
 };
+// 신분증 사진 잠그기(v1): 사진마다 새 AES-GCM 256 열쇠로 잠그고, 그 열쇠를 법인 공개키(RSA-OAEP SHA-256)로 감쌉니다.
+// 푸는 열쇠는 법인 검수 화면에만 있어, 접수 프로그램과 드라이브에서는 사진이 보이지 않습니다. 잠글 수 없는 브라우저는 신분증을 올리지 않습니다.
+function ub64(s){const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u;}
+function tb64(buf){const u=new Uint8Array(buf);let s='';for(let i=0;i<u.length;i+=0x8000)s+=String.fromCharCode.apply(null,u.subarray(i,i+0x8000));return btoa(s);}
+async function lockId(jpg){
+ if(!ONSE.ID_PUB||!(window.crypto&&crypto.subtle)) throw 'nolock';
+ const pk=await crypto.subtle.importKey('spki',ub64(ONSE.ID_PUB),{name:'RSA-OAEP',hash:'SHA-256'},false,['encrypt']);
+ const raw=crypto.getRandomValues(new Uint8Array(32)), iv=crypto.getRandomValues(new Uint8Array(12));
+ const ak=await crypto.subtle.importKey('raw',raw,{name:'AES-GCM'},false,['encrypt']);
+ const ct=await crypto.subtle.encrypt({name:'AES-GCM',iv:iv,tagLength:128},ak,await jpg.arrayBuffer());
+ const k=await crypto.subtle.encrypt({name:'RSA-OAEP'},pk,raw); raw.fill(0);
+ return JSON.stringify({v:1,alg:'RSA-OAEP-256+A256GCM',kid:ONSE.ID_KID,k:tb64(k),iv:tb64(iv),type:'image/jpeg',data:tb64(ct)});
+}
 function b64(b){return new Promise((ok,no)=>{const r=new FileReader(); r.onload=()=>ok(String(r.result).split(',')[1]); r.onerror=no; r.readAsDataURL(b);});}
 // 신분증 사진: 긴 변 2000px JPEG로 줄여 올림(글자가 읽히는 크기)
 function shrink(f){return new Promise((ok,no)=>{const u=URL.createObjectURL(f), im=new Image();
