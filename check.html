@@ -51,7 +51,7 @@
   box.innerHTML='<h2>고르신 답</h2><ol style="padding-left:20px;margin:0">'+ONSE.Q.map(function(q,i){return '<li>'+ONSE.esc(q[0].replace(/ \(.*\)$/,''))+' <b>'+ONSE.esc(a[i]||'(묻지 않음)')+'</b></li>'}).join('')+'</ol>';
   ONSE.flowBar(fl,j=='정밀'||j=='추가'||j=='징수특례'?1:0);
   h+='<div class="card"><h2>'+(j=='사업중'||j=='지방세'?'살펴드리기 어려운 경우입니다':j=='추가'?'한두 가지만 더 여쭙겠습니다':j=='징수특례'?'다시 일어서신 분이 살펴볼 제도가 있습니다':'시효 분석을 권해 드립니다')+'</h2><div class="msg">'+ONSE.esc(ONSE.T[j])+'</div>';
-  if(j=='정밀'&&ONSE.tok(a))h+='<div class="msg">'+ONSE.esc(ONSE.T['특례'])+'</div>';
+  if((j=='정밀'||j=='추가')&&ONSE.tok(a))h+='<div class="msg">'+ONSE.esc(ONSE.T['특례'])+'</div>';
   h+='<div class="btns">';
   if(j=='정밀'||j=='징수특례')h+='<a class="b" href="apply.html?k=정밀">시효 분석 신청하기</a>';
   if(j=='추가')h+='<a class="b" href="apply.html?k=추가">연락처 남기기 (무료 추가 확인)</a>';
