@@ -64,7 +64,7 @@
   $('how').hidden=true;$('crbox').hidden=true;
   $('pv').innerHTML='받는 정보: 성함, 휴대폰 번호, 남기신 말, 1차 확인 답 · 쓰는 곳: 연락과 시효 분석이 필요한지 안내 · 보관: 안내를 마친 뒤 6개월 보관 후 파기 · 동의하지 않으실 수 있으나, 그 경우 홈페이지로는 받을 수 없습니다. 자세한 내용은 <a href="privacy.html" target="_blank" rel="noopener">개인정보처리방침</a>.';
   $('go').textContent='연락처 보내기'}
- else $('refundw').innerHTML=ONSE.refundBox();
+ else $('refundw').innerHTML='<p class="note" style="margin:0 0 10px">체납한 지 5년이 지나지 않았거나 중간에 시효가 멈춘 경우에는, 분석 결과가 \'아직 시효가 완성되지 않음\'으로 나올 수 있습니다.</p>'+ONSE.refundBox();
  if(ONSE.demo())$('demo').innerHTML='<div class="demo"><b>체험 모드</b> · 아직 접수 받는 곳이 연결되기 전이라, 적으신 내용은 어디로도 보내지지 않고 이 휴대폰(PC) 안에서만 접수 흉내를 냅니다. 실제 접수가 연결되면 이 안내는 사라집니다.</div>';
  var cr=$('cr'),crn=$('crn'),er=$('er');cr.onchange=function(){crn.hidden=cr.value!='etc'};
  function newId(){var d=new Date(),p=function(n){return('0'+n).slice(-2)},cs='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',r='';
