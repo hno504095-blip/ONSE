@@ -18,7 +18,7 @@
 <div class="tabs"><button type="button" id="t1" class="on">예약하기</button><button type="button" id="t2">예약 확인</button></div>
 <div id="off" class="card" hidden><p>방문 상담 예약은 준비 중입니다. 전화 <a href="tel:01020507029">010-2050-7029</a>(평일 09:00~18:00)로 원하시는 날짜와 시간을 말씀해 주세요.</p></div>
 <div id="form" class="card">
- <p class="sub" style="margin-bottom:6px">원하시는 날짜와 시간을 골라 주시면 담당 세무사가 확인하고 문자로 확정해 드립니다. 상담은 평일에 합니다.</p>
+ <p class="sub" style="margin-bottom:6px">원하시는 날짜와 시간을 골라 주시면 담당자가 확인하고 문자로 확정해 드립니다. 상담은 평일에 합니다.</p>
  <p class="gold" style="margin:6px 0 4px">방문 상담료는 <b>시효 분석을 맡기신 분은 면제</b>이고, 그 밖의 방문 상담은 <b>10만원(부가가치세 별도)</b>입니다. 시효 분석을 맡기셨다면 아래에 접수번호를 꼭 적어 주세요.</p>
  <label class="f" for="nm">성함</label><input type="text" id="nm">
  <label class="f" for="ph">휴대폰 번호</label><input type="tel" id="ph" inputmode="numeric" placeholder="010-0000-0000">
@@ -61,7 +61,7 @@
   if(!nm)return $('er').textContent='성함을 적어 주세요.';if(!/^01\d{8,9}$/.test(ph))return $('er').textContent='휴대폰 번호를 확인해 주세요.';
   try{s1=slot('d1','s1',true);s2=slot('d2','s2',false)}catch(e){return $('er').textContent=e}
   var b=this;b.disabled=true;b.textContent='보내는 중…';
-  var ok=function(id){$('form').innerHTML='<h2>방문 희망을 잘 받았습니다</h2><p>예약번호 <b style="font-size:22px;color:var(--gold)">'+ONSE.esc(id)+'</b></p><p>담당 세무사가 상담 시간(평일 9~18시)에 확인하고 문자로 확정해 드립니다. 이 화면의 \'예약 확인\'에서 예약번호와 휴대폰 뒤 4자리로도 보실 수 있습니다.</p>';try{localStorage.setItem('onse_visit',JSON.stringify({id:id,p4:ph.slice(-4)}))}catch(e){}};
+  var ok=function(id){$('form').innerHTML='<h2>방문 희망을 잘 받았습니다</h2><p>예약번호 <b style="font-size:22px;color:var(--gold)">'+ONSE.esc(id)+'</b></p><p>담당자가 상담 시간(평일 9~18시)에 확인하고 문자로 확정해 드립니다. 이 화면의 \'예약 확인\'에서 예약번호와 휴대폰 뒤 4자리로도 보실 수 있습니다.</p>';try{localStorage.setItem('onse_visit',JSON.stringify({id:id,p4:ph.slice(-4)}))}catch(e){}};
   if(ONSE.demo()){ok('V-DEMO');return}
   fetch(ONSE.ENDPOINT,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({act:'visit',name:nm,phone:ph,case:$('cs').value,s1:s1,s2:s2,memo:$('mm').value})}).then(function(r){return r.json()})
    .then(function(x){if(x.ok)ok(x.id);else{b.disabled=false;b.textContent='방문 희망 보내기';$('er').textContent=x.error||'보내지 못했습니다.'}})
@@ -75,7 +75,7 @@
    if(!x.ok)return $('cer').textContent=x.error||'찾지 못했습니다.';
    var h=x.state=='확정'?'<h2>방문이 확정되었습니다</h2><p><b>'+ONSE.esc(x.when)+'</b><br>'+ONSE.esc(x.place)+'<br>신분증을 가져와 주세요.</p>':
     x.state=='다른 시간 제안'?'<h2>다른 시간을 제안드렸습니다</h2><p>'+ONSE.esc(x.note)+'<br>가능하신지 <a href="tel:01020507029">010-2050-7029</a>로 알려 주세요.</p>':
-    '<h2>확인 중입니다</h2><p>1순위 '+ONSE.esc(x.s1)+(x.s2?'<br>2순위 '+ONSE.esc(x.s2):'')+'<br>담당 세무사가 상담 시간에 확인하고 문자로 알려 드립니다.</p>';
+    '<h2>확인 중입니다</h2><p>1순위 '+ONSE.esc(x.s1)+(x.s2?'<br>2순위 '+ONSE.esc(x.s2):'')+'<br>담당자가 상담 시간에 확인하고 문자로 알려 드립니다.</p>';
    if(x.note&&x.state=='확정')h+='<p class="note">'+ONSE.esc(x.note)+'</p>';$('cout').innerHTML=h}).catch(function(){$('cer').textContent='연결하지 못했습니다.'})};
 })();
 </script>

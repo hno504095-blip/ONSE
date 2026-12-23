@@ -8,6 +8,10 @@
 <style>
  body{margin:0;font-family:-apple-system,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;background:#f4f1ea;color:#16202b;word-break:keep-all}
  .w{max-width:560px;margin:0 auto;padding:22px 18px 40px}
+ .top{background:#0f1e2b;color:#fff;font-size:14px}.top .in{max-width:560px;margin:0 auto;padding:10px 18px;display:flex;justify-content:space-between;align-items:center}
+ .top a{color:#fff;text-decoration:none}.top b{font-size:15px}
+ input[type=tel],input[type=file]{width:100%;box-sizing:border-box;font-size:17px;padding:10px;border:1px solid #bbb;border-radius:8px;background:#fff}
+ .ok{color:#1f6b3a;font-weight:700}.bad{color:#b3261e}
  h1{font-size:21px;margin:6px 0 4px}
  .sub{color:#5a6470;font-size:14px;margin:0 0 18px}
  .card{background:#fff;border:1px solid #ddd6c8;border-radius:10px;padding:16px;margin:0 0 14px}
@@ -30,6 +34,7 @@
 </style>
 </head>
 <body>
+<div class="top"><div class="in"><a href="./"><b>세무법인 온세</b> 체납권익 지원팀</a><a href="tel:01020507029">☎ 010-2050-7029</a></div></div>
 <div class="w">
  <h1 id="ttl">위임 서류 서명</h1>
  <p class="sub">세무법인 온세 체납권익 지원팀 · <span id="cid"></span></p>
@@ -67,30 +72,48 @@
  <div class="card">
   <label for="nm">성함</label>
   <input id="nm" type="text" autocomplete="name" placeholder="예: 홍길동">
+  <div id="p4w"><label for="p4">신청하신 휴대폰 번호 뒤 4자리</label>
+  <input id="p4" type="tel" inputmode="numeric" maxlength="4" placeholder="예: 5678"></div>
   <label>서명 (손가락으로 써 주세요)</label>
   <canvas id="pad"></canvas>
   <div class="row"><button class="sec" id="clr" type="button">다시 쓰기</button></div>
   <div class="chk"><input type="checkbox" id="ok"><label for="ok" id="oklbl" style="margin:0;font-weight:400">위 다섯 가지 서류의 내용을 보았고, 이 서명을 다섯 서류의 서명란에 쓰는 데 동의합니다.</label></div>
+  <div id="idw"><label for="idf">신분증 앞면 사진 (주민등록증이나 운전면허증)</label>
+  <input id="idf" type="file" accept="image/*">
+  <p class="note">주민등록번호 뒷자리는 가리지 말고 그대로 찍어 주세요. 세무서에 내는 서류와 홈택스 신청에만 쓰고, 고충민원을 접수한 뒤 지웁니다. 대출·계좌 개설·휴대폰 개통 같은 일에는 쓰지 않으며, 신분증 원본을 보내 달라고 하지도 않습니다. 지금 사진이 없으시면 비워 두고 서명만 먼저 보내셔도 됩니다.</p></div>
+  <div class="chk" id="rfw"><input type="checkbox" id="rf"><label for="rf" style="margin:0;font-weight:400">시효 분석 비용을 돌려드리는 기준을 읽었습니다. 세무서에 청구한 뒤 취소하면 3만3천원을 빼고 돌려받고, 보고서를 받은 뒤에는 결과와 관계없이 돌려받지 않는다는 점을 확인했습니다. <a href="apply.html#refund" target="_blank" rel="noopener">기준 보기</a></label></div>
   <div class="chk" id="ok2w" style="display:none"><input type="checkbox" id="ok2"><label for="ok2" style="margin:0;font-weight:400">시효 완성 여부는 세무서가 판단하며, 온세가 결과를 약속하지 않는다는 점을 알고 있습니다.</label></div>
   <div class="row" style="margin-top:14px"><button id="go" type="button">서명 보내기</button></div>
-  <p class="note">'서명 보내기'를 누르면 서명 그림이 만들어지고, 카카오톡 채팅방이나 문자로 보내실 수 있습니다. 이 화면은 서명을 어디에도 저장하거나 올리지 않습니다.</p>
+  <p class="note">'서명 보내기'를 누르면 서명 그림(과 신분증 사진)이 담당자의 업무용 보관함(법인이 관리하는 구글 드라이브)으로 바로 전달됩니다. 카카오톡으로 따로 보내실 필요가 없습니다.</p>
+  <p class="err bad" id="er"></p>
  </div>
 
  <div class="card" id="done">
-  <h2>거의 끝났습니다</h2>
+  <h2 id="dh">거의 끝났습니다</h2>
+  <p class="note" id="dmsg"></p>
+  <div id="fb">
   <p class="note">아래 그림을 저희 카카오톡 채팅방에 보내 주세요. 공유 창이 뜨지 않으면 그림을 길게 눌러 저장한 뒤 보내 주시면 됩니다.</p>
-  <p class="note" id="idnote">신분증 앞면 사진 한 장은 채팅방이 아니라 사무소 이메일 <a href="mailto:wise99@onse911.com">wise99@onse911.com</a> 으로 보내 주세요. 주민등록번호 뒷자리는 가리지 말고 그대로 찍어 주세요. 신분증 사진과 주민등록번호는 세무서에 내는 서류와 홈택스 신청에만 쓰며, 개인정보처리방침에 적힌 기간이 지나면 지웁니다. 대출·계좌 개설·휴대폰 개통 같은 일에는 쓰지 않고, 신분증 원본을 보내 달라고 하지도 않습니다.</p>
+  <p class="note" id="idnote">신분증 앞면 사진 한 장은 채팅방이 아니라 사무소 이메일 <a href="mailto:wise99@onse911.com">wise99@onse911.com</a> 으로 보내 주세요. 주민등록번호 뒷자리는 가리지 말고 그대로 찍어 주세요. 신분증 사진과 주민등록번호는 세무서에 내는 서류와 홈택스 신청에만 쓰며, 고충민원을 접수한 뒤 지웁니다. 대출·계좌 개설·휴대폰 개통 같은 일에는 쓰지 않고, 신분증 원본을 보내 달라고 하지도 않습니다.</p>
   <div class="row"><button id="share" type="button">카카오톡 등으로 보내기</button></div>
+  </div>
+  <div class="row" id="nav"><button class="sec" id="st" type="button">내 진행 확인</button></div>
   <img id="out" alt="서명 그림">
  </div>
 </div>
+<script src="flow.js"></script>
 <script>
 const q=new URLSearchParams(location.search); const cid=(q.get('id')||'').replace(/[^0-9A-Za-z-]/g,'').slice(0,20);
 document.getElementById('cid').textContent=cid?('관리번호 '+cid):'';
+let lastS={}; try{lastS=JSON.parse(localStorage.getItem('onse_last')||'{}')}catch(e){}
+const p4in=document.getElementById('p4'); p4in.value=((q.get('p')||'').match(/^\d{4}$/)||[(lastS.id===cid&&lastS.p4)||''])[0];
+const canUp=!!(window.ONSE&&ONSE.ENDPOINT&&/^C\d{6}-[A-Z2-9]{4}$/.test(cid));
+if(!canUp){ document.getElementById('p4w').style.display='none'; document.getElementById('idw').style.display='none'; }
+else if(p4in.value) document.getElementById('p4w').style.display='none';
 const isC=q.get('doc')==='contract'; const vcode=(q.get('v')||'').replace(/[^0-9A-Za-z]/g,'').slice(0,8).toUpperCase();
 if(isC){ document.title='수임계약서 서명 | 세무법인 온세 체납권익 지원팀'; document.getElementById('ttl').textContent='수임계약서 서명';
  document.getElementById('cardC').style.display='block'; document.getElementById('cardP').style.display='none';
  document.getElementById('vcode').textContent=vcode||'(코드 없음)'; document.getElementById('ok2w').style.display='flex'; document.getElementById('idnote').style.display='none';
+ document.getElementById('idw').style.display='none'; document.getElementById('rfw').style.display='none';
  document.getElementById('oklbl').textContent='수임계약서(확인코드 '+(vcode||'-')+')를 모두 읽었고, 이 서명으로 계약에 동의합니다(전자서명법 제3조).'; }
 const pad=document.getElementById('pad'), ctx=pad.getContext('2d'); let drawing=false, inked=false, last=null;
 function fit(){const r=pad.getBoundingClientRect(), s=window.devicePixelRatio||1; pad.width=r.width*s; pad.height=r.height*s; ctx.setTransform(s,0,0,s,0,0); ctx.lineWidth=3.2; ctx.lineCap='round'; ctx.lineJoin='round'; ctx.strokeStyle='#14213a'; inked=false;}
@@ -104,7 +127,8 @@ let blob=null;
 document.getElementById('go').onclick=()=>{
  const nm=document.getElementById('nm').value.trim();
  if(!nm){alert('성함을 적어 주세요.');return;} if(!inked){alert('서명을 써 주세요.');return;}
- if(!document.getElementById('ok').checked||(isC&&!document.getElementById('ok2').checked)){alert('동의 칸에 표시해 주세요.');return;}
+ if(!document.getElementById('ok').checked||(isC&&!document.getElementById('ok2').checked)||(!isC&&!document.getElementById('rf').checked)){alert('동의 칸에 모두 표시해 주세요.');return;}
+ if(canUp&&!/^\d{4}$/.test(p4in.value)){document.getElementById('p4w').style.display='block';alert('신청하신 휴대폰 번호 뒤 4자리를 적어 주세요.');return;}
  // 결과 그림: 1200x900. 서명 상자는 (100,330)-(1100,730) 고정 (make_mandate.py가 이 자리를 잘라 씀)
  const W=1200,H=900,c=document.createElement('canvas'); c.width=W;c.height=H; const g=c.getContext('2d');
  g.fillStyle='#fff'; g.fillRect(0,0,W,H); g.fillStyle='#0f1e2b';
@@ -125,8 +149,32 @@ document.getElementById('go').onclick=()=>{
  const sw=pad.width, sh=pad.height, k=Math.min(980/sw,380/sh), dw=sw*k, dh=sh*k;
  g.drawImage(pad,100+(1000-dw)/2,330+(400-dh)/2,dw,dh);
  g.font='22px sans-serif'; g.fillStyle='#777'; g.fillText('세무법인 온세 체납권익 지원팀',100,800);
- c.toBlob(b=>{ blob=b; const u=URL.createObjectURL(b); document.getElementById('out').src=u; document.getElementById('done').style.display='block'; document.getElementById('done').scrollIntoView({behavior:'smooth'}); },'image/png');
+ const go=document.getElementById('go'), er=document.getElementById('er'); er.textContent='';
+ c.toBlob(async b=>{ blob=b; const u=URL.createObjectURL(b); document.getElementById('out').src=u;
+  let sent=false, idSent=false;
+  if(canUp){ go.disabled=true; go.textContent='보내는 중… 창을 닫지 마세요';
+   try{
+    const files=[{kind:isC?'contract':'sign',type:'image/png',data:await b64(b)}];
+    const f=document.getElementById('idf').files[0];
+    if(!isC&&f){ const j=await shrink(f); files.push({kind:'id',type:'image/jpeg',data:await b64(j)}); idSent=true; }
+    const r=await fetch(ONSE.ENDPOINT,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({act:'up',id:cid,p4:p4in.value,files:files})});
+    const j=await r.json(); if(!j.ok) throw j.error||'전송 실패'; sent=true;
+   }catch(e){ er.textContent='바로 보내지 못했습니다('+e+'). 아래 방법으로 보내 주세요.'; idSent=false; }
+   go.disabled=false; go.textContent='서명 보내기'; }
+  const dm=document.getElementById('dmsg');
+  if(sent){ document.getElementById('dh').textContent='잘 받았습니다'; document.getElementById('fb').style.display='none';
+   dm.innerHTML='<span class="ok">'+(isC?'계약서 서명':'위임 서명')+(idSent?'과 신분증 사진':'')+'이 담당자에게 전달되었습니다.</span>'+(!isC&&!idSent?' 신분증 사진은 이 화면을 다시 열어 올리시거나 사무소 이메일 <a href="mailto:wise99@onse911.com">wise99@onse911.com</a> 으로 보내 주세요.':'')+' 따로 카카오톡으로 보내실 필요는 없습니다.';
+   go.textContent='다시 보내기'; }
+  else { dm.textContent=''; }
+  document.getElementById('done').style.display='block'; document.getElementById('done').scrollIntoView({behavior:'smooth'}); },'image/png');
 };
+function b64(b){return new Promise((ok,no)=>{const r=new FileReader(); r.onload=()=>ok(String(r.result).split(',')[1]); r.onerror=no; r.readAsDataURL(b);});}
+// 신분증 사진: 긴 변 2000px JPEG로 줄여 올림(글자가 읽히는 크기)
+function shrink(f){return new Promise((ok,no)=>{const u=URL.createObjectURL(f), im=new Image();
+ im.onload=()=>{const k=Math.min(1,2000/Math.max(im.width,im.height)), c=document.createElement('canvas'); c.width=Math.round(im.width*k); c.height=Math.round(im.height*k);
+  const g=c.getContext('2d'); g.fillStyle='#fff'; g.fillRect(0,0,c.width,c.height); g.drawImage(im,0,0,c.width,c.height); c.toBlob(x=>x?ok(x):no('사진 변환 실패'),'image/jpeg',0.85);};
+ im.onerror=()=>no('사진을 읽지 못했습니다. 다른 사진으로 해 주세요'); im.src=u;});}
+document.getElementById('st').onclick=()=>{location.href='status.html'+(cid?'?id='+encodeURIComponent(cid):'');};
 document.getElementById('share').onclick=async()=>{
  if(!blob) return; const f=new File([blob],(cid||'서명')+(isC?'_계약서명.png':'_위임서명.png'),{type:'image/png'});
  if(navigator.canShare&&navigator.canShare({files:[f]})){ try{ await navigator.share({files:[f],title:isC?'수임계약서 서명':'위임 서류 서명'}); }catch(e){} }
