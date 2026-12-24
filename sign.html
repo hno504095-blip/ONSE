@@ -94,7 +94,7 @@
   <p class="note" id="dmsg"></p>
   <div id="fb">
   <p class="note">아래 그림을 저희 카카오톡 채팅방에 보내 주세요. 공유 창이 뜨지 않으면 그림을 길게 눌러 저장한 뒤 보내 주시면 됩니다.</p>
-  <p class="note" id="idnote">신분증 앞면 사진 한 장은 채팅방이 아니라 사무소 이메일 <a href="mailto:wise99@onse911.com">wise99@onse911.com</a> 으로 보내 주세요. 주민등록번호 뒷자리는 가리지 말고 그대로 찍어 주세요. 신분증 사진과 주민등록번호는 세무서에 내는 서류와 홈택스 신청에만 쓰며, 고충민원을 접수한 뒤 지웁니다(분석만 받으시면 보고서를 드린 날부터 30일 뒤). 대출·계좌 개설·휴대폰 개통 같은 일에는 쓰지 않고, 신분증 원본을 보내 달라고 하지도 않습니다.</p>
+  <p class="note" id="idnote">신분증 앞면 사진은 채팅방이나 이메일로 보내지 마시고, 신청하고 받으신 접수번호로 이 서명 화면을 다시 열어 올려 주세요(이 휴대폰에서 잠근 뒤 보내집니다). 올리기가 되지 않으면 카카오톡 채팅방이나 <a href="tel:01020507029">010-2050-7029</a>로 알려 주시면 방법을 안내해 드립니다. 주민등록번호 뒷자리는 가리지 말고 그대로 찍어 주세요. 신분증 사진과 주민등록번호는 세무서에 내는 서류와 홈택스 신청에만 쓰며, 고충민원을 접수한 뒤 지웁니다(분석만 받으시면 보고서를 드린 날부터 30일 뒤). 대출·계좌 개설·휴대폰 개통 같은 일에는 쓰지 않고, 신분증 원본을 보내 달라고 하지도 않습니다.</p>
   <div class="row"><button id="share" type="button">카카오톡 등으로 보내기</button></div>
   </div>
   <div class="row" id="nav"><button class="sec" id="st" type="button">내 진행 확인</button></div>
@@ -107,7 +107,7 @@ const q=new URLSearchParams(location.search); const cid=(q.get('id')||'').replac
 document.getElementById('cid').textContent=cid?('관리번호 '+cid):'';
 let lastS={}; try{lastS=JSON.parse(localStorage.getItem('onse_last')||'{}')}catch(e){}
 const p4in=document.getElementById('p4'); p4in.value=((q.get('p')||'').match(/^\d{4}$/)||[(lastS.id===cid&&lastS.p4)||''])[0];
-const canUp=!!(window.ONSE&&ONSE.ENDPOINT&&/^C\d{6}-[A-Z2-9]{4}$/.test(cid));
+const canUp=!!(window.ONSE&&ONSE.ENDPOINT&&/^C\d{6}-([A-Z2-9]{4}|[A-Z2-9]{6})$/.test(cid));
 if(!canUp){ document.getElementById('p4w').style.display='none'; document.getElementById('idw').style.display='none'; }
 else if(p4in.value) document.getElementById('p4w').style.display='none';
 const isC=q.get('doc')==='contract'; const vcode=(q.get('v')||'').replace(/[^0-9A-Za-z]/g,'').slice(0,8).toUpperCase();
@@ -166,7 +166,7 @@ document.getElementById('go').onclick=()=>{
    go.disabled=false; go.textContent='서명 보내기'; }
   const dm=document.getElementById('dmsg');
   if(sent){ document.getElementById('dh').textContent='잘 받았습니다'; document.getElementById('fb').style.display='none';
-   dm.innerHTML='<span class="ok">'+(isC?'계약서 서명':'위임 서명')+(idSent?'과 신분증 사진':'')+'이 담당자에게 전달되었습니다.</span>'+(!isC&&!idSent?' 신분증 사진은 이 화면을 다시 열어 올리시거나 사무소 이메일 <a href="mailto:wise99@onse911.com">wise99@onse911.com</a> 으로 보내 주세요.':'')+' 따로 카카오톡으로 보내실 필요는 없습니다.';
+   dm.innerHTML='<span class="ok">'+(isC?'계약서 서명':'위임 서명')+(idSent?'과 신분증 사진':'')+'이 담당자에게 전달되었습니다.</span>'+(!isC&&!idSent?' 신분증 사진은 이 화면을 다시 열어 올려 주세요. 올리기가 되지 않으면 카카오톡 채팅방이나 <a href="tel:01020507029">010-2050-7029</a>로 알려 주세요.':'')+' 따로 카카오톡으로 보내실 필요는 없습니다.';
    go.textContent='다시 보내기'; }
   else { dm.textContent=''; }
   document.getElementById('done').style.display='block'; document.getElementById('done').scrollIntoView({behavior:'smooth'}); },'image/png');
