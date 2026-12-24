@@ -20,6 +20,8 @@
  details.card>summary::-webkit-details-marker{display:none}
  details.card>summary::after{content:"펼치기";font-size:13px;font-weight:400;color:#5a6470;white-space:nowrap}
  details.card[open]>summary::after{content:"접기"}
+ details.card.opt>summary::after{content:"가능하시면 · 펼치기"}
+ details.card.opt[open]>summary::after{content:"가능하시면 · 접기"}
  details.card>.in{padding:0 16px 14px;border-top:1px solid #eee7da}
  .why{margin-top:12px!important}
  .how{font-weight:700;margin:12px 0 2px!important}
@@ -39,7 +41,7 @@
 <body><div class="w">
 <h1>서류 떼는 방법</h1>
 <p class="sub">부탁드린 서류만 준비하시면 됩니다. 나머지 서류는 저희가 준비합니다. 대부분 휴대폰에서 바로 뗄 수 있고, 수수료가 없는 방법을 먼저 적었습니다.</p>
-<div class="card hide" id="pick"><h2>준비하실 서류</h2><ol></ol><p class="note">아래에 이 서류들만 펼쳐 두었습니다. <a href="#" id="all">다른 서류도 보기</a></p></div>
+<div class="card hide" id="pick"><h2>준비하실 서류</h2><ol></ol><p class="alt hide" id="opt"></p><p class="note">아래에 이 서류들만 펼쳐 두었습니다. <a href="#" id="all">다른 서류도 보기</a></p></div>
 <div class="card"><h2>보내실 때</h2><ol><li>카카오톡 <b>채팅방</b>에 사진이나 파일로 보내기</li><li>은행·보험회사·공단에 전화해 저희 <b>팩스 070-4297-5266</b> 으로 바로 보내 달라고 하기</li></ol><p>· 주민등록번호 뒷자리는 가리고 보내 주세요. 발급할 때 '비공개'(미포함)를 고르면 됩니다.</p><p>· 계좌번호와 증권번호는 뒤 4자리만 보여도 됩니다.</p><p>· 구하기 어려운 서류는 채팅방에 <b>"어려워요"</b>라고만 남겨 주세요. 서류마다 대신할 방법이 있습니다.</p><div class="btns"><a class="b" href="https://pf.kakao.com/_tmYxmX/chat">채팅방으로 가기</a></div></div>
 <p class="grp">통장·보험·증권</p>
 <details class="card" data-code="E01"><summary>예금 거래내역(입출금 내역)</summary><div class="in">
@@ -63,6 +65,22 @@
 <p class="tip">· 기준일을 오늘로 하면 그날 하루 그 통장의 입출금이 막힐 수 있습니다. 어제 날짜로 떼시면 그런 일이 없습니다.</p>
 <p class="tip">· 계좌번호는 뒤 4자리만 보이게 가리셔도 됩니다.</p>
 <p class="alt"><b>대신할 방법</b> 증명서 발급이 어려우시면 은행 앱에서 그 통장의 잔액이 보이는 화면을 찍어 보내 주세요.</p>
+<div class="btns"><a class="b sec sm" href="https://www.payinfo.or.kr" target="_blank" rel="noopener">어카운트인포 열기</a></div>
+</div></details>
+<details class="card" data-code="E17"><summary>내 이름으로 된 모든 계좌 목록 화면(어카운트인포)</summary><div class="in">
+<p class="why">압류된 통장의 돈이 압류할 수 없는 적은 금액이었는지는 압류된 날 모든 금융회사의 예금을 합쳐서 봅니다. 내 계좌가 어디에 있는지 보이는 화면이 있으면 도움이 됩니다. 보내기 어려우시면 보내지 않으셔도 일은 그대로 진행합니다.</p>
+<p class="how">가장 쉬운 방법: &#x27;어카운트인포&#x27; 앱 <span class="fee">(무료)</span></p>
+<ol><li>&#x27;어카운트인포&#x27; 앱(금융결제원)을 받아 엽니다.</li><li>인증서로 로그인하고 휴대폰 본인 확인을 합니다.</li><li>&#x27;내계좌 한눈에&#x27;에서 &#x27;은행권&#x27;과 &#x27;제2금융권&#x27;을 차례로 조회합니다.</li><li>금융회사 이름과 계좌가 보이게 화면을 찍어 보내 주세요.</li></ol>
+<p class="how">다른 방법: 컴퓨터(www.payinfo.or.kr) <span class="fee">(무료)</span></p>
+<ol><li>컴퓨터로 www.payinfo.or.kr 에 들어가 &#x27;내계좌 한눈에&#x27;의 &#x27;은행권&#x27;과 &#x27;제2금융권&#x27;을 같은 순서로 조회하고, 화면을 찍거나 저장해 보내 주세요.</li></ol>
+<p class="how">다른 방법: 은행 창구 <span class="fee">(창구에서 확인)</span></p>
+<ol><li>신분증을 가지고 가까운 은행에 가서 &#x27;계좌통합관리서비스로 내 이름으로 된 계좌를 모두 조회해 달라&#x27;고 하시면 됩니다. 조회 결과를 종이로 받거나 화면을 찍어 보내 주세요.</li></ol>
+<p class="tip">· 지금 잔액은 가리고 보내셔도 됩니다.</p>
+<p class="tip">· 저희가 보려는 것은 어느 금융회사에 계좌가 있는지와 계좌를 만든 날(개설일)입니다. 개설일이 나오는 화면이 있으면 그 화면으로 보내 주세요.</p>
+<p class="tip">· 계좌번호는 뒤 4자리만 보여도 됩니다. 화면이 길면 여러 장으로 나눠 찍으시면 됩니다.</p>
+<p class="tip">· 저축은행·농협·신협·새마을금고·우체국 계좌는 &#x27;제2금융권&#x27;에서 따로 조회됩니다.</p>
+<p class="tip">· 조회는 매일 오전 9시부터 밤 10시까지 됩니다.</p>
+<p class="alt"><b>대신할 방법</b> 인증서가 없거나 앱이 어려우시면 이 화면은 보내지 않으셔도 됩니다. 통장이 압류되던 무렵 쓰시던 다른 은행이 기억나시면 은행 이름만 채팅방에 적어 주세요.</p>
 <div class="btns"><a class="b sec sm" href="https://www.payinfo.or.kr" target="_blank" rel="noopener">어카운트인포 열기</a></div>
 </div></details>
 <details class="card" data-code="E03"><summary>보험계약 확인서(계약 상태와 해약환급금)</summary><div class="in">
@@ -198,30 +216,46 @@
 </div>
 <script>
 (function(){
-  var m=/[?&]d=([^&#]*)/.exec(location.search), want=[];
-  if(m){ decodeURIComponent(m[1]).split(',').forEach(function(c){ c=c.trim().toUpperCase(); if(/^E\d{2}$/.test(c)&&want.indexOf(c)<0) want.push(c); }); }
+  // 주소의 d= 에 적힌 서류만 보여 준다. opt 뒤에 적힌 서류는 '있으면' 받는 서류: 건수에 세지 않고 '가능하시면'으로 따로 보여 준다.
+  var m=/[?&]d=([^&#]*)/.exec(location.search), want=[], more=[], late=false;
+  if(m){ decodeURIComponent(m[1]).split(',').forEach(function(c){
+    c=c.trim().toUpperCase();
+    if(c==='OPT'){ late=true; return; }
+    if(/^E\d{2}$/.test(c)&&want.indexOf(c)<0&&more.indexOf(c)<0) (late?more:want).push(c);
+  }); }
   var cards=[].slice.call(document.querySelectorAll('details.card[data-code]'));
-  var have=want.filter(function(c){ return cards.some(function(x){ return x.getAttribute('data-code')===c; }); });
-  if(!have.length) return;
-  var names=[];
+  function there(c){ return cards.some(function(x){ return x.getAttribute('data-code')===c; }); }
+  var have=want.filter(there), opt=more.filter(there);
+  if(!have.length&&!opt.length) return;
+  var names=[], onames=[];
   cards.forEach(function(x){
-    var on=have.indexOf(x.getAttribute('data-code'))>=0;
-    x.classList.toggle('hide',!on); x.open=on;
-    if(on) names.push(x.querySelector('summary').textContent);
+    var c=x.getAttribute('data-code'), on=have.indexOf(c)>=0, o=opt.indexOf(c)>=0;
+    x.classList.toggle('hide',!(on||o)); x.classList.toggle('opt',o); x.open=on||(o&&!have.length);
+    var t=x.querySelector('summary').textContent;
+    if(on) names.push(t); else if(o) onames.push(t);
   });
   [].slice.call(document.querySelectorAll('.grp')).forEach(function(g){
     var n=g.nextElementSibling, any=false;
     while(n&&!n.classList.contains('grp')&&n.id!=='tail'){ if(n.matches('details.card')&&!n.classList.contains('hide')) any=true; n=n.nextElementSibling; }
     g.classList.toggle('hide',!any);
   });
-  var p=document.getElementById('pick');
-  p.querySelector('h2').textContent='준비하실 서류 '+names.length+'가지';
-  var ul=p.querySelector('ol'); ul.textContent='';
-  names.forEach(function(t){ var li=document.createElement('li'); li.textContent=t; ul.appendChild(li); });
+  var p=document.getElementById('pick'), ul=p.querySelector('ol'), q=document.getElementById('opt');
+  ul.textContent='';
+  function add(t){ var li=document.createElement('li'); li.textContent=t; ul.appendChild(li); }
+  if(have.length){
+    p.querySelector('h2').textContent='준비하실 서류 '+names.length+'가지';
+    names.forEach(add);
+    q.textContent=onames.length?'가능하시면 함께 보내 주세요: '+onames.join(', ')+'. 보내기 어려우시면 보내지 않으셔도 일은 그대로 진행합니다.':'';
+  } else {
+    p.querySelector('h2').textContent='가능하시면 보내 주실 서류 '+onames.length+'가지';
+    onames.forEach(add);
+    q.textContent='보내기 어려우시면 보내지 않으셔도 일은 그대로 진행합니다.';
+  }
+  q.classList.toggle('hide',!onames.length);
   p.classList.remove('hide');
   document.getElementById('all').addEventListener('click',function(e){
     e.preventDefault();
-    cards.forEach(function(x){ x.classList.remove('hide'); });
+    cards.forEach(function(x){ x.classList.remove('hide'); x.classList.remove('opt'); });
     [].slice.call(document.querySelectorAll('.grp')).forEach(function(g){ g.classList.remove('hide'); });
     this.parentNode.classList.add('hide');
   });
