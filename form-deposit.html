@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>소액 통장 압류 해제 요청서(무료 양식) | 세무법인 온세 체납권익 지원팀</title>
+<meta name="description" content="통장에 적은 돈이 있을 때 국세 체납으로 압류된 분이 직접 써서 세무서에 내는 무료 양식입니다. 압류한 때별 소액 예금 기준 금액표와 쓰는 순서를 함께 드립니다.">
+<meta name="claude:search" content="국세 체납으로 소액 예금 통장이 압류된 사람이 직접 써서 세무서에 내는 한 장짜리 요청서 양식 시안입니다. 압류 해제와 소멸시효 완성일 재확인을 요청하는 서식, 쓰는 법, 압류한 때별 소액 예금 기준 금액표가 A4 두 쪽으로 들어 있습니다. 흰 종이 모양의 인쇄용 서식입니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e9e9e6,#1b1c1e);--ink:#111;--line:#222;--soft:#666;--fill:#f3f3f1}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);font:15px/1.6 "Malgun Gothic","맑은 고딕","Noto Sans KR",sans-serif;overflow-x:clip;word-break:keep-all}
+.note{max-width:210mm;margin:18px auto 0;padding:0 14px;color:light-dark(#333,#ccc);font-size:14px}
+.sheet{background:#fff;color:var(--ink);width:min(210mm,100% - 16px);margin:14px auto;padding:clamp(18px,5vw,16mm) clamp(14px,4.5vw,15mm);box-shadow:0 1px 6px rgba(0,0,0,.18)}
+h1{font-size:clamp(20px,4.6vw,24px);text-align:center;letter-spacing:.06em;margin:0 0 4px;font-weight:700}
+.sub{text-align:center;color:var(--soft);font-size:13px;margin:0 0 14px}
+h2{font-size:15px;margin:16px 0 6px;font-weight:700}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{border:1px solid var(--line);padding:6px 8px;vertical-align:middle;text-align:left}
+th{background:var(--fill);font-weight:500;white-space:nowrap;width:1%}
+td.blank{height:34px}
+.amt td{height:32px}
+.amt th{width:auto;text-align:center}
+.amt td.r{text-align:right}
+ol{margin:4px 0;padding-left:22px}
+ol li{margin:4px 0}
+.box{display:inline-block;width:13px;height:13px;border:1.3px solid var(--line);vertical-align:-1px;margin-right:4px}
+.req p{margin:6px 0}
+.law{color:#333;font-size:13.5px}
+.sign{margin-top:14px;text-align:right;line-height:2.2}
+.sign .u{display:inline-block;min-width:9em;border-bottom:1px solid var(--line)}
+.to{margin-top:10px;font-size:17px;font-weight:700}
+.small{font-size:12.5px;color:#444}
+.guide h1{font-size:clamp(18px,4.2vw,21px)}
+.guide ol>li{margin:7px 0}
+.std th,.std td{text-align:center}
+.std td.l{text-align:left}
+.std .now{font-weight:700}
+.warn{border:1.5px solid var(--line);padding:10px 12px;margin:14px 0}
+.warn p{margin:4px 0}
+.mark{background:#fff2a8;padding:0 3px}
+.kakao{margin-top:16px;border-top:2px solid var(--line);padding-top:10px;font-weight:700}
+.top{max-width:210mm;margin:0 auto;padding:20px 14px 4px;color:light-dark(#16202b,#e8e4da)}
+.top .home{color:inherit;font-size:14px;text-decoration:none;opacity:.8}
+.top .ttl{font-size:24px;text-align:left;letter-spacing:0;margin:10px 0 6px}
+.top .lead{margin:0 0 8px;font-size:15.5px}
+.pts{margin:0 0 12px;padding-left:18px;font-size:14.5px}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+.acts button,.acts a{font:inherit;font-size:15px;font-weight:700;padding:11px 16px;border-radius:9px;border:0;cursor:pointer;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.acts button{background:#0f1e2b;color:#fff}
+.acts a{background:light-dark(#e9e3d6,#2c2e32);color:inherit}
+.scroll{overflow-x:auto}
+@media(max-width:600px){table{font-size:13px}th{white-space:normal;width:4.6em;padding:5px 4px;text-align:center}}
+@page{size:A4;margin:0}
+@media print{
+  body{background:#fff}
+  .note,.top{display:none}
+  .sheet{width:210mm;height:297mm;overflow:hidden;margin:0;box-shadow:none;padding:12mm 14mm 10mm;page-break-after:always;font-size:12.5px;line-height:1.45}
+  .sheet table{font-size:12px}
+  .sheet h1{font-size:20px}
+  .sheet h2{font-size:13px;margin:9px 0 4px}
+  .sheet th,.sheet td{padding:3px 6px}
+  .sheet td.blank{height:25px}
+  .sheet .amt td{height:23px}
+  .sheet .sub{margin-bottom:8px}
+  .sheet .req p{margin:4px 0}
+  .sheet .law{font-size:11.5px}
+  .sheet .small{font-size:11.5px}
+  .sheet ol li,.guide ol>li{margin:2px 0}
+  .sheet .sign{margin-top:8px;line-height:2}
+  .sheet .warn{margin:8px 0;padding:6px 10px}
+  .sheet .warn p{margin:2px 0}
+  .sheet p{margin:5px 0}
+  .sheet .kakao{margin-top:10px;padding-top:6px}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <a class="home" href="./">← 세무법인 온세 체납권익 지원팀</a>
+  <h1 class="ttl">소액 통장 압류 해제 요청서</h1>
+  <p class="lead">통장에 적은 돈이 있을 때 압류되셨다면, 이 양식으로 직접 세무서에 요청하실 수 있습니다. 누구나 무료로 쓰실 수 있습니다.</p>
+  <ul class="pts">
+    <li><b>1쪽</b> 세무서에 내는 요청서입니다. 인쇄해서 손으로 쓰시면 됩니다.</li>
+    <li><b>2쪽</b> 쓰는 법과 압류한 때별 기준 금액표입니다. 세무서에 내지 않습니다.</li>
+  </ul>
+  <div class="acts"><button type="button" id="pr">인쇄하기 · PDF로 저장</button><a href="#p2">기준 금액표 먼저 보기</a></div>
+</header>
+
+<!-- 1쪽: 제출하는 장 -->
+<section class="sheet" id="p1">
+  <h1>압류 해제 및 소멸시효 완성일 확인 요청서</h1>
+  <p class="sub">(소액 예금 압류)</p>
+
+  <h2>1. 요청인</h2>
+  <table>
+    <tr><th>성명</th><td class="blank"></td><th>생년월일</th><td class="blank"></td></tr>
+    <tr><th>주소</th><td class="blank" colspan="3"></td></tr>
+    <tr><th>연락처</th><td class="blank" colspan="3"></td></tr>
+  </table>
+
+  <h2>2. 압류 내용</h2>
+  <table>
+    <tr><th>압류한 세무서</th><td class="blank"></td><th>압류한 날</th><td class="blank">　　　년　　월　　일</td></tr>
+    <tr><th>압류된 계좌</th><td class="blank" colspan="3">금융기관 :　　　　　　　　　계좌번호 :</td></tr>
+    <tr><th>지금 상태</th><td colspan="3"><span class="box"></span>아직 압류되어 있음　　<span class="box"></span>압류가 해제됨 (해제된 날 :　　　년　　월　　일)</td></tr>
+  </table>
+
+  <h2>3. 압류한 날 당시 모든 금융기관 예금 잔액</h2>
+  <div class="scroll">
+  <table class="amt">
+    <tr><th>금융기관</th><th>계좌번호 끝 4자리</th><th>압류한 날 잔액(원)</th></tr>
+    <tr><td></td><td></td><td class="r"></td></tr>
+    <tr><td></td><td></td><td class="r"></td></tr>
+    <tr><td></td><td></td><td class="r"></td></tr>
+    <tr><td></td><td></td><td class="r"></td></tr>
+    <tr><th colspan="2" style="text-align:center">합　계</th><td class="r"></td></tr>
+  </table>
+  </div>
+
+  <h2>4. 요청 내용</h2>
+  <div class="req">
+    <p><b>가. 압류 해제</b><br>
+    위 압류한 날 당시 저의 모든 금융기관 예금 잔액을 합해도 그 무렵 기준 금액(　　　　만원) 미만이었으므로, 이 예금은 압류금지재산에 해당하는 것으로 보입니다. 아직 압류되어 있다면 압류를 해제해 주시기를 요청합니다.<br>
+    <span class="law">(「국세징수법」 제41조제18호, 같은 법 시행령 제31조제1항, 같은 법 제57조제1항제5호. 2020년 12월 31일 이전 압류는 옛 「국세징수법」 제31조, 제53조와 옛 시행령 제36조)</span></p>
+    <p><b>나. 소멸시효 완성일 재확인</b><br>
+    이 압류로 소멸시효가 중단된 것으로 처리되어 있다면, 「국세기본법」 제28조제1항제4호에 비추어 제 체납액의 소멸시효 완성일을 다시 확인해 주시고, 확인한 완성일을 알려 주시기를 요청합니다. 압류가 이미 해제된 경우에도 같은 확인을 요청합니다.</p>
+    <p><b>다. 결과 통지</b><br>
+    결과는 <span class="box"></span>서면　<span class="box"></span>전화　<span class="box"></span>문자 로 알려 주시면 감사하겠습니다.</p>
+  </div>
+
+  <h2>5. 붙임 서류</h2>
+  <ol class="small">
+    <li><span class="box"></span>압류 통지서 사본 (받은 경우)</li>
+    <li><span class="box"></span>각 금융기관의 압류한 날 기준 잔액증명서 또는 그 무렵 거래내역서</li>
+    <li><span class="box"></span>본인 명의 계좌 목록 (어카운트인포 조회 화면 등)</li>
+    <li><span class="box"></span>신분증 사본</li>
+  </ol>
+
+  <div class="sign">
+    위 내용은 사실과 같으며, 위와 같이 요청합니다.<br>
+    　　　　년　　월　　일<br>
+    요청인 <span class="u"></span> (서명 또는 인)
+  </div>
+  <p class="to">　　　　　　세무서장 귀하</p>
+</section>
+
+<!-- 2쪽: 안내 장 (세무서에 내지 않음) -->
+<section class="sheet guide" id="p2">
+  <h1>요청서 쓰는 법과 기준 금액표</h1>
+  <p class="sub">이 장은 세무서에 내지 않습니다. 쓰실 때 옆에 두고 보세요.</p>
+
+  <h2>이런 분께 맞습니다</h2>
+  <p>국세 체납으로 예금 통장이 압류되었는데, 압류한 날 당시 가지고 계신 <b>모든 금융기관 예금 잔액을 합해도</b> 아래 표의 기준 금액보다 적었던 분입니다. <b>2008년 2월 22일 이후에 압류된 경우</b>에만 해당합니다. 통장 하나가 아니라 <b>모든 계좌를 합한 금액</b>으로 봅니다.</p>
+
+  <h2>압류한 때별 소액 예금 기준 금액</h2>
+  <p class="small">지금 기준이 아니라 <b>압류한 날</b>의 기준을 씁니다. 각 개정 시행령 부칙에 "시행 이후 압류하는 분부터 적용한다"고 되어 있습니다.</p>
+  <div class="scroll">
+  <table class="std">
+    <tr><th>압류한 날</th><th>기준 (개인별 잔액 합계)</th><th>근거</th></tr>
+    <tr><td>2008. 2. 21. 이전</td><td>적용 대상 아님</td><td class="l small">소액 예금 압류금지 규정은 2008. 2. 22. 이후 압류분부터 적용(대통령령 제20623호 부칙 제2조, 서면-2018-징세-1147). 이 양식은 맞지 않습니다</td></tr>
+    <tr><td>2008. 2. 22. ~ 2013. 2. 14.</td><td>120만원 미만</td><td class="l small">옛 시행령 제36조, 대통령령 제20623호 부칙 제2조</td></tr>
+    <tr><td>2013. 2. 15. ~ 2020. 2. 10.</td><td>150만원 미만</td><td class="l small">옛 시행령 제36조제1항, 대통령령 제24367호 부칙 제4조</td></tr>
+    <tr><td>2020. 2. 11. ~ 2024. 2. 28.</td><td>185만원 미만</td><td class="l small">옛 시행령 제36조제1항(2021. 2. 17.부터 시행령 제31조제1항), 대통령령 제30401호 부칙 제2조</td></tr>
+    <tr class="now"><td>2024. 2. 29. 이후</td><td>250만원 미만</td><td class="l small">시행령 제31조제1항, 대통령령 제34262호 부칙 제2조</td></tr>
+  </table>
+  </div>
+  <p class="small">예금에는 적금, 부금, 예탁금, 우편대체가 포함됩니다(시행령 문언). 증권계좌의 예탁금이나 주식이 이 기준에 들어가는지는 확인하지 못했습니다. 증권계좌가 압류된 분은 세무서 담당자에게 먼저 여쭤 보시기 바랍니다.</p>
+
+  <h2>쓰는 순서</h2>
+  <ol>
+    <li><b>압류한 날을 찾습니다.</b> 압류 통지서나 은행 안내에 적힌 날짜입니다. 이 날짜로 위 표에서 기준 금액을 찾아 요청서 4번 가.의 빈칸에 적습니다.</li>
+    <li><b>내 계좌를 모두 찾습니다.</b> 금융결제원 '어카운트인포'(www.payinfo.or.kr, 앱도 있음)에서 은행, 상호금융, 우체국, 증권사 등의 본인 명의 계좌를 한 번에 볼 수 있습니다. 압류 뒤에 해지한 계좌는 화면에 나오지 않을 수 있으니, 그런 계좌가 있었다면 따로 적어 주세요.</li>
+    <li><b>압류한 날의 잔액을 확인합니다.</b> 각 금융기관에 압류한 날을 기준일로 한 잔액증명서를 요청하거나, 그 무렵 거래내역서를 뗍니다. 지난 날짜 기준 발급이 되는지와 수수료는 금융기관마다 다르니 해당 금융기관에 확인하시기 바랍니다.</li>
+    <li><b>요청서 3번 표에 계좌별 잔액과 합계를 적습니다.</b> 잔액이 0원인 계좌도 적으면 더 분명합니다.</li>
+    <li><b>압류한 세무서에 냅니다.</b> 압류 통지서에 적힌 세무서의 체납 담당 부서에 직접 내거나 우편으로 보냅니다. 낸 날과 받은 담당자를 적어 두시고, 사본을 한 부 남겨 두세요.</li>
+  </ol>
+
+  <div class="warn">
+    <p><b>꼭 지켜 주세요</b></p>
+    <p>· 잔액은 <span class="mark">사실대로</span> 적어 주세요. 합계가 기준 금액 이상이었다면 이 요청서는 맞지 않습니다.</p>
+    <p>· 주민등록번호 전체는 적지 않습니다. 생년월일이면 됩니다.</p>
+    <p>· 이 양식은 일반적인 안내입니다. 개인 사정에 따라 세무서의 판단과 결과는 다를 수 있으며, 결과를 약속하지 않습니다.</p>
+  </div>
+
+  <h2>압류가 풀린 뒤에 꼭 확인할 것</h2>
+  <p>압류가 풀리는 것으로 끝나지 않습니다. <b>소멸시효 완성일이 어떻게 되었는지</b>를 함께 확인하세요. 2024년 1월 1일부터 시행된 「국세기본법」 제28조제1항제4호는 압류금지재산이어서 즉시 해제하는 압류를 시효 중단 사유에서 뺐습니다. 그 전에 한 압류에도 같은 결과가 되는지는 사정에 따라 다를 수 있으니, 요청서 4번 나.처럼 완성일을 다시 확인해 달라고 요청하시면 됩니다.</p>
+
+  <p class="kakao">혼자 하기 어려우시거나 답이 다르게 왔다면 카카오톡에서 '온세 체납권익 지원팀'을 검색해 주세요.</p>
+  <p class="small">세무법인 온세 체납권익 지원팀이 만든 무료 양식입니다. 누구나 자유롭게 쓰셔도 됩니다.</p>
+</section>
+
+<script>{const b=document.getElementById("pr");b&&b.addEventListener("click",()=>window.print())}</script>
+</body>
+</html>
