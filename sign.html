@@ -30,6 +30,13 @@
  .chk input{width:22px;height:22px;margin-top:2px}
  .note{font-size:13px;color:#6b7480;line-height:1.6}
  #done{display:none}
+ #mk{height:auto;border:1px solid #bbb;border-style:solid;margin-top:8px}
+ .pick{display:flex;gap:10px;align-items:flex-start;border:2px solid #ddd6c8;border-radius:10px;padding:12px;margin:0 0 10px;cursor:pointer}
+ .pick.on{border-color:#8a652b;background:#fbf7ee}
+ .pick input{width:22px;height:22px;margin-top:3px}
+ .pick b{font-size:16px}
+ .tag{display:inline-block;font-size:12px;background:#8a652b;color:#fff;border-radius:6px;padding:1px 7px;margin-left:6px;vertical-align:2px}
+ button.on{outline:2px solid #8a652b}
  img#out{width:100%;border:1px solid #ccc;border-radius:8px;margin-top:10px}
 </style>
 </head>
@@ -53,6 +60,24 @@
   <div class="chk"><input type="radio" name="pay" id="p2" value="두 번에"><label for="p2" style="margin:0;font-weight:400">두 번에 나눠 내겠습니다(서명 뒤 절반, 세무서 접수 직전 나머지).</label></div>
  </div>
 
+ <div class="card" id="cardW" style="display:none">
+  <h2>세무서 자료를 누가 받을까요?</h2>
+  <p class="note" style="font-size:14px;color:#333;margin:0 0 10px">세무서에 정보공개를 청구하는 일은 어느 쪽이든 저희가 합니다. 세무서가 내주는 자료를 받는 사람만 다릅니다.</p>
+  <label class="pick on" id="pk1"><input type="radio" name="who" value="1" checked><span><b>① 저희가 대신 받기</b><span class="tag">권해 드림</span><br><span class="note" style="font-size:14px;color:#333">신분증 앞면 사진 한 장이 필요합니다. 주민등록번호 뒷자리는 이 화면에서 가린 뒤 보내니, 가린 사진만 저희에게 옵니다. 그 뒤로는 하실 일이 없습니다.</span></span></label>
+  <label class="pick" id="pk2"><input type="radio" name="who" value="2"><span><b>② 제가 직접 받기</b><br><span class="note" style="font-size:14px;color:#333">신분증 사진을 보내지 않습니다. 2~4주 뒤 자료가 나오면 카카오톡으로 알려 드리고, 정보공개포털에서 휴대폰 인증으로 내려받아 저희 화면에 올려 주시면 됩니다(5분쯤).</span></span></label>
+  <p class="note">어느 쪽이든 비용(11만원)과 기간(보통 2~4주)은 같습니다. 어느 쪽이 좋을지 모르시면 카카오톡 채팅방이나 전화로 물어봐 주세요.</p>
+ </div>
+
+ <div class="card" id="cardP2" style="display:none">
+  <h2>서명하시는 서류 세 가지</h2>
+  <ol>
+   <li><b>위임장</b> · 저희가 세무서에서 체납·압류 내역을 확인하고, 필요하면 고충민원을 내도록 맡기는 서류</li>
+   <li><b>정보공개 위임장</b> · 저희가 고객님을 대신해 세무서에 정보공개를 청구하는 데 쓰는 법정 서식(정보공개법 시행규칙 별지 제8호). 자료는 고객님이 직접 받으시고, 나중에 '대신 받아 주세요'를 누르시면 이 위임장으로 저희가 받습니다.</li>
+   <li><b>개인정보 수집·이용 동의서</b> · 이 일에만 쓰고, 끝난 뒤 5년 보관 후 파기</li>
+  </ol>
+  <p class="note">신분증 사진은 받지 않습니다.</p>
+ </div>
+
  <div class="card" id="cardP">
   <h2>서명하시는 서류 다섯 가지</h2>
   <ol>
@@ -66,26 +91,35 @@
   <details><summary>자세한 내용 보기</summary>
    <p>위임하는 일: ① 국세 체납·고지 내역 조회와 체납 내역 증명 발급 ② 압류 내역 열람·사본 수령 ③ 홈택스 세무대리정보 이용 신청 ④ 고충민원·권리보호요청·압류 해제와 추심 요청 ⑤ 이에 필요한 정보공개 청구.</p>
    <p>위임 기간은 서명한 날부터 일이 끝날 때까지(최대 1년)이며 언제든 철회하실 수 있습니다. 지방세와 4대 보험료는 다루지 않습니다.</p>
-   <p>주민등록번호는 이 화면에서 받지 않습니다. 세무서 제출 서류에는 담당자가 신분증 사본을 보고 적습니다.</p>
+   <p>주민등록번호는 이 화면에서 받지 않습니다. 고충민원처럼 번호를 꼭 적어야 하는 서류를 낼 때에만 담당자가 따로 여쭙습니다.</p>
   </details>
  </div>
 
  <div class="card">
-  <label for="nm">성함</label>
-  <input id="nm" type="text" autocomplete="name" placeholder="예: 홍길동">
+  <div id="sgw"><label for="nm">성함</label>
+  <input id="nm" type="text" autocomplete="name" placeholder="예: 홍길동"></div>
   <div id="p4w"><label for="p4">신청하신 휴대폰 번호 뒤 4자리</label>
   <input id="p4" type="tel" inputmode="numeric" maxlength="4" placeholder="예: 5678"></div>
-  <label>서명 (손가락으로 써 주세요)</label>
+  <div id="padw"><label>서명 (손가락으로 써 주세요)</label>
   <canvas id="pad"></canvas>
-  <div class="row"><button class="sec" id="clr" type="button">다시 쓰기</button></div>
-  <div class="chk"><input type="checkbox" id="ok"><label for="ok" id="oklbl" style="margin:0;font-weight:400">위 다섯 가지 서류의 내용을 보았고, 이 서명을 다섯 서류의 서명란에 쓰는 데 동의합니다.</label></div>
+  <div class="row"><button class="sec" id="clr" type="button">다시 쓰기</button></div></div>
+  <div class="chk" id="okw"><input type="checkbox" id="ok"><label for="ok" id="oklbl" style="margin:0;font-weight:400">위 다섯 가지 서류의 내용을 보았고, 이 서명을 다섯 서류의 서명란에 쓰는 데 동의합니다.</label></div>
   <div id="idw"><label for="idf">신분증 앞면 사진 (주민등록증이나 운전면허증)</label>
+  <p class="note" style="font-size:14px;color:#16202b"><b>주민등록번호 뒷자리 7자리는 가려서 보내 주세요.</b> 사진을 고르시면 이 화면에서 검은 상자로 가릴 수 있고, 가린 사진만 보내집니다. 가리지 않은 사진은 이 휴대폰 밖으로 나가지 않습니다.</p>
   <input id="idf" type="file" accept="image/*">
-  <p class="note">주민등록번호 뒷자리는 가리지 말고 그대로 찍어 주세요. 세무서에 내는 서류와 홈택스 신청에만 쓰고, 고충민원을 접수한 뒤 지웁니다(분석만 받으시면 보고서를 드린 날부터 30일 뒤). 대출·계좌 개설·휴대폰 개통 같은 일에는 쓰지 않으며, 신분증 원본을 보내 달라고 하지도 않습니다. 사진은 이 휴대폰에서 잠근(암호화) 뒤 보내지고, 법인 담당자의 검수 화면에서만 풀어 볼 수 있습니다. 지금 사진이 없으시면 비워 두고 서명만 먼저 보내셔도 됩니다.</p></div>
+  <div id="mkw" style="display:none">
+   <div class="row" id="kindr"><button class="sec on" type="button" data-k="r">주민등록증</button><button class="sec" type="button" data-k="d">운전면허증</button></div>
+   <p class="note">검은 상자를 손가락으로 끌어 주민등록번호 뒷자리 위에 놓아 주세요. 오른쪽 아래 금색 모서리를 끌면 크기가 바뀝니다.</p>
+   <canvas id="mk"></canvas>
+   <div class="row"><button class="sec" id="mkadd" type="button">상자 하나 더</button><button class="sec" id="mkre" type="button">사진 다시 고르기</button></div>
+   <div class="chk"><input type="checkbox" id="mkok"><label for="mkok" style="margin:0;font-weight:400">주민등록번호 뒷자리 7자리가 모두 가려진 것을 확인했습니다.</label></div>
+  </div>
+  <p class="note">세무서에 내는 서류(세무서 자료를 저희가 대신 받을 때 붙이는 신분증 사본)와 홈택스 신청에만 쓰고, 고충민원을 접수한 뒤 지웁니다(분석만 받으시면 보고서를 드린 날부터 30일 뒤). 대출·계좌 개설·휴대폰 개통 같은 일에는 쓰지 않으며, 신분증 원본을 보내 달라고 하지도 않습니다. 사진은 이 휴대폰에서 잠근(암호화) 뒤 보내지고, 법인 담당자의 검수 화면에서만 풀어 볼 수 있습니다.<span id="later"> 지금 사진이 없으시면 비워 두고 서명만 먼저 보내셔도 됩니다.</span></p></div>
+  <div class="chk" id="ack2w" style="display:none"><input type="checkbox" id="ack2"><label for="ack2" style="margin:0;font-weight:400">세무서 자료가 나오면 정보공개포털에서 직접 내려받아 올려 주셔야 한다는 점을 알고 있습니다. 어려우면 '대신 받아 주세요'를 누르면 된다는 점도 확인했습니다.</label></div>
   <div class="chk" id="rfw"><input type="checkbox" id="rf"><label for="rf" style="margin:0;font-weight:400">시효 분석 비용을 돌려드리는 기준을 읽었습니다. 세무서에 청구한 뒤 취소하면 3만3천원을 빼고 돌려받고, 보고서를 받은 뒤에는 결과와 관계없이 돌려받지 않는다는 점을 확인했습니다. <a href="apply.html#refund" target="_blank" rel="noopener">기준 보기</a></label></div>
   <div class="chk" id="ok2w" style="display:none"><input type="checkbox" id="ok2"><label for="ok2" style="margin:0;font-weight:400">시효 완성 여부는 세무서가 판단하며, 온세가 결과를 약속하지 않는다는 점을 알고 있습니다.</label></div>
   <div class="row" style="margin-top:14px"><button id="go" type="button">서명 보내기</button></div>
-  <p class="note">'서명 보내기'를 누르면 서명 그림(과 신분증 사진)이 담당자의 업무용 보관함(법인이 관리하는 구글 드라이브)으로 바로 전달됩니다. 신분증 사진은 이 휴대폰에서 잠근 뒤 보내져, 담당자만 검수 화면에서 열어 볼 수 있습니다. 카카오톡으로 따로 보내실 필요가 없습니다.</p>
+  <p class="note" id="sendnote">'서명 보내기'를 누르면 서명 그림(과 가린 신분증 사진)이 담당자의 업무용 보관함(법인이 관리하는 구글 드라이브)으로 바로 전달됩니다. 신분증 사진은 이 휴대폰에서 잠근 뒤 보내져, 담당자만 검수 화면에서 열어 볼 수 있습니다. 카카오톡으로 따로 보내실 필요가 없습니다.</p>
   <p class="err bad" id="er"></p>
  </div>
 
@@ -94,14 +128,14 @@
   <p class="note" id="dmsg"></p>
   <div id="fb">
   <p class="note">아래 그림을 저희 카카오톡 채팅방에 보내 주세요. 공유 창이 뜨지 않으면 그림을 길게 눌러 저장한 뒤 보내 주시면 됩니다.</p>
-  <p class="note" id="idnote">신분증 앞면 사진은 채팅방이나 이메일로 보내지 마시고, 신청하고 받으신 접수번호로 이 서명 화면을 다시 열어 올려 주세요(이 휴대폰에서 잠근 뒤 보내집니다). 올리기가 되지 않으면 카카오톡 채팅방이나 <a href="tel:01020507029">010-2050-7029</a>로 알려 주시면 방법을 안내해 드립니다. 주민등록번호 뒷자리는 가리지 말고 그대로 찍어 주세요. 신분증 사진과 주민등록번호는 세무서에 내는 서류와 홈택스 신청에만 쓰며, 고충민원을 접수한 뒤 지웁니다(분석만 받으시면 보고서를 드린 날부터 30일 뒤). 대출·계좌 개설·휴대폰 개통 같은 일에는 쓰지 않고, 신분증 원본을 보내 달라고 하지도 않습니다.</p>
+  <p class="note" id="idnote">신분증 앞면 사진은 채팅방이나 이메일로 보내지 마시고, 신청하고 받으신 접수번호로 이 서명 화면을 다시 열어 올려 주세요(뒷자리를 가린 뒤 이 휴대폰에서 잠가 보내집니다). 올리기가 되지 않으면 카카오톡 채팅방이나 <a href="tel:01020507029">010-2050-7029</a>로 알려 주시면 방법을 안내해 드립니다. 신분증 사진은 세무서에 내는 서류에만 쓰며, 고충민원을 접수한 뒤 지웁니다(분석만 받으시면 보고서를 드린 날부터 30일 뒤). 대출·계좌 개설·휴대폰 개통 같은 일에는 쓰지 않고, 신분증 원본을 보내 달라고 하지도 않습니다.</p>
   <div class="row"><button id="share" type="button">카카오톡 등으로 보내기</button></div>
   </div>
   <div class="row" id="nav"><button class="sec" id="st" type="button">내 진행 확인</button></div>
   <img id="out" alt="서명 그림">
  </div>
 </div>
-<script src="flow.js?v=1224a"></script>
+<script src="flow.js?v=1224b"></script>
 <script>
 const q=new URLSearchParams(location.search); const cid=(q.get('id')||'').replace(/[^0-9A-Za-z-]/g,'').slice(0,20);
 document.getElementById('cid').textContent=cid?('관리번호 '+cid):'';
@@ -116,6 +150,21 @@ if(isC){ document.title='수임계약서 서명 | 세무법인 온세 체납권�
  document.getElementById('vcode').textContent=vcode||'(코드 없음)'; document.getElementById('ok2w').style.display='flex'; document.getElementById('idnote').style.display='none';
  document.getElementById('idw').style.display='none'; document.getElementById('rfw').style.display='none';
  document.getElementById('oklbl').textContent='수임계약서(확인코드 '+(vcode||'-')+')를 모두 읽었고, 이 서명으로 계약에 동의합니다(전자서명법 제3조).'; }
+// 세무서 자료를 받는 길: '1' 저희가 대신 받기(가린 신분증 사진), '2' 직접 받기(사진 없음). ②는 flow.js PATH2가 true일 때만 보입니다(시험: 주소 끝 &p2=1)
+const $=x=>document.getElementById(x);
+const only=q.get('only')==='id';   // '대신 받아 주세요'나 사진만 다시 올릴 때: 서명 없이 가린 사진만
+const path2=!isC&&!only&&canUp&&!!(window.ONSE&&(ONSE.PATH2||q.get('p2')==='1'));
+let who=only?'1':(isC?'':'1');
+function setWho(w){ who=w; $('pk1').classList.toggle('on',w==='1'); $('pk2').classList.toggle('on',w==='2');
+ $('cardP').style.display=w==='2'?'none':'block'; $('cardP2').style.display=w==='2'?'block':'none';
+ $('idw').style.display=(w==='2'||!canUp)?'none':'block'; $('ack2w').style.display=w==='2'?'flex':'none';
+ $('oklbl').textContent=w==='2'?'위 세 가지 서류의 내용을 보았고, 이 서명을 세 서류의 서명란에 쓰는 데 동의합니다.':'위 다섯 가지 서류의 내용을 보았고, 이 서명을 다섯 서류의 서명란에 쓰는 데 동의합니다.';
+ $('sendnote').textContent=w==='2'?"'서명 보내기'를 누르면 서명 그림이 담당자의 업무용 보관함(법인이 관리하는 구글 드라이브)으로 바로 전달됩니다. 카카오톡으로 따로 보내실 필요가 없습니다.":"'서명 보내기'를 누르면 서명 그림(과 가린 신분증 사진)이 담당자의 업무용 보관함(법인이 관리하는 구글 드라이브)으로 바로 전달됩니다. 신분증 사진은 이 휴대폰에서 잠근 뒤 보내져, 담당자만 검수 화면에서 열어 볼 수 있습니다. 카카오톡으로 따로 보내실 필요가 없습니다."; }
+if(path2){ $('cardW').style.display='block'; document.querySelectorAll('input[name=who]').forEach(r=>r.onchange=()=>setWho(r.value)); if(q.get('who')==='2'){ document.querySelector('input[name=who][value="2"]').checked=true; setWho('2'); } }
+if(only){ document.title='신분증 사진 올리기 | 세무법인 온세 체납권익 지원팀'; $('ttl').textContent=q.get('who')==='1'?'세무서 자료, 저희가 대신 받겠습니다':'신분증 사진 올리기';
+ ['cardP','cardW','cardP2','sgw','padw','okw','rfw','idnote','later'].forEach(x=>$(x).style.display='none'); $('go').textContent='가린 사진 보내기';
+ $('sendnote').textContent="'가린 사진 보내기'를 누르면 뒷자리를 가린 사진만 이 휴대폰에서 잠가 담당자에게 보냅니다. 서명은 이미 받은 것을 그대로 씁니다.";
+ if(!canUp) $('er').textContent='이 주소로는 사진을 올릴 수 없습니다. 받으신 안내의 주소로 다시 열어 주세요.'; }
 const pad=document.getElementById('pad'), ctx=pad.getContext('2d'); let drawing=false, inked=false, last=null;
 function fit(){const r=pad.getBoundingClientRect(), s=window.devicePixelRatio||1; pad.width=r.width*s; pad.height=r.height*s; ctx.setTransform(s,0,0,s,0,0); ctx.lineWidth=3.2; ctx.lineCap='round'; ctx.lineJoin='round'; ctx.strokeStyle='#14213a'; inked=false;}
 fit(); window.addEventListener('resize',()=>{ if(!inked) fit(); });
@@ -126,10 +175,12 @@ pad.addEventListener('pointermove',e=>{ if(!drawing) return; const p=pos(e); ctx
 document.getElementById('clr').onclick=fit;
 let blob=null;
 document.getElementById('go').onclick=()=>{
+ if(only) return sendOnly();
  const nm=document.getElementById('nm').value.trim();
  if(!nm){alert('성함을 적어 주세요.');return;} if(!inked){alert('서명을 써 주세요.');return;}
- if(!document.getElementById('ok').checked||(isC&&!document.getElementById('ok2').checked)||(!isC&&!document.getElementById('rf').checked)){alert('동의 칸에 모두 표시해 주세요.');return;}
+ if(!document.getElementById('ok').checked||(isC&&!document.getElementById('ok2').checked)||(!isC&&!document.getElementById('rf').checked)||(who==='2'&&!$('ack2').checked)){alert('동의 칸에 모두 표시해 주세요.');return;}
  if(canUp&&!/^\d{4}$/.test(p4in.value)){document.getElementById('p4w').style.display='block';alert('신청하신 휴대폰 번호 뒤 4자리를 적어 주세요.');return;}
+ if(!isC&&who!=='2'&&mkImg&&!$('mkok').checked){alert('신분증 사진의 주민등록번호 뒷자리가 모두 가려졌는지 확인하고 확인 칸에 표시해 주세요.');$('mkok').scrollIntoView({behavior:'smooth',block:'center'});return;}
  // 결과 그림: 1200x900. 서명 상자는 (100,330)-(1100,730) 고정 (make_mandate.py가 이 자리를 잘라 씀)
  const W=1200,H=900,c=document.createElement('canvas'); c.width=W;c.height=H; const g=c.getContext('2d');
  g.fillStyle='#fff'; g.fillRect(0,0,W,H); g.fillStyle='#0f1e2b';
@@ -141,6 +192,10 @@ document.getElementById('go').onclick=()=>{
  if(isC){ const pay=document.querySelector('input[name=pay]:checked').value;
   g.fillText('확인코드 '+(vcode||'-')+' 수임계약서를 모두 읽고 이 서명으로 동의합니다.',100,215);
   g.fillText('선불: '+pay+' · 결과는 세무서가 판단하며 약속이 아님을 압니다.',100,255);
+ } else if(who==='2'){
+ g.fillText('위임장, 정보공개 위임장(세무서 자료는 본인이 직접 받음),',100,210);
+ g.fillText('개인정보 수집·이용 동의서의 내용을 보았고,',100,248);
+ g.fillText('아래 서명을 세 서류에 쓰는 데 동의합니다.',100,286);
  } else {
  g.fillText('위임장, 정보공개 위임장, 세무정보 이용 동의서,',100,210);
  g.fillText('홈택스 세무대리정보 이용신청서, 개인정보 수집·이용 동의서의 내용을 보았고,',100,248);
@@ -156,17 +211,16 @@ document.getElementById('go').onclick=()=>{
   if(canUp){ go.disabled=true; go.textContent='보내는 중… 창을 닫지 마세요';
    try{
     const files=[{kind:isC?'contract':'sign',type:'image/png',data:await b64(b)}];
-    const f=document.getElementById('idf').files[0];
-    if(!isC&&f){ const j=await shrink(f); let lk=null; try{ lk=await lockId(j); }catch(x){ lk=null; }
+    if(!isC&&who!=='2'&&mkImg){ const j=await masked(); let lk=null; try{ lk=await lockId(j); }catch(x){ lk=null; }
      if(lk){ files.push({kind:'id',type:'application/onse+json',data:btoa(lk)}); idSent=true; } }
-    const r=await fetch(ONSE.ENDPOINT,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({act:'up',id:cid,p4:p4in.value,files:files})});
+    const r=await fetch(ONSE.ENDPOINT,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({act:'up',id:cid,p4:p4in.value,who:isC?'':who,files:files})});
     const j=await r.json(); if(!j.ok) throw j.error||'전송 실패'; sent=true;
     if(idSent&&!(j.got||[]).some(x=>String(x).indexOf('신분증')==0)) idSent=false;
    }catch(e){ er.textContent='바로 보내지 못했습니다('+e+'). 아래 방법으로 보내 주세요.'; idSent=false; }
    go.disabled=false; go.textContent='서명 보내기'; }
   const dm=document.getElementById('dmsg');
   if(sent){ document.getElementById('dh').textContent='잘 받았습니다'; document.getElementById('fb').style.display='none';
-   dm.innerHTML='<span class="ok">'+(isC?'계약서 서명':'위임 서명')+(idSent?'과 신분증 사진':'')+'이 담당자에게 전달되었습니다.</span>'+(!isC&&!idSent?' 신분증 사진은 이 화면을 다시 열어 올려 주세요. 올리기가 되지 않으면 카카오톡 채팅방이나 <a href="tel:01020507029">010-2050-7029</a>로 알려 주세요.':'')+' 따로 카카오톡으로 보내실 필요는 없습니다.';
+   dm.innerHTML='<span class="ok">'+(isC?'계약서 서명':'위임 서명')+(idSent?'과 가린 신분증 사진':'')+'이 담당자에게 전달되었습니다.</span>'+(who==='2'?' 세무서 자료가 나오면 카카오톡으로 알려 드리겠습니다. 그때 정보공개포털에서 내려받아 올려 주시면 됩니다.':'')+(!isC&&who!=='2'&&!idSent?' 신분증 사진(뒷자리를 가린 것)은 <a href="sign.html?only=id&id='+encodeURIComponent(cid)+'">사진만 올리는 화면</a>에서 올려 주세요. 올리기가 되지 않으면 카카오톡 채팅방이나 <a href="tel:01020507029">010-2050-7029</a>로 알려 주세요.':'')+' 따로 카카오톡으로 보내실 필요는 없습니다.';
    go.textContent='다시 보내기'; }
   else { dm.textContent=''; }
   document.getElementById('done').style.display='block'; document.getElementById('done').scrollIntoView({behavior:'smooth'}); },'image/png');
@@ -185,6 +239,58 @@ async function lockId(jpg){
  return JSON.stringify({v:1,alg:'RSA-OAEP-256+A256GCM',kid:ONSE.ID_KID,k:tb64(k),iv:tb64(iv),type:'image/jpeg',data:tb64(ct)});
 }
 function b64(b){return new Promise((ok,no)=>{const r=new FileReader(); r.onload=()=>ok(String(r.result).split(',')[1]); r.onerror=no; r.readAsDataURL(b);});}
+// 신분증 뒷자리 가리기: 사진 위에 검은 상자를 놓고, 상자를 칠한 새 그림만 잠가 보냅니다. 가리지 않은 원본은 보내지 않습니다.
+// 상자 자리는 사진 비율(0~1)로 둡니다. 글자 읽기(OCR)는 하지 않고, 담당자가 검수 화면에서 한 번 더 봅니다.
+let mkImg=null, boxes=[], sel=0, drag=null; const mk=$('mk'), mg=mk.getContext('2d');
+const DEF={r:[0.40,0.28,0.34,0.13], d:[0.40,0.44,0.34,0.12]};   // 주민등록증·운전면허증에서 번호가 흔히 있는 자리(손님이 옮김)
+let kind='r';
+function mkDraw(){ if(!mkImg) return; const r=mk.getBoundingClientRect(), s=window.devicePixelRatio||1, W=r.width, H=W*mkImg.height/mkImg.width;
+ mk.style.height=H+'px'; mk.width=Math.round(W*s); mk.height=Math.round(H*s); mg.setTransform(s,0,0,s,0,0);
+ mg.drawImage(mkImg,0,0,W,H);
+ boxes.forEach((b,i)=>{ mg.fillStyle='#000'; mg.fillRect(b[0]*W,b[1]*H,b[2]*W,b[3]*H);
+  if(i===sel){ mg.strokeStyle='#d6a443'; mg.lineWidth=2; mg.strokeRect(b[0]*W,b[1]*H,b[2]*W,b[3]*H); mg.fillStyle='#d6a443'; mg.fillRect((b[0]+b[2])*W-14,(b[1]+b[3])*H-14,18,18); } }); }
+function mkPos(e){ const r=mk.getBoundingClientRect(); return [(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height,r.width,r.height]; }
+mk.style.touchAction='none';
+mk.addEventListener('pointerdown',e=>{ const [x,y,W,H]=mkPos(e); drag=null;
+ for(let i=boxes.length-1;i>=0;i--){ const b=boxes[i], hx=(b[0]+b[2])*W, hy=(b[1]+b[3])*H;
+  if(Math.abs(x*W-hx)<24&&Math.abs(y*H-hy)<24){ sel=i; drag={m:'size',x,y,b:b.slice()}; break; }
+  if(x>=b[0]&&x<=b[0]+b[2]&&y>=b[1]&&y<=b[1]+b[3]){ sel=i; drag={m:'move',x,y,b:b.slice()}; break; } }
+ if(drag){ mk.setPointerCapture(e.pointerId); $('mkok').checked=false; } mkDraw(); });
+mk.addEventListener('pointermove',e=>{ if(!drag) return; const [x,y]=mkPos(e), b=boxes[sel], dx=x-drag.x, dy=y-drag.y;
+ if(drag.m==='move'){ b[0]=Math.min(Math.max(drag.b[0]+dx,0),1-b[2]); b[1]=Math.min(Math.max(drag.b[1]+dy,0),1-b[3]); }
+ else { b[2]=Math.min(Math.max(drag.b[2]+dx,0.04),1-b[0]); b[3]=Math.min(Math.max(drag.b[3]+dy,0.03),1-b[1]); }
+ mkDraw(); });
+['pointerup','pointercancel'].forEach(t=>mk.addEventListener(t,()=>drag=null));
+window.addEventListener('resize',mkDraw);
+document.querySelectorAll('#kindr button').forEach(bt=>bt.onclick=()=>{ kind=bt.dataset.k; document.querySelectorAll('#kindr button').forEach(x=>x.classList.toggle('on',x===bt)); boxes=[DEF[kind].slice()]; sel=0; $('mkok').checked=false; mkDraw(); });
+$('mkadd').onclick=()=>{ const b=boxes[sel]||DEF[kind]; boxes.push([Math.min(b[0]+0.05,0.6),Math.min(b[1]+b[3]+0.04,0.85),b[2],b[3]]); sel=boxes.length-1; $('mkok').checked=false; mkDraw(); };
+$('mkre').onclick=()=>{ $('idf').value=''; $('idf').click(); };
+$('idf').onchange=()=>{ const f=$('idf').files[0]; $('mkok').checked=false;
+ if(!f){ mkImg=null; $('mkw').style.display='none'; return; }
+ const u=URL.createObjectURL(f), im=new Image();
+ im.onload=()=>{ mkImg=im; boxes=[DEF[kind].slice()]; sel=0; $('mkw').style.display='block'; mkDraw(); $('mkw').scrollIntoView({behavior:'smooth',block:'start'}); };
+ im.onerror=()=>{ mkImg=null; $('mkw').style.display='none'; alert('사진을 읽지 못했습니다. 다른 사진으로 해 주세요.'); };
+ im.src=u; };
+// 보낼 그림: 긴 변 2000px로 줄인 사진에 검은 상자를 칠한 JPEG(이 그림만 잠가 보냄)
+function masked(){ return new Promise((ok,no)=>{ const k=Math.min(1,2000/Math.max(mkImg.width,mkImg.height)), c=document.createElement('canvas');
+ c.width=Math.round(mkImg.width*k); c.height=Math.round(mkImg.height*k); const g=c.getContext('2d');
+ g.fillStyle='#fff'; g.fillRect(0,0,c.width,c.height); g.drawImage(mkImg,0,0,c.width,c.height); g.fillStyle='#000';
+ boxes.forEach(b=>g.fillRect(Math.floor(b[0]*c.width)-2,Math.floor(b[1]*c.height)-2,Math.ceil(b[2]*c.width)+4,Math.ceil(b[3]*c.height)+4));
+ c.toBlob(x=>x?ok(x):no('사진 변환 실패'),'image/jpeg',0.85); }); }
+// 사진만 다시 올리기(서명 없이): '대신 받아 주세요'로 오신 분은 받는 길을 ①로 바꿉니다
+async function sendOnly(){ const er=$('er'), go=$('go'); er.textContent='';
+ if(!canUp) return; if(!/^\d{4}$/.test(p4in.value)){ $('p4w').style.display='block'; alert('신청하신 휴대폰 번호 뒤 4자리를 적어 주세요.'); return; }
+ if(!mkImg){ alert('신분증 앞면 사진을 골라 주세요.'); return; }
+ if(!$('mkok').checked){ alert('주민등록번호 뒷자리가 모두 가려졌는지 확인하고 확인 칸에 표시해 주세요.'); return; }
+ go.disabled=true; go.textContent='보내는 중… 창을 닫지 마세요';
+ try{ const lk=await lockId(await masked());
+  const r=await fetch(ONSE.ENDPOINT,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({act:'up',id:cid,p4:p4in.value,who:q.get('who')==='1'?'1':'',files:[{kind:'id',type:'application/onse+json',data:btoa(lk)}]})});
+  const j=await r.json(); if(!j.ok) throw j.error||'전송 실패';
+  $('dh').textContent='잘 받았습니다'; $('fb').style.display='none'; $('out').style.display='none';
+  $('dmsg').innerHTML='<span class="ok">가린 신분증 사진이 담당자에게 전달되었습니다.</span>'+(q.get('who')==='1'?' 세무서 자료는 이제 저희가 받아 살펴보겠습니다. 따로 하실 일은 없습니다.':' 따로 카카오톡으로 보내실 필요는 없습니다.');
+  $('done').style.display='block'; $('done').scrollIntoView({behavior:'smooth'}); go.textContent='다시 보내기';
+ }catch(e){ er.textContent='보내지 못했습니다('+(e==='nolock'?'이 브라우저에서는 사진을 잠글 수 없습니다. 다른 브라우저로 열어 주세요':e)+'). 계속 안 되면 카카오톡 채팅방이나 010-2050-7029로 알려 주세요.'; go.textContent='가린 사진 보내기'; }
+ go.disabled=false; }
 // 신분증 사진: 긴 변 2000px JPEG로 줄여 올림(글자가 읽히는 크기)
 function shrink(f){return new Promise((ok,no)=>{const u=URL.createObjectURL(f), im=new Image();
  im.onload=()=>{const k=Math.min(1,2000/Math.max(im.width,im.height)), c=document.createElement('canvas'); c.width=Math.round(im.width*k); c.height=Math.round(im.height*k);

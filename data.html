@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<meta name="robots" content="noindex">
+<title>세무서 자료 올리기 | 세무법인 온세 체납권익 지원팀</title>
+<style>
+ body{margin:0;font-family:-apple-system,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;background:#f4f1ea;color:#16202b;word-break:keep-all}
+ .w{max-width:560px;margin:0 auto;padding:22px 18px 40px}
+ .top{background:#0f1e2b;color:#fff;font-size:14px}.top .in{max-width:560px;margin:0 auto;padding:10px 18px;display:flex;justify-content:space-between;align-items:center}
+ .top a{color:#fff;text-decoration:none}.top b{font-size:15px}
+ h1{font-size:21px;margin:6px 0 4px}.sub{color:#5a6470;font-size:14px;margin:0 0 18px}
+ .card{background:#fff;border:1px solid #ddd6c8;border-radius:10px;padding:16px;margin:0 0 14px}
+ .card h2{font-size:16px;margin:0 0 8px;color:#0f1e2b}
+ ol{padding-left:20px;margin:6px 0} li{margin:0 0 6px;font-size:15px;line-height:1.5}
+ label{display:block;font-size:15px;margin:10px 0 6px;font-weight:600}
+ input[type=tel],input[type=file]{width:100%;box-sizing:border-box;font-size:17px;padding:10px;border:1px solid #bbb;border-radius:8px;background:#fff}
+ button,a.b{display:block;width:100%;box-sizing:border-box;text-align:center;text-decoration:none;font-size:17px;padding:13px;border-radius:9px;border:0;background:#0f1e2b;color:#fff;font-weight:700;margin-top:12px}
+ a.b.sec{background:#e9e3d6;color:#16202b}
+ .note{font-size:13px;color:#6b7480;line-height:1.6}.ok{color:#1f6b3a;font-weight:700}.bad{color:#b3261e}
+</style>
+</head>
+<body>
+<div class="top"><div class="in"><a href="./"><b>세무법인 온세</b> 체납권익 지원팀</a><a href="tel:01020507029">☎ 010-2050-7029</a></div></div>
+<div class="w">
+ <h1>세무서 자료 올리기</h1>
+ <p class="sub">세무법인 온세 체납권익 지원팀 · <span id="cid"></span></p>
+ <div class="card">
+  <h2>정보공개포털에서 내려받는 순서</h2>
+  <ol>
+   <li>휴대폰에서 정보공개포털(www.open.go.kr)에 들어가 휴대폰 인증(간편인증)으로 로그인합니다.</li>
+   <li>'나의 청구' 목록에서 세무서 청구 건을 누릅니다.</li>
+   <li>공개된 파일을 모두 내려받습니다.</li>
+   <li>아래 '파일 고르기'에서 내려받은 파일을 모두 골라 '올리기'를 누릅니다.</li>
+  </ol>
+  <p class="note">포털 화면은 바뀔 수 있습니다. 찾기 어려우시면 아래 '대신 받아 주세요'를 눌러 주세요.</p>
+ </div>
+ <div class="card">
+  <div id="p4w"><label for="p4">신청하신 휴대폰 번호 뒤 4자리</label>
+  <input id="p4" type="tel" inputmode="numeric" maxlength="4" placeholder="예: 5678"></div>
+  <label for="df">내려받은 파일 (PDF·사진·한글·엑셀·압축 파일, 한 번에 5개까지)</label>
+  <input id="df" type="file" multiple accept=".pdf,.jpg,.jpeg,.png,.hwp,.hwpx,.xlsx,.xls,.zip,image/*,application/pdf">
+  <button id="go" type="button">올리기</button>
+  <p class="bad" id="er"></p><p id="ok"></p>
+  <p class="note">올리신 파일은 담당자의 업무용 보관함(법인이 관리하는 구글 드라이브)의 고객님 폴더에 저장되고, 시효 분석에만 씁니다.</p>
+ </div>
+ <div class="card">
+  <h2>어려우시면</h2>
+  <p class="note" style="font-size:14px;color:#333">신분증 앞면 사진 한 장(주민등록번호 뒷자리는 화면에서 가림)만 보내 주시면 저희가 대신 받겠습니다. 서명은 다시 하지 않으셔도 됩니다.</p>
+  <a class="b sec" id="alt" href="#">대신 받아 주세요</a>
+ </div>
+</div>
+<script src="flow.js?v=1224b"></script>
+<script>
+const q=new URLSearchParams(location.search), cid=(q.get('id')||'').replace(/[^0-9A-Za-z-]/g,'').slice(0,20), $=x=>document.getElementById(x);
+$('cid').textContent=cid?('관리번호 '+cid):'';
+const p4=$('p4'); p4.value=((q.get('p')||'').match(/^\d{4}$/)||[''])[0]; if(p4.value) $('p4w').style.display='none';
+$('alt').href='sign.html?only=id&who=1&id='+encodeURIComponent(cid)+(p4.value?'&p='+p4.value:'');
+const canUp=!!(window.ONSE&&ONSE.ENDPOINT&&/^C\d{6}-([A-Z2-9]{4}|[A-Z2-9]{6})$/.test(cid));
+if(!canUp) $('er').textContent='이 주소로는 올릴 수 없습니다. 카카오톡으로 받으신 안내의 주소로 다시 열어 주세요.';
+const TYPE={pdf:'application/pdf',jpg:'image/jpeg',jpeg:'image/jpeg',png:'image/png',hwp:'application/x-hwp',hwpx:'application/hwp+zip',xlsx:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',xls:'application/vnd.ms-excel',zip:'application/zip'};
+function b64(b){return new Promise((ok,no)=>{const r=new FileReader(); r.onload=()=>ok(String(r.result).split(',')[1]); r.onerror=no; r.readAsDataURL(b);});}
+$('go').onclick=async()=>{ $('er').textContent=''; $('ok').textContent=''; if(!canUp) return;
+ if(!/^\d{4}$/.test(p4.value)){ $('p4w').style.display='block'; alert('신청하신 휴대폰 번호 뒤 4자리를 적어 주세요.'); return; }
+ const fs=[...$('df').files]; if(!fs.length){ alert('내려받은 파일을 골라 주세요.'); return; }
+ if(fs.length>5){ alert('한 번에 5개까지 올릴 수 있습니다. 나눠서 올려 주세요.'); return; }
+ const files=[]; for(const f of fs){ const ext=(f.name.split('.').pop()||'').toLowerCase(), t=TYPE[ext]||f.type;
+  if(!Object.values(TYPE).includes(t)&&!/^image\//.test(t)){ alert(f.name+'은(는) 올릴 수 없는 종류입니다.'); return; }
+  if(f.size>9*1024*1024){ alert(f.name+'이(가) 9MB보다 큽니다. 카카오톡 채팅방으로 알려 주세요.'); return; }
+  files.push({kind:'disc',type:t,name:f.name.slice(0,80),data:await b64(f)}); }
+ const go=$('go'); go.disabled=true; go.textContent='올리는 중… 창을 닫지 마세요';
+ try{ const r=await fetch(ONSE.ENDPOINT,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({act:'up',id:cid,p4:p4.value,files:files})});
+  const j=await r.json(); if(!j.ok) throw j.error||'전송 실패';
+  $('ok').innerHTML='<span class="ok">'+j.n+'개 파일을 받았습니다.</span> 자료가 모두 갖춰지면 업무 시간 기준 3시간 안에 분석 보고서를 보내 드립니다.';
+ }catch(e){ $('er').textContent='올리지 못했습니다('+e+'). 계속 안 되면 카카오톡 채팅방이나 010-2050-7029로 알려 주세요.'; }
+ go.disabled=false; go.textContent='올리기'; };
+</script>
+</body>
+</html>
