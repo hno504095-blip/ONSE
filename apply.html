@@ -87,7 +87,7 @@
  var cr=$('cr'),crn=$('crn'),er=$('er');cr.onchange=function(){crn.hidden=cr.value!='etc'};
  $('fam').onchange=function(){var f=this.checked;$('famw').hidden=!f;$('nml').textContent=f?'체납자(본인) 성함':'성함'};
  function newId(){var d=new Date(),p=function(n){return('0'+n).slice(-2)},cs='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',r='';
-  var u=new Uint32Array(4);crypto.getRandomValues(u);for(var i=0;i<4;i++)r+=cs[u[i]%cs.length];
+  var u=new Uint32Array(6);crypto.getRandomValues(u);for(var i=0;i<6;i++)r+=cs[u[i]%cs.length];
   return 'C'+String(d.getFullYear()).slice(2)+p(d.getMonth()+1)+p(d.getDate())+'-'+r}
  $('go').onclick=async function(){
   er.textContent='';var nm=$('nm').value.trim(),ph=$('ph').value.replace(/[^0-9]/g,''),mm=$('mm').value.trim();
