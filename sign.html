@@ -120,7 +120,7 @@
   <div class="chk" id="rfw"><input type="checkbox" id="rf"><label for="rf" style="margin:0;font-weight:400">시효 분석 비용을 돌려드리는 기준을 읽었습니다. 세무서에 청구한 뒤 취소하면 3만3천원을 빼고 돌려받고, 보고서를 받은 뒤에는 결과와 관계없이 돌려받지 않는다는 점을 확인했습니다. <a href="apply.html#refund" target="_blank" rel="noopener">기준 보기</a></label></div>
   <div class="chk" id="ok2w" style="display:none"><input type="checkbox" id="ok2"><label for="ok2" style="margin:0;font-weight:400">시효 완성 여부는 세무서가 판단하며, 온세가 결과를 약속하지 않는다는 점을 알고 있습니다.</label></div>
   <div class="row" style="margin-top:14px"><button id="go" type="button">서명 보내기</button></div>
-  <p class="note" id="sendnote">'서명 보내기'를 누르면 서명 그림(과 가린 신분증 사진)이 담당자의 업무용 보관함(법인이 관리하는 구글 드라이브)으로 바로 전달됩니다. 신분증 사진은 이 휴대폰에서 잠근 뒤 보내져, 담당자만 검수 화면에서 열어 볼 수 있습니다. 카카오톡으로 따로 보내실 필요가 없습니다.</p>
+  <p class="note" id="sendnote">'서명 보내기'를 누르면 서명 그림(과 가린 신분증 사진)이 담당자의 업무용 보관함(구글 드라이브)으로 바로 전달됩니다. 신분증 사진은 이 휴대폰에서 잠근 뒤 보내져, 담당자만 검수 화면에서 열어 볼 수 있습니다. 카카오톡으로 따로 보내실 필요가 없습니다.</p>
   <p class="err bad" id="er"></p>
  </div>
 
@@ -160,7 +160,7 @@ function setWho(w){ who=w; $('pk1').classList.toggle('on',w==='1'); $('pk2').cla
  $('cardP').style.display=w==='2'?'none':'block'; $('cardP2').style.display=w==='2'?'block':'none';
  $('idw').style.display=(w==='2'||!canUp)?'none':'block'; $('ack2w').style.display=w==='2'?'flex':'none';
  $('oklbl').textContent=w==='2'?'위 세 가지 서류의 내용을 보았고, 이 서명을 세 서류의 서명란에 쓰는 데 동의합니다.':'위 다섯 가지 서류의 내용을 보았고, 이 서명을 다섯 서류의 서명란에 쓰는 데 동의합니다.';
- $('sendnote').textContent=w==='2'?"'서명 보내기'를 누르면 서명 그림이 담당자의 업무용 보관함(법인이 관리하는 구글 드라이브)으로 바로 전달됩니다. 카카오톡으로 따로 보내실 필요가 없습니다.":"'서명 보내기'를 누르면 서명 그림(과 가린 신분증 사진)이 담당자의 업무용 보관함(법인이 관리하는 구글 드라이브)으로 바로 전달됩니다. 신분증 사진은 이 휴대폰에서 잠근 뒤 보내져, 담당자만 검수 화면에서 열어 볼 수 있습니다. 카카오톡으로 따로 보내실 필요가 없습니다."; }
+ $('sendnote').textContent=w==='2'?"'서명 보내기'를 누르면 서명 그림이 담당자의 업무용 보관함(구글 드라이브)으로 바로 전달됩니다. 카카오톡으로 따로 보내실 필요가 없습니다.":"'서명 보내기'를 누르면 서명 그림(과 가린 신분증 사진)이 담당자의 업무용 보관함(구글 드라이브)으로 바로 전달됩니다. 신분증 사진은 이 휴대폰에서 잠근 뒤 보내져, 담당자만 검수 화면에서 열어 볼 수 있습니다. 카카오톡으로 따로 보내실 필요가 없습니다."; }
 if(path2){ $('cardW').style.display='block'; document.querySelectorAll('input[name=who]').forEach(r=>r.onchange=()=>setWho(r.value)); if(q.get('who')==='2'){ document.querySelector('input[name=who][value="2"]').checked=true; setWho('2'); } }
 if(only){ document.title='신분증 사진 올리기 | 세무법인 온세 체납권익 지원팀'; $('ttl').textContent=q.get('who')==='1'?'세무서 자료, 저희가 대신 받겠습니다':'신분증 사진 올리기';
  ['cardP','cardW','cardP2','sgw','padw','okw','rfw','idnote','later'].forEach(x=>$(x).style.display='none'); $('go').textContent='가린 사진 보내기';
