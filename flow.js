@@ -2,6 +2,9 @@
 var ONSE={
  ENDPOINT:'https://script.google.com/macros/s/AKfycbxWqzn7IfM-wLsXyzuTsP4nKhjQ7_3QkrEh8Y9DWvSslfpdp4EmrYtYD2kFTGzlB4HSjg/exec', // 체납팀 서류접수 웹 앱 주소(https://script.google.com/macros/s/…/exec). 비어 있으면 체험 모드로 동작
  KAKAO:'https://pf.kakao.com/_tmYxmX', TEL:'010-2050-7029',
+ // 새 접수 스위치(보안 보완 0단계, 2026-12-29). false면 신청·연락처 남기기 단추 대신 안내를 보입니다. 서버(접수 프로그램 RECEIVE_OPEN)도 따로 막혀 있습니다
+ RECEIVE_OPEN:false,
+ closedBox:function(){return '<div class="card" id="closed"><h2>지금은 새 접수를 받지 않습니다</h2><p style="margin:0">정식 서비스를 준비하고 있습니다. 궁금하신 점은 <a href="tel:'+this.TEL.replace(/[^0-9]/g,'')+'">'+this.TEL+'</a>로 전화 주세요.</p></div>'},
  // 입금했어요 단추: 접수 코드(Code.gs) 4판(12-23)에서 켬
  PAID_ON:true, PAID_NOTE:'\n\n다른 분 이름으로 입금하시면 입금자명 뒤에 접수번호 끝 4자리를 적어 주세요. 입금하신 뒤에는 꼭 \'내 진행 확인\' 화면의 \'입금했어요\' 단추를 눌러 주세요. 담당자가 상담 시간(평일 9~18시)에 통장을 확인하고 다음 단계로 진행합니다. 입금이 확인되면 신청 때 남겨 주신 번호로 현금영수증을 발급해 드립니다.',
  // 방문 상담 예약(visit.html): 접수 코드 새 판 배포 뒤 true
