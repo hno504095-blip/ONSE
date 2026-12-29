@@ -61,7 +61,7 @@
 <script src="onse-lock.js?v=1229a"></script>
 <script>
 (function(){
- var $=function(i){return document.getElementById(i)},q=new URLSearchParams(location.search),last={},ID='',P4='',M=null;
+ var $=function(i){return document.getElementById(i)},q=new URLSearchParams(location.search),last={},ID='',P4='',M=null,ONCE=false;
  try{last=JSON.parse(localStorage.getItem('onse_last')||'{}')}catch(e){}
  if(!ONSE.SEC_ON||!ONSE.LOCK_PUB||ONSE.demo()){$('off').hidden=false;return}
  if(!(window.crypto&&crypto.subtle)){$('off').hidden=false;$('off').querySelector('p').textContent='이 브라우저에서는 서류를 잠글 수 없어 보낼 수 없습니다. 크롬이나 사파리, 삼성 인터넷으로 다시 열어 주세요.';return}
@@ -74,19 +74,22 @@
   if(!/^C\d{6}-[A-Z2-9]{4,6}$/.test(ID)||P4.length!=4){$('wer').textContent='접수번호와 휴대폰 뒤 4자리를 확인해 주세요.';return}
   try{sessionStorage.setItem('onse_p4',P4)}catch(e){}
   if(ONSE.tk(ID)){ready();return}
-  $('who').hidden=true;ONSE.verifyBox($('vwrap'),ID,P4,function(){ready()})}
+  /* 한 번 전화 확인을 마친 손님은 올리기만 번호 없이(정오의 남자 12-29 결정). 서버가 다시 확인함 */
+  $('next').disabled=true;ONSE.post({act:'upcheck',id:ID,p4:P4}).then(function(x){$('next').disabled=false;if(!x.ok){$('wer').textContent=x.error||'확인하지 못했습니다.';return}
+   if(x.once){ONCE=true;ready();return}
+   $('who').hidden=true;ONSE.verifyBox($('vwrap'),ID,P4,function(){ready()})}).catch(function(){$('next').disabled=false;$('wer').textContent='연결하지 못했습니다. 잠시 뒤 다시 해 주세요.'})}
  $('next').onclick=start;$('who').hidden=false;
- if($('id').value&&$('p4').value.length==4&&ONSE.tk($('id').value.trim().toUpperCase()))start();
+ if($('id').value&&$('p4').value.length==4)start();
  function sync(){$('go').disabled=!(M&&M.choice())}
  $('f').onchange=async function(){var f=this.files[0];$('er').textContent='';if(M){M.destroy();M=null}sync();if(!f)return;
   try{M=await OnseMask.open($('mask'),f,{kind:$('slot').value=='ID'?'id-r':'doc',onChange:sync,pdfBase:'vendor/pdfjs/'});$('mask').scrollIntoView({behavior:'smooth',block:'start'})}
   catch(e){$('er').textContent=e.message||String(e);this.value=''}sync()};
  $('go').onclick=async function(){var b=this;$('er').textContent='';if(!M)return;var tok=ONSE.tk(ID);
-  if(!tok){$('up').hidden=true;ONSE.verifyBox($('vwrap'),ID,P4,function(){$('up').hidden=false});return}
+  if(!tok&&!ONCE){$('up').hidden=true;ONSE.verifyBox($('vwrap'),ID,P4,function(){$('up').hidden=false});return}
   b.disabled=true;b.textContent='보내는 중… 창을 닫지 마세요';
   try{var r=await M.result(),slot=$('slot').value,files=[];
    for(var i=0;i<r.pages.length;i++){var enc=await OnseLock.lock(await r.pages[i].arrayBuffer(),{id:ID,slot:slot,type:'image/jpeg'},ONSE.LOCK_PUB,ONSE.LOCK_KID);files.push({mask:r.mask,enc:enc})}
-   var x=await ONSE.post({act:'up2',id:ID,p4:P4,token:tok,files:files});if(!x.ok)throw x.error||'보내지 못했습니다';
+   var x=await ONSE.post({act:'up2',id:ID,p4:P4,token:tok||undefined,files:files});if(!x.ok)throw x.error||'보내지 못했습니다';
    $('up').hidden=true;$('done').hidden=false;$('dmsg').textContent=($('slot').selectedOptions[0].textContent)+' '+x.n+'장이 담당자에게 전달되었습니다. 담당자가 확인한 뒤 진행합니다.';
    M.destroy();M=null;$('f').value='';window.scrollTo(0,0)}
   catch(e){$('er').textContent='보내지 못했습니다('+(e&&e.message||e)+'). 다시 보내 보시고, 계속 안 되면 010-2050-7029로 전화 주세요.'}
