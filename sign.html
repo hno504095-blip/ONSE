@@ -136,14 +136,19 @@
   <img id="out" alt="서명 그림">
  </div>
 </div>
-<script src="flow.js?v=1229a"></script>
+<script src="flow.js?v=1229b"></script>
 <script>
 const q=new URLSearchParams(location.search); const cid=(q.get('id')||'').replace(/[^0-9A-Za-z-]/g,'').slice(0,20);
 document.getElementById('cid').textContent=cid?('관리번호 '+cid):'';
 let lastS={}; try{lastS=JSON.parse(localStorage.getItem('onse_last')||'{}')}catch(e){}
-const p4in=document.getElementById('p4'); p4in.value=((q.get('p')||'').match(/^\d{4}$/)||[(lastS.id===cid&&lastS.p4)||''])[0];
+const p4in=document.getElementById('p4'); p4in.value=(function(){try{return sessionStorage.getItem('onse_p4')||''}catch(e){return ''}})(); /* 휴대폰 뒤 4자리는 주소·기기 저장에 싣지 않음(보안 보완 3단계) */
 const canUp=!!(window.ONSE&&ONSE.ENDPOINT&&/^C\d{6}-([A-Z2-9]{4}|[A-Z2-9]{6})$/.test(cid));
 if(!canUp){ document.getElementById('p4w').style.display='none'; document.getElementById('idw').style.display='none'; }
+/* 보안 보완 3·4단계(SEC_ON): 서명 전 전화 확인번호. 신분증은 이 화면에서 받지 않고 '서류 올리기'(가리고 잠가 보내기)로 */
+const SEC=!!(window.ONSE&&ONSE.SEC_ON&&canUp);
+if(SEC){ document.getElementById('idw').style.display='none'; if(!ONSE.tk(cid)){ const vb=document.createElement('div'); const w=document.querySelector('.w')||document.body; w.insertBefore(vb,w.firstChild.nextSibling); const hid=[...w.children].filter(x=>x!==vb&&x.tagName!=='H1'); hid.forEach(x=>{x.dataset.sh=x.style.display;x.style.display='none'});
+  const p4=p4in.value||''; const run=(pp)=>ONSE.verifyBox(vb,cid,pp,()=>{ p4in.value=pp; try{sessionStorage.setItem('onse_p4',pp)}catch(e){} vb.remove(); hid.forEach(x=>x.style.display=x.dataset.sh||''); document.getElementById('idw').style.display='none'; });
+  if(p4) run(p4); else { vb.innerHTML='<div class="card"><label for="vp4">신청하신 휴대폰 번호 뒤 4자리</label><input id="vp4" type="tel" inputmode="numeric" maxlength="4"><button type="button" id="vp4go">다음</button></div>'; document.getElementById('vp4go').onclick=()=>{ const v=document.getElementById('vp4').value.replace(/\D/g,''); if(v.length===4) run(v); }; } } }
 else if(p4in.value) document.getElementById('p4w').style.display='none';
 const isC=q.get('doc')==='contract'; const vcode=(q.get('v')||'').replace(/[^0-9A-Za-z]/g,'').slice(0,8).toUpperCase();
 if(isC){ document.title='수임계약서 서명 | 세무법인 온세 체납권익 지원팀'; document.getElementById('ttl').textContent='수임계약서 서명';
@@ -212,9 +217,9 @@ document.getElementById('go').onclick=()=>{
   if(canUp){ go.disabled=true; go.textContent='보내는 중… 창을 닫지 마세요';
    try{
     const files=[{kind:isC?'contract':'sign',type:'image/png',data:await b64(b)}];
-    if(!isC&&who!=='2'&&mkImg){ const j=await masked(); let lk=null; try{ lk=await lockId(j); }catch(x){ lk=null; }
+    if(!SEC&&!isC&&who!=='2'&&mkImg){ const j=await masked(); let lk=null; try{ lk=await lockId(j); }catch(x){ lk=null; }
      if(lk){ files.push({kind:'id',type:'application/onse+json',data:btoa(lk)}); idSent=true; } }
-    const r=await fetch(ONSE.ENDPOINT,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({act:'up',id:cid,p4:p4in.value,who:isC?'':who,files:files})});
+    const r=await fetch(ONSE.ENDPOINT,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({act:'up',id:cid,p4:p4in.value,token:SEC?ONSE.tk(cid):undefined,who:isC?'':who,files:files})});
     const j=await r.json(); if(!j.ok) throw j.error||'전송 실패'; sent=true;
     if(idSent&&!(j.got||[]).some(x=>String(x).indexOf('신분증')==0)) idSent=false;
    }catch(e){ er.textContent='바로 보내지 못했습니다('+e+'). 아래 방법으로 보내 주세요.'; idSent=false; }
@@ -222,6 +227,7 @@ document.getElementById('go').onclick=()=>{
   const dm=document.getElementById('dmsg');
   if(sent){ document.getElementById('dh').textContent='잘 받았습니다'; document.getElementById('fb').style.display='none';
    dm.innerHTML='<span class="ok">'+(isC?'계약서 서명':'위임 서명')+(idSent?'과 가린 신분증 사진':'')+'이 담당자에게 전달되었습니다.</span>'+(who==='2'?' 세무서 자료가 나오면 카카오톡으로 알려 드리겠습니다. 그때 정보공개포털에서 내려받아 올려 주시면 됩니다.':'')+(!isC&&who!=='2'&&!idSent?' 신분증 사진(뒷자리를 가린 것)은 <a href="sign.html?only=id&id='+encodeURIComponent(cid)+'">사진만 올리는 화면</a>에서 올려 주세요. 올리기가 되지 않으면 카카오톡 채팅방이나 <a href="tel:01020507029">010-2050-7029</a>로 알려 주세요.':'')+' 따로 카카오톡으로 보내실 필요는 없습니다.';
+   if(SEC&&!isC&&who!=='2') dm.innerHTML+='<br><a class="b" href="upload.html?id='+encodeURIComponent(cid)+'&d=ID">이어서 신분증 앞면 사진 올리기(뒷자리 가리기)</a>';
    go.textContent='다시 보내기'; }
   else { dm.textContent=''; }
   document.getElementById('done').style.display='block'; document.getElementById('done').scrollIntoView({behavior:'smooth'}); },'image/png');

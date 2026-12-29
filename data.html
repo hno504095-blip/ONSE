@@ -52,12 +52,13 @@
   <a class="b sec" id="alt" href="#">대신 받아 주세요</a>
  </div>
 </div>
-<script src="flow.js?v=1229a"></script>
+<script src="flow.js?v=1229b"></script>
 <script>
 const q=new URLSearchParams(location.search), cid=(q.get('id')||'').replace(/[^0-9A-Za-z-]/g,'').slice(0,20), $=x=>document.getElementById(x);
 $('cid').textContent=cid?('관리번호 '+cid):'';
-const p4=$('p4'); p4.value=((q.get('p')||'').match(/^\d{4}$/)||[''])[0]; if(p4.value) $('p4w').style.display='none';
-$('alt').href='sign.html?only=id&who=1&id='+encodeURIComponent(cid)+(p4.value?'&p='+p4.value:'');
+if(window.ONSE&&ONSE.SEC_ON){ location.replace('upload.html?id='+encodeURIComponent(cid)+'&d=DISC'); }
+const p4=$('p4'); try{ p4.value=sessionStorage.getItem('onse_p4')||''; }catch(e){} if(p4.value) $('p4w').style.display='none';
+$('alt').href='sign.html?only=id&who=1&id='+encodeURIComponent(cid);
 const canUp=!!(window.ONSE&&ONSE.ENDPOINT&&/^C\d{6}-([A-Z2-9]{4}|[A-Z2-9]{6})$/.test(cid));
 if(!canUp) $('er').textContent='이 주소로는 올릴 수 없습니다. 카카오톡으로 받으신 안내의 주소로 다시 열어 주세요.';
 const TYPE={pdf:'application/pdf',jpg:'image/jpeg',jpeg:'image/jpeg',png:'image/png',hwp:'application/x-hwp',hwpx:'application/hwp+zip',xlsx:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',xls:'application/vnd.ms-excel',zip:'application/zip'};

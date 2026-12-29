@@ -35,12 +35,12 @@
 <div id="out" hidden></div>
 <p class="foot">세무법인 온세 체납권익 지원팀 · 광고 담당 세무사 양경섭 · 서울시 강남구 테헤란로 226, 태왕빌딩 8층<br>전화 <a href="tel:01020507029">010-2050-7029</a> (연결이 안 되면 <a href="tel:025651622">02-565-1622</a>로 전화해 주세요.) · 카카오톡 <a href="https://pf.kakao.com/_tmYxmX">온세 체납권익 지원팀</a> · <a href="privacy.html">개인정보처리방침</a></p>
 </main>
-<script src="flow.js?v=1229a"></script>
+<script src="flow.js?v=1229b"></script>
 <script>
 (function(){
  var $=function(i){return document.getElementById(i)},q=new URLSearchParams(location.search),last={};
  try{last=JSON.parse(localStorage.getItem('onse_last')||'{}')}catch(e){}
- $('id').value=q.get('id')||last.id||'';if(last.id&&last.id==$('id').value)$('p4').value=last.p4||'';
+ $('id').value=q.get('id')||last.id||'';try{var sp=sessionStorage.getItem('onse_p4');if(sp&&ONSE.tk($('id').value))$('p4').value=sp}catch(e){}
  var ID,P4,demo=false;
  if(ONSE.VISIT_ON)$('vlink').hidden=false;
  if(ONSE.PAID_ON){$('nopay').hidden=false;$('ngo').onclick=function(){var nm=$('nn').value.trim(),ph=$('np').value.replace(/\D/g,'');$('ner').textContent='';
@@ -60,7 +60,7 @@
   demo=ONSE.demo()||/^DEMO-/.test(ID);
   if(demo){var d=demoGet();if(d.id!=ID||d.p4!=P4){$('er').textContent='접수번호나 휴대폰 뒤 4자리가 맞지 않습니다.';return}show(demoRec());return}
   this.disabled=true;var b=this;
-  api({act:'status',id:ID,p4:P4}).then(function(r){b.disabled=false;if(!r.ok){$('er').textContent=r.error||'찾지 못했습니다.';return}show(r)}).catch(function(e){b.disabled=false;$('er').textContent='연결하지 못했습니다. 잠시 뒤 다시 해 주세요.'})};
+  (ONSE.SEC_ON?post({act:'status',id:ID,p4:P4,token:ONSE.tk(ID)}):api({act:'status',id:ID,p4:P4})).then(function(r){b.disabled=false;if(!r.ok){$('er').textContent=r.error||'찾지 못했습니다.';return}show(r)}).catch(function(e){b.disabled=false;$('er').textContent='연결하지 못했습니다. 잠시 뒤 다시 해 주세요.'})};
  function fill(t,r){return t.replace('〔세목·연도〕',r.tax||'보고서에 적은').replace('〔금액〕원',r.amt?r.amt+'원':'보고서에 적은 금액').replace('〔압류 재산〕',r.seize||'보고서에 적은 재산').replace('〔예상 완성 시기〕',r.when||'보고서에 적은 시기').replace('〔코드〕',r.code||'-').replace('〔금액〕',r.amount||'계약서에 적은 금액')}
  function show(r){
   $('login').hidden=true;$('nopay').hidden=true;var o=$('out');o.hidden=false;
@@ -73,6 +73,7 @@
   if(demo)h+='<div class="demo"><b>체험 모드</b> · 실제로는 담당자가 접수대장에서 단계를 바꾸면 이 화면이 바뀝니다. 아래 단추로 담당자 쪽 진행을 흉내 내 보세요.<br>'+
    ['입금 대기','정보공개 청구 중','분석 중','보고서 회보','수임계약','선불 입금','검수 중','접수 완료','결과·정산'].map(function(s){return '<button type="button" data-s="'+s+'">'+s+'</button>'}).join('')+
    '<br>분석 결과: '+['소멸가능','시효진행','지금은어려움'].map(function(s){return '<button type="button" data-r="'+s+'">'+s+'</button>'}).join('')+'</div>';
+  if(ONSE.SEC_ON&&!demo&&!r.verified)h+='<div id="vwrap"></div>';
   h+='<div class="card"><p class="note" style="margin:0">접수번호 <b>'+ONSE.esc(ID)+'</b>'+(r.name?' · '+ONSE.esc(r.name)+'님':'')+'</p></div>';
   if(r.note)h+='<div class="card"><h2>담당자가 남긴 말</h2><div class="msg">'+ONSE.esc(r.note)+'</div></div>';
   h+='<div class="card"><h2>지금 단계: '+ONSE.esc(ONSE.LABEL[st]||st)+'</h2><div class="msg">'+ONSE.esc(msg)+'</div>';
@@ -82,6 +83,7 @@
   if(st=='수임계약')bt+='<a class="b" href="sign.html?doc=contract&id='+encodeURIComponent(ID)+'&v='+encodeURIComponent(r.code||'')+'">계약서 서명하기</a>';
   if(ONSE.PAID_ON&&(st=='입금 대기'||st=='선불 입금'))bt+=(r.req=='입금했어요'?'<p class="gold">"입금했어요" 잘 받았습니다. 담당자가 상담 시간(평일 9~18시)에 통장을 확인하면 이 화면이 다음 단계로 바뀝니다.</p>':'<button class="b" type="button" id="paid">입금했어요 (입금 확인 요청)</button>')+'';
   if(st=='입금 대기'||st=='선불 입금')bt+='<a class="b sec" href="tel:01020507029">계좌 문자를 못 받았어요 (전화)</a>';
+  if(ONSE.SEC_ON&&r.verified&&st!='입금 대기')bt+='<a class="b" href="upload.html?id='+encodeURIComponent(ID)+'">서류 올리기</a>';
   if(st=='검수 중')bt+='<a class="b sec" href="docs.html">서류 떼는 방법 보기</a>';
   if(bt)h+='<div class="btns">'+bt+'</div>';
   h+='</div>';
@@ -89,15 +91,16 @@
   h+='<div class="card"><h2>전체 순서</h2><ol class="steps">'+ONSE.FLOW.map(function(s,i){return '<li class="'+(i==n?'on':i<n?'done':'')+'"><i>'+(i<n?'✓':i+1)+'</i><span>'+s+'</span></li>'}).join('')+'</ol>';
   h+='<p class="note" style="margin-top:12px">궁금하신 점은 <a href="'+ONSE.KAKAO+'">카카오톡</a>이나 전화 <a href="tel:01020507029">010-2050-7029</a>로 접수번호를 알려 주세요.</p></div>';
   o.innerHTML=h;
+  var vw=$('vwrap');if(vw){sessionStorage.setItem('onse_p4',P4);ONSE.verifyBox(vw,ID,P4,function(){$('go').disabled=false;$('login').hidden=false;$('go').click()})}
   o.querySelectorAll('[data-s]').forEach(function(b){b.onclick=function(){var d=demoGet();d.stage=b.dataset.s;d.req='';localStorage.setItem('onse_demo',JSON.stringify(d));show(demoRec())}});
   o.querySelectorAll('[data-r]').forEach(function(b){b.onclick=function(){var d=demoGet();d.result=b.dataset.r;d.stage='보고서 회보';d.req='';localStorage.setItem('onse_demo',JSON.stringify(d));show(demoRec())}});
   var acc=$('acc'),pd=$('paid');
   function req(v){if(demo){var d=demoGet();d.req=v;localStorage.setItem('onse_demo',JSON.stringify(d));show(demoRec());return}
-   post({act:'req',id:ID,p4:P4,v:v}).then(function(x){if(x.ok){r.req=v;show(r)}else alert(x.error||'보내지 못했습니다')})}
+   post({act:'req',id:ID,p4:P4,v:v,token:ONSE.tk(ID)}).then(function(x){if(x.ok){r.req=v;show(r)}else alert(x.error||'보내지 못했습니다')})}
   if(acc)acc.onclick=function(){req('맡길게요')};if(pd)pd.onclick=function(){pd.disabled=true;req('입금했어요')};
   o.querySelectorAll('[data-f]').forEach(function(a){a.onclick=function(){var f=a.dataset.f;
    if(demo){window.open(f,'_blank');return}
-   var w=window.open('','_blank');api({act:'file',id:ID,p4:P4,f:f}).then(function(x){if(!x.ok){w&&w.close();alert(x.error);return}
+   var w=window.open('','_blank');(ONSE.SEC_ON?post({act:'file',id:ID,p4:P4,f:f,token:ONSE.tk(ID)}):api({act:'file',id:ID,p4:P4,f:f})).then(function(x){if(!x.ok){w&&w.close();alert(x.error);return}
     var bin=atob(x.data),u=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);var url=URL.createObjectURL(new Blob([u],{type:x.type||'application/pdf'}));if(w)w.location=url;else location=url})}});
   window.scrollTo(0,0);
  }

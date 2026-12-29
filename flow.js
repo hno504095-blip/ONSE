@@ -4,6 +4,25 @@ var ONSE={
  KAKAO:'https://pf.kakao.com/_tmYxmX', TEL:'010-2050-7029',
  // 새 접수 스위치(보안 보완 0단계, 2026-12-29). false면 신청·연락처 남기기 단추 대신 안내를 보입니다. 서버(접수 프로그램 RECEIVE_OPEN)도 따로 막혀 있습니다
  RECEIVE_OPEN:false,
+ // 보안 보완 3·4단계(2026-12-29): 전화 확인번호와 잠긴 서류 올리기. 접수 프로그램 새 판·마스터키(공개 열쇠) 준비 뒤 true
+ SEC_ON:false,
+ LOCK_PUB:'', LOCK_KID:'',   // 체납 마스터키의 공개 열쇠(spki base64)와 열쇠 번호. 공개되어도 되는 값. 푸는 열쇠는 담당자 PC에만
+ DOCS:[['ID','신분증 앞면(주민등록번호 뒷자리를 가려서)'],['E01','예금 거래내역(입출금 내역)'],['E02','예금 잔액증명서(또는 계좌 해지 확인서)'],['E17','내 이름으로 된 모든 계좌 목록 화면'],['E03','보험계약 확인서'],['E14','증권 잔고증명서'],['E13','부채증명서'],['E04','폐업사실증명'],['E08','건강보험 자격득실확인서'],['E09','급여명세서'],['E10','거래처 확인서'],['E05','임대차계약서'],['E06','임대인 확인서'],['E15','세 든 분의 임대차계약서'],['E07','자동차등록원부(갑)'],['E11','출입국에 관한 사실증명'],['E12','주민등록초본'],['E18','납부내역증명'],['E16','본인 확인서'],['DISC','세무서 정보공개 자료'],['ETC','그 밖의 서류']],
+ post:function(o){return fetch(this.ENDPOINT,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(o)}).then(function(r){return r.json()})},
+ /* 통행증(확인번호를 넣으면 2시간): 이 창(sessionStorage)에만 두고 주소에 싣지 않음 */
+ tk:function(id){try{var o=JSON.parse(sessionStorage.getItem('onse_tk')||'{}');return o.id===id&&o.t>Date.now()?o.v:''}catch(e){return ''}},
+ setTk:function(id,v,sec){try{sessionStorage.setItem('onse_tk',JSON.stringify({id:id,v:v,t:Date.now()+(sec||7200)*1000-60000}))}catch(e){}},
+ /* 확인번호 넣는 칸. ok(token) 를 부름 */
+ verifyBox:function(el,id,p4,ok){var me=this;
+  el.innerHTML='<div class="card" id="onse-vbox"><h2>확인번호를 넣어 주세요</h2><p style="margin:0 0 8px">담당자가 전화로 본인인지 확인한 뒤 알려 드린 <b>확인번호 6자리</b>를 넣어 주세요.</p>'+
+   '<p class="note" style="margin:0 0 10px"><b>저희가 전화로 알려 드리는 번호입니다. 저희가 고객님께 번호를 여쭙는 일은 없습니다.</b> 누가 이 번호를 알려 달라고 하면 알려 주지 마시고 010-2050-7029로 전화 주세요.</p>'+
+   '<input type="text" id="onse-vcode" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="숫자 6자리" style="font-size:22px;letter-spacing:4px;width:100%;box-sizing:border-box;padding:10px">'+
+   '<button class="b" type="button" id="onse-vgo" style="width:100%;margin-top:10px">확인</button><p class="err" id="onse-ver"></p>'+
+   '<p class="note">전화를 아직 못 받으셨으면 기다려 주세요. 영업일 1일 안에 접수하신 번호로 전화드립니다. 번호는 24시간 동안 쓸 수 있고, 5번 틀리면 다시 받으셔야 합니다.</p></div>';
+  var b=el.querySelector('#onse-vgo');b.onclick=function(){var c=el.querySelector('#onse-vcode').value.replace(/\D/g,''),er=el.querySelector('#onse-ver');er.textContent='';
+   if(c.length!=6){er.textContent='숫자 6자리를 넣어 주세요.';return}b.disabled=true;
+   me.post({act:'verify',id:id,p4:p4,code:c}).then(function(x){b.disabled=false;if(!x.ok){er.textContent=x.error||'확인하지 못했습니다.';return}me.setTk(id,x.token,x.sec);el.innerHTML='';ok(x.token)})
+    .catch(function(){b.disabled=false;er.textContent='연결하지 못했습니다. 잠시 뒤 다시 해 주세요.'})}},
  closedBox:function(){return '<div class="card" id="closed"><h2>지금은 새 접수를 받지 않습니다</h2><p style="margin:0">정식 서비스를 준비하고 있습니다. 궁금하신 점은 <a href="tel:'+this.TEL.replace(/[^0-9]/g,'')+'">'+this.TEL+'</a>로 전화 주세요.</p></div>'},
  // 입금했어요 단추: 접수 코드(Code.gs) 4판(12-23)에서 켬
  PAID_ON:true, PAID_NOTE:'\n\n다른 분 이름으로 입금하시면 입금자명 뒤에 접수번호 끝 4자리를 적어 주세요. 입금하신 뒤에는 꼭 \'내 진행 확인\' 화면의 \'입금했어요\' 단추를 눌러 주세요. 담당자가 상담 시간(평일 9~18시)에 통장을 확인하고 다음 단계로 진행합니다. 입금이 확인되면 신청 때 남겨 주신 번호로 현금영수증을 발급해 드립니다.',
@@ -60,9 +79,12 @@ var ONSE={
  '검수 중':'세무서에 낼 서류를 준비하고 있습니다. 지금은 카카오톡으로 부탁드린 서류를 받는 중입니다(보통 영업일 5일 안). 서류가 갖춰지면 분석 보고서와 세무서 자료를 근거로 고충민원을 만들고, 담당자가 마지막으로 검수한 뒤 대표세무사 명의로 접수하고 알려 드리겠습니다.\n부탁드린 서류를 준비하는 방법은 받으신 안내의 단추나 홈페이지 \'서류 떼는 방법\' 화면에서 보실 수 있습니다.',
  '접수 완료':'관할 세무서에 고충민원을 냈습니다. 접수증 사본을 보내 드립니다. 세무서 처리 기간은 보통 14일이며 30일까지 늘어날 수 있습니다.',
  '결과·정산':'세무서 결과가 나왔습니다. 회신문 사본과 정산서를 보내 드립니다. 손택스 \'체납내역\'에서도 직접 확인하실 수 있습니다.\n돌려드릴 돈이 있으면 다음 영업일까지 보내 드립니다. 돌려드릴 때는 내신 방법 그대로 돌려드립니다. 계좌로 내신 돈은 입금하신 계좌로, 카드로 내신 돈은 카드 결제 취소로 돌려드립니다. 입금하신 계좌 번호가 통장 기록에 나오지 않으면 전화나 카카오톡으로 여쭙겠습니다.\n지난 일을 다시 들여다보시는 일이 쉽지 않으셨을 텐데, 끝까지 맡겨 주셔서 고맙습니다. 당신의 내일을 응원합니다.',
+ '전화 확인':'시효 분석 신청이 접수되었습니다. 고맙습니다.\n\n담당자가 영업일 1일 안에 신청하신 휴대폰 번호로 전화드려 본인이신지 확인하고, 확인번호 6자리를 알려 드립니다. 그 번호를 \'내 진행 확인\' 화면에 넣으시면 위임 서류 서명과 서류 올리기를 하실 수 있습니다.\n\n저희가 고객님께 번호를 여쭙는 일은 없습니다. 저희는 알려 드리기만 합니다.',
  '종료':'진행이 끝났습니다. 그동안 맡겨 주셔서 고맙습니다. 다시 확인할 일이 생기시면 언제든 남겨 주세요.'
  },
  flowBar:function(el,n){el.innerHTML=this.FLOW.map(function(s,i){return '<span class="'+(i==n?'on':i<n?'done':'')+'">'+(i+1)+' '+s+'</span>'}).join('');var o=el.querySelector('.on');if(o&&o.scrollIntoView)o.scrollIntoView({inline:'center',block:'nearest'})},
  esc:function(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})},
  demo:function(){return !this.ENDPOINT}
 };
+/* 휴대폰에 기한 없이 남던 휴대폰 뒤 4자리를 지웁니다(보안 보완 3단계, 2026-12-29). 접수번호만 남깁니다 */
+(function(){try{['onse_last','onse_visit'].forEach(function(k){var v=localStorage.getItem(k);if(!v)return;var o=JSON.parse(v);if(o&&o.p4){delete o.p4;localStorage.setItem(k,JSON.stringify(o))}})}catch(e){}})();
