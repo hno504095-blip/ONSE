@@ -6,7 +6,7 @@ var ONSE={
  RECEIVE_OPEN:false,
  // 보안 보완 3·4단계(2026-12-29): 전화 확인번호와 잠긴 서류 올리기. 접수 프로그램 새 판·마스터키(공개 열쇠) 준비 뒤 true
  SEC_ON:false,
- LOCK_PUB:'', LOCK_KID:'',   // 체납 마스터키의 공개 열쇠(spki base64)와 열쇠 번호. 공개되어도 되는 값. 푸는 열쇠는 담당자 PC에만
+ LOCK_PUB:'MIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEA5Ek8rnKI3BMaNZfsciqWY3Uzxqp6pWLWUaQqSjejGUUs9Y0FXm3t28BnSiQCKbRoYg89Cg3ckc2MvkKZJlYsy9DJCe63999NiKQqNaMGzhLT930dj6iAewTx0GKCxc5Gs0hsRMLCVoApCVsiDn2zMjtUJVaTHEWyc5Ms5Qck5j27WDS1whcwBsSug2FuXn/S4wPSFqzkqMB7mtFP0agncc74PA10m1cYp5RKP7kMHRRSXpR7Wryw8wIVQnIJ8g2LFNnCI9k+54ACoRoEz/dpVMA7SvnpKsbRwApT3uA5D/zmBhk2W3XB0KoaGWaaNZK2DHAk61cH1dX+Az81/cNjEZl+GAzh/U5JfY11vQgccWa6pp5UwEzv+SNsDZtcCFzcohCGETa20MbQquOzcWlwOQWB5bYapMplwSPnkpuLBc/SAoaWf3Onzc1ff6S7XMAe0oKdJJAFpNx40zCDrAaQklJxVNPDtswPw7NNCURM+0b4yIjdV2iRJnbE5IBY6XGnAgMBAAE=', LOCK_KID:'4a10c7dae4f91193',   // 체납 마스터키의 공개 열쇠(spki base64)와 열쇠 번호. 공개되어도 되는 값. 푸는 열쇠는 담당자 PC에만
  DOCS:[['ID','신분증 앞면(주민등록번호 뒷자리를 가려서)'],['E01','예금 거래내역(입출금 내역)'],['E02','예금 잔액증명서(또는 계좌 해지 확인서)'],['E17','내 이름으로 된 모든 계좌 목록 화면'],['E03','보험계약 확인서'],['E14','증권 잔고증명서'],['E13','부채증명서'],['E04','폐업사실증명'],['E08','건강보험 자격득실확인서'],['E09','급여명세서'],['E10','거래처 확인서'],['E05','임대차계약서'],['E06','임대인 확인서'],['E15','세 든 분의 임대차계약서'],['E07','자동차등록원부(갑)'],['E11','출입국에 관한 사실증명'],['E12','주민등록초본'],['E18','납부내역증명'],['E16','본인 확인서'],['DISC','세무서 정보공개 자료'],['ETC','그 밖의 서류']],
  post:function(o){return fetch(this.ENDPOINT,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(o)}).then(function(r){return r.json()})},
  /* 통행증(확인번호를 넣으면 2시간): 이 창(sessionStorage)에만 두고 주소에 싣지 않음 */
